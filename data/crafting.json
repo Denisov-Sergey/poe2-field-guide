@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "league": "Conquerors of Wraeclast",
+    "patch": "1.0.1",
+    "snapshotDate": "2026-12-30",
+    "rates": {
+      "divToEx": 345.5,
+      "divToChaos": 13.45,
+      "headhunterDiv": 298.0,
+      "omenOfLightDiv": 23.6,
+      "essenceOfHorrorDiv": 1.27
+    },
+    "simulations": {
+      "monteCarloAttempts": 50000,
+      "bankrollSeries": 1000
+    },
+    "sources": [
+      "beta.craftofexile.com (1.0.1 confirmed GGG weights)",
+      "poe.ninja (Conquerors of Wraeclast 30.12.2026)",
+      "PoB2 Community ModItem.lua / ModVeiled.lua",
+      "poe2db.tw (30.12.2026 live item & omen rules)"
+    ]
+  },
+  "marketMultipliers": {
+    "base": {
+      "label": "База (рынок 30.12)",
+      "desc": "Текущие средние цены продаж по poe.ninja (1 Div = 13.45 Chaos)",
+      "midMult": 1.0,
+      "goodMult": 1.0
+    },
+    "pessimistic": {
+      "label": "Пессимист (-30% / -50%)",
+      "desc": "Обвал рынка: -50% на середняки и -30% на хорошие/топ-проки",
+      "midMult": 0.5,
+      "goodMult": 0.7
+    },
+    "optimistic": {
+      "label": "Оптимист (+15% / +30%)",
+      "desc": "Пик спроса выходного дня: +15% на середняки и +30% на топ-проки",
+      "midMult": 1.15,
+      "goodMult": 1.3
+    }
+  },
+  "recipes": {
+    "gloves": {
+      "id": "gloves",
+      "rank": 1,
+      "name": "Перчатки 2S Massive Mitts",
+      "shortName": "Перчатки 2S (Horror + Rib)",
+      "subtitle": "Essence of Horror + Dextral Necromancy + Preserved Rib (БЕЗ Liege!)",
+      "icon": "./assets/icons/massive-mitts.png",
+      "defaultBasePrice": 1.0,
+      "minBasePrice": 0.2,
+      "maxBasePrice": 8.0,
+      "stepBasePrice": 0.1,
+      "craftCurrencyCost": 2.085,
+      "currencyNote": "Horror (1.27d) + Dextral Cryst (0.35d) + Dextral Necro (0.345d) + Preserved Rib (0.010d) + Greater Exalt x4 (~0.11d) = ~2.09d (чистый пул 3/8 = 82.1% Chaos; при примеси базовых 50–58% EV +0.84..+1.37d)",
+      "recommendedBankroll": {
+        "base": 13,
+        "pessimistic": 18,
+        "optimistic": 13
+      },
+      "pLoss10": {
+        "base": 8.0,
+        "pessimistic": 63.3,
+        "optimistic": 2.1
+      },
+      "buckets": [
+        {
+          "key": "brick",
+          "label": "Брик (0d)",
+          "kind": "brick",
+          "prob": 0.27442,
+          "basePrice": 0.0
+        },
+        {
+          "key": "mid",
+          "label": "Слив середняка",
+          "kind": "mid",
+          "prob": 0.67564,
+          "basePrice": 5.5
+        },
+        {
+          "key": "good",
+          "label": "Хорошие (+2 / AS)",
+          "kind": "good",
+          "prob": 0.0412,
+          "basePrice": 28.0
+        },
+        {
+          "key": "top",
+          "label": "Джекпот (BiS)",
+          "kind": "top",
+          "prob": 0.00874,
+          "basePrice": 110.0
+        }
+      ]
+    },
+    "boots": {
+      "id": "boots",
+      "rank": 2,
+      "name": "Ботинки Sandsworn Sandals (4B)",
+      "shortName": "Ботинки ES (Safe Horror + Rib)",
+      "subtitle": "Готовые префиксы 30–35% MS + ES → Safe Horror + Preserved Rib (БЕЗ Sovereign!)",
+      "icon": "./assets/icons/sandsworn-sandals.png",
+      "defaultBasePrice": 10.0,
+      "minBasePrice": 4.0,
+      "maxBasePrice": 18.0,
+      "stepBasePrice": 0.5,
+      "craftCurrencyCost": 1.988,
+      "currencyNote": "Dextral Cryst (0.35d) + Horror (1.27d) + Dextral Necro (0.345d) + Preserved Rib (0.010d) + Greater Exalt (0.013d) = ~1.99d (пул 15 суффиксов: 51.6% Chaos / 63.7% Chaos+CB)",
+      "recommendedBankroll": {
+        "base": 22,
+        "pessimistic": 65,
+        "optimistic": 17
+      },
+      "pLoss10": {
+        "base": 6.6,
+        "pessimistic": 97.8,
+        "optimistic": 0.1
+      },
+      "buckets": [
+        {
+          "key": "brick",
+          "label": "Слив в лёгкий минус",
+          "kind": "mid",
+          "prob": 0.4264,
+          "basePrice": 9.5
+        },
+        {
+          "key": "mid",
+          "label": "Середняк (+Chaos / CB)",
+          "kind": "mid",
+          "prob": 0.3379,
+          "basePrice": 14.5
+        },
+        {
+          "key": "good",
+          "label": "Хорошие (+Chaos + Res)",
+          "kind": "good",
+          "prob": 0.182,
+          "basePrice": 21.0
+        },
+        {
+          "key": "top",
+          "label": "Топ (T1 Res/Int)",
+          "kind": "top",
+          "prob": 0.0537,
+          "basePrice": 32.0
+        }
+      ]
+    },
+    "rings": {
+      "id": "rings",
+      "rank": 3,
+      "name": "Кольца Prismatic / Gold Ring",
+      "shortName": "Кольца (Flesh x5 + Sinistral)",
+      "subtitle": "Flesh Catalyst x4 + Sinistral Exaltation + Sovereign (1 Ulaman слот из 3 = 54.7% Chaos)",
+      "icon": "./assets/icons/prismatic-ring.png",
+      "defaultBasePrice": 1.5,
+      "minBasePrice": 0.2,
+      "maxBasePrice": 5.0,
+      "stepBasePrice": 0.1,
+      "craftCurrencyCost": 0.974,
+      "currencyNote": "Flesh x4 (0.329d) + Catalysing (0.130d) + Sinistral Ex (0.061d) + Greater Ex x2 (0.025d) + Dextral Necro (0.345d) + Sovereign (0.001d) + Collarbone (0.084d) = ~0.97d",
+      "recommendedBankroll": {
+        "base": 17,
+        "pessimistic": 21,
+        "optimistic": 17
+      },
+      "pLoss10": {
+        "base": 46.5,
+        "pessimistic": 73.9,
+        "optimistic": 45.3
+      },
+      "buckets": [
+        {
+          "key": "brick",
+          "label": "Брик (0d)",
+          "kind": "brick",
+          "prob": 0.50758,
+          "basePrice": 0.0
+        },
+        {
+          "key": "mid",
+          "label": "Слив середняка",
+          "kind": "mid",
+          "prob": 0.41174,
+          "basePrice": 3.0
+        },
+        {
+          "key": "good",
+          "label": "Хорошее (2 флэта + Life)",
+          "kind": "good",
+          "prob": 0.06482,
+          "basePrice": 16.0
+        },
+        {
+          "key": "top",
+          "label": "Джекпот (T1–T2 + Chaos)",
+          "kind": "top",
+          "prob": 0.01586,
+          "basePrice": 45.0
+        }
+      ]
+    },
+    "amulets": {
+      "id": "amulets",
+      "rank": 4,
+      "name": "Амулет Solar Amulet (ilvl 75)",
+      "shortName": "Амулеты (+3 → +4 Breach)",
+      "subtitle": "Fractured T1 Spirit + Chaos Spam (13.45c/d) → +4 Melee/Spell/Minion (Proj остаётся +3!)",
+      "icon": "./assets/icons/solar-amulet.png",
+      "defaultBasePrice": 10.0,
+      "minBasePrice": 3.0,
+      "maxBasePrice": 22.0,
+      "stepBasePrice": 0.5,
+      "craftCurrencyCost": 25.957,
+      "currencyNote": "Ср. 323 Chaos (24.01d по 13.45c/d; 404 Chaos = 30.0d без Trap) + финиш Breach/Reaver/Sibilant/Desecrate (~1.95d) = ~25.96d",
+      "recommendedBankroll": {
+        "base": 169,
+        "pessimistic": 259,
+        "optimistic": 158
+      },
+      "pLoss10": {
+        "base": 29.2,
+        "pessimistic": 90.3,
+        "optimistic": 9.3
+      },
+      "buckets": [
+        {
+          "key": "brick",
+          "label": "Слив +3 Trap (сырой)",
+          "kind": "mid",
+          "prob": 0.20018,
+          "basePrice": 16.0
+        },
+        {
+          "key": "mid",
+          "label": "+3 Projectile (без +4)",
+          "kind": "mid",
+          "prob": 0.1989,
+          "basePrice": 36.0
+        },
+        {
+          "key": "mid",
+          "label": "+4 Minion (Minion tag)",
+          "kind": "mid",
+          "prob": 0.199,
+          "basePrice": 38.0
+        },
+        {
+          "key": "good",
+          "label": "+4 Melee (Reaver) / +4 Spell (Sibilant)",
+          "kind": "good",
+          "prob": 0.2409,
+          "basePrice": 48.0
+        },
+        {
+          "key": "top",
+          "label": "Топ +4 Melee/Spell + T1 Life/Crit",
+          "kind": "top",
+          "prob": 0.16102,
+          "basePrice": 72.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Фарм валюты, Атлас 1.0 и Hideout — PoE 2 Field Guide</title>
+  <meta name="description" content="Сравнение стратегий фарма Path of Exile 2 (1.0), 4 дерева Атласа, этапы табличек, 36 талантов Мастеров (Хильда, Дориани, Джадо) и 3 метода Hideout-фарма." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Фарм валюты, Атлас 1.0 и Hideout — PoE 2 Field Guide" />
+  <meta property="og:description" content="Ритуал на омены, Expedition, Breach, Castles, 4 дерева Атласа, 3 сборки Мастеров и проверенный Hideout-фарм." />
+  <meta property="og:image" content="https://denisov-sergey.github.io/poe2-field-guide/assets/art/header-vignette.jpg" />
+  <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">
+          <img src="./assets/icons/divine.png" alt="Divine Orb" />
+        </span>
+        <span>
+          <span class="brand-title">PoE 2 Field Guide</span>
+          <span class="brand-sub">Полевой дневник Wraeclast</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="./index.html">Главная</a>
+        <a class="nav-link" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link is-active" href="./farming.html">Фарм и Атлас</a>
+        <a class="nav-link" href="./uniques.html">152 Уника</a>
+        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="league-select-wrap">
+          <label for="league-select">Лига:</label>
+          <select id="league-select" class="league-select" aria-label="Выбор лиги">
+            <option value="1.0" selected>1.0 Conquerors of Wraeclast</option>
+            <option value="future" disabled>1.1+ (архитектура готова)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <article class="parchment-page">
+      <header class="page-header">
+        <div>
+          <span class="wax-seal">1.0 &middot; ATLAS &amp; HIDEOUT</span>
+          <h1>Фарм валюты, Атлас 1.0 и Hideout</h1>
+          <p>
+            Сводка по экономике <strong>Conquerors of Wraeclast (1.0)</strong>: реальные деревья Атласа (сверено по <code>poe2db.tw</code>),
+            разгон Ритуала под крафтовые омены, 36 талантов Мастеров Атласа и 3 рабочих метода заработка в убежище.
+          </p>
+        </div>
+        <div>
+          <a class="btn btn-emerald" href="./atlas-helper.html">Открыть интерактивный Atlas Helper &rarr;</a>
+        </div>
+      </header>
+
+      <!-- Section 1: Farming Strategies Comparison -->
+      <section aria-label="Сравнение стратегий фарма">
+        <div class="section-head" style="margin-top:0;">
+          <h2>Сравнение стратегий фарма в 1.0</h2>
+          <span class="section-sub">Ориентиры сообщества по див/час &middot; живые цены сверять на poe.ninja</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Стратегия</th>
+                <th>Ориентир дохода</th>
+                <th>Вложения</th>
+                <th>Плюсы</th>
+                <th>Минусы и требования</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Abyss + Delirium + Ritual</strong><br><span style="font-size:12px;color:var(--ink-muted);">Городские карты (4 слота табличек)</span></td>
+                <td class="num"><strong style="color:var(--emerald);">100–150+ Div/ч</strong></td>
+                <td>Высокие (4-модовые Rare таблички)</td>
+                <td>Потолок прибыли в лиге, максимум сырой валюты, оменов и костей</td>
+                <td>Нужен очень сильный билд, терраформинг в города и полный Атлас</td>
+              </tr>
+              <tr>
+                <td><strong>Ritual — Rite of the Nameless</strong><br><span style="font-size:12px;color:var(--ink-muted);">Разгон под фиолетовые омены</span></td>
+                <td class="num"><strong style="color:var(--emerald);">30–90+ Div/ч</strong></td>
+                <td>Средние (таблички Ritual + Irradiated)</td>
+                <td>Стабильный спрос на <em>Whittling / Erasure / Annulment</em>, отсрочка за 0 дани</td>
+                <td>Без сетапа (зона 79+, ~56%+ скидки отсрочки) падает до ~8–15 Div/ч</td>
+              </tr>
+              <tr>
+                <td><strong>Grand Expedition / Logbooks</strong></td>
+                <td class="num"><strong style="color:var(--gold);">50–80+ Div/ч</strong></td>
+                <td>Средние (логбуки + ролл)</td>
+                <td>Ровный, предсказуемый доход без зависимости от одного джекпота</td>
+                <td>Требует понимания цепочек взрывов и правильной прокрутки логбуков</td>
+              </tr>
+              <tr>
+                <td><strong>Conquerors Castles / Temple &amp; Citadels</strong></td>
+                <td class="num"><strong style="color:var(--gold);">30–70+ Div/ч</strong></td>
+                <td>Низкие–средние</td>
+                <td>Низкий порог входа, падают премиальные <em>Forgemarks</em> и ключи</td>
+                <td>Сильно зависит от скорости передвижения и маршрутизации по Атласу</td>
+              </tr>
+              <tr>
+                <td><strong>Breach (сплинтеры + катализаторы)</strong></td>
+                <td class="num"><strong>25–55+ Div/ч</strong></td>
+                <td>Средние (таблички Breach + Pack Size)</td>
+                <td>Высокий спрос на <em>Flesh / Reaver Catalysts</em> и босса Xesht</td>
+                <td>Нужен быстрый AoE-клир для полного раскрытия рук и паков</td>
+              </tr>
+              <tr>
+                <td><strong>Trials of Chaos (10 этажей)</strong></td>
+                <td class="num"><strong>20–30 Div/ч</strong></td>
+                <td>Минимальные (без табличек)</td>
+                <td>Не нужны вложения в карты и Атлас; быстрый старт банкролла</td>
+                <td>Скромнее потолок прибыли; нужна стабильная выживаемость на 10 этажах</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-gold" style="margin-top:14px;">
+          <div class="callout-title">Важная поправка патча 1.0 по Ритуалу</div>
+          <p style="font-size:13.5px;">
+            Нод <code>Ominous Portents</code> действительно <strong>удалён</strong> из дерева Ритуала в 1.0.
+            Главные деньги в Ритуале — <strong>фиолетовые крафтовые омены</strong> (<em>Whittling, Sinistral/Dextral Annulment &amp; Erasure</em>),
+            сырые Divine и <em>Head of the King</em> на зонах <strong>79+</strong> при снижении стоимости отсрочки от <strong>~56%+</strong> (= 0 дани).
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 2: 4 Atlas Trees + Precursor Tablets -->
+      <section class="section-block" aria-label="4 дерева Атласа и таблички">
+        <div class="section-head">
+          <h2>4 реальных дерева Атласа 1.0 и порядок прокачки</h2>
+          <span class="section-sub">Сверено с poe2db.tw &middot; переключай вкладки</span>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Деревья Атласа 1.0">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-atlas-tab="ritual">
+            <span><strong>1. Ритуал</strong><span class="tab-sub">18 notables</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-atlas-tab="global">
+            <span><strong>2. Глобальный Атлас</strong><span class="tab-sub">75 notables</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-atlas-tab="delirium">
+            <span><strong>3. Делириум</strong><span class="tab-sub">15 notables</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-atlas-tab="abyss">
+            <span><strong>4. Бездна (Abyss)</strong><span class="tab-sub">18 notables</span></span>
+          </button>
+        </div>
+
+        <div class="tab-panel is-active" data-atlas-panel="ritual">
+          <div class="paper-card-strong">
+            <p style="font-size:13.5px;margin-bottom:12px;">
+              <strong>Как получить очки:</strong> <em>Caer Tarth</em> / квест Aoife (+1 за карту), <em>Mysterious Altars &rarr; Ritualistic Book of Knowledge</em> (+2), босс <em>The Bodach</em> (+3 владельцу карты).
+            </p>
+            <div class="priority-grid">
+              <div class="callout callout-emerald">
+                <div class="callout-title">1-я очередь (база на омены)</div>
+                <ul class="mod-list">
+                  <li><strong>Заманчивые предложения</strong> (<em>Tempting Offers</em>)</li>
+                  <li><strong>Великодушные подношения</strong> (<em>Magnanimous Offerings</em>)</li>
+                  <li><strong>Терпеливое почитание</strong> (<em>Patient Devotion</em>)</li>
+                  <li><strong>Из тумана</strong> (<em>From the Mists</em>)</li>
+                  <li><strong>Перерождение в тенях</strong> (<em>Reborn in Shadow</em>)</li>
+                </ul>
+              </div>
+              <div class="callout callout-gold">
+                <div class="callout-title">2-я очередь (разгон цепочек)</div>
+                <ul class="mod-list">
+                  <li><strong>Молитва и служение</strong> (<em>Prayer and Pledge</em>)</li>
+                  <li><strong>Царская десятина</strong> (<em>Royal Tithe</em>)</li>
+                  <li><strong>Несмолкающие напевы</strong> (<em>Ongoing Chants</em>)</li>
+                  <li><strong>Тёмное собрание</strong> (<em>Umbral Gathering</em>)</li>
+                  <li><strong>Обнажение незримого</strong> (<em>Bring Forth the Unseen</em>)</li>
+                </ul>
+              </div>
+              <div class="callout">
+                <div class="callout-title">3-я очередь (хай-тир T15–T16)</div>
+                <ul class="mod-list">
+                  <li><strong>Оживлённые жертвы</strong> (<em>Invigorated Sacrifices</em>)</li>
+                  <li><strong>Загадочные ритуалы</strong> (<em>Mysterious Rites</em>)</li>
+                  <li><strong>Час Безымянных</strong> (<em>Hour of the Nameless</em>)</li>
+                  <li><strong>Проникающая тьма</strong> (<em>Spreading Darkness</em>)</li>
+                  <li><strong>Напасти путника</strong> (<em>Traveller's Woe</em>)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-atlas-panel="global">
+          <div class="paper-card-strong">
+            <p style="font-size:13.5px;margin-bottom:12px;">
+              <strong>Как получить очки:</strong> карты с <em>Ancient Modifiers</em> в <em>Precursor Fortress &rarr; Relay</em> (+1), квесты мастеров &rarr; <em>Crystalline Cores</em> (+5), боссы <em>Arbiter</em> (+3). Обычные проходные карты очков не дают.
+            </p>
+            <div class="priority-grid">
+              <div class="callout callout-emerald">
+                <div class="callout-title">1-я очередь (ядро лута и табличек)</div>
+                <ul class="mod-list">
+                  <li><strong>Века загрязнения</strong> (<em>Eons of Contamination</em>)</li>
+                  <li><strong>Века господства</strong> (<em>Eons of Domination</em>)</li>
+                  <li><strong>Века роста</strong> (<em>Eons of Escalation</em>)</li>
+                  <li><strong>Окружение исключительного</strong> (<em>Environment of the Exceptional</em>)</li>
+                  <li><strong>Божественная сила</strong> (<em>Divine Power</em>)</li>
+                </ul>
+              </div>
+              <div class="callout callout-gold">
+                <div class="callout-title">2-я очередь (Rare-паки и башни)</div>
+                <ul class="mod-list">
+                  <li><strong>Сила Патриарха</strong> (<em>Patriarch's Power</em>)</li>
+                  <li><strong>Адаптивная биология</strong> (<em>Adaptive Biology</em>)</li>
+                  <li><strong>Мутирующие монстры</strong> (<em>Mutating Monsters</em>)</li>
+                  <li><strong>Шпили Предтеч</strong> (<em>Spires of the Precursors</em>)</li>
+                </ul>
+              </div>
+              <div class="callout">
+                <div class="callout-title">3-я очередь (городской фарм)</div>
+                <ul class="mod-list">
+                  <li><strong>Гражданские беспорядки</strong> (<em>Civil Turmoil</em>)</li>
+                  <li><strong>Сила Матриарха</strong> (<em>Matriarch's Power</em>)</li>
+                  <li><strong>Путь впереди</strong> (<em>The Journey Ahead</em>)</li>
+                  <li><strong>Явление немезиды</strong> (<em>Nemesis Rising</em>)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-atlas-panel="delirium">
+          <div class="paper-card-strong">
+            <p style="font-size:13.5px;margin-bottom:12px;">
+              <strong>Как получить очки:</strong> регион <em>The Withered Willow</em> + пиннакл-боссы Делириума (+3 владельцу карты).
+            </p>
+            <div class="priority-grid">
+              <div class="callout callout-emerald">
+                <div class="callout-title">1-я очередь</div>
+                <ul class="mod-list">
+                  <li><em>Is this about me... or you?</em></li>
+                  <li><em>I know your childhood fears...</em></li>
+                  <li><em>Get out of my head!</em></li>
+                  <li><em>These demons are all your own...</em></li>
+                </ul>
+              </div>
+              <div class="callout callout-gold">
+                <div class="callout-title">2-я очередь</div>
+                <ul class="mod-list">
+                  <li><em>Recurring Nightmares</em></li>
+                  <li><em>The mirrors... the mirrors!</em></li>
+                  <li><em>You can't just wake up from this one.</em></li>
+                  <li><em>Are you sure you want to do that?</em></li>
+                </ul>
+              </div>
+              <div class="callout">
+                <div class="callout-title">3-я очередь</div>
+                <ul class="mod-list">
+                  <li><em>You can't scare me anymore!</em></li>
+                  <li><em>Come on! Face me!</em></li>
+                  <li><em>Is that the best you've got?!</em></li>
+                  <li><em>You thought you were free?</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-atlas-panel="abyss">
+          <div class="paper-card-strong">
+            <p style="font-size:13.5px;margin-bottom:12px;">
+              <strong>Как получить очки:</strong> регион <em>The Well of Souls</em> + босс <em>Vessel of Kulemak</em> (+3 владельцу карты).
+            </p>
+            <div class="priority-grid">
+              <div class="callout callout-emerald">
+                <div class="callout-title">1-я очередь</div>
+                <ul class="mod-list">
+                  <li><strong>Обширные разломы</strong> (<em>Sprawling Rupture</em>)</li>
+                  <li><strong>Из-под земли</strong> (<em>From Below</em>)</li>
+                  <li><strong>Нечестивое влияние</strong> (<em>Unholy Influence</em>)</li>
+                  <li><strong>Вблизи поверхности</strong> (<em>Close to the Surface</em>)</li>
+                </ul>
+              </div>
+              <div class="callout callout-gold">
+                <div class="callout-title">2-я очередь</div>
+                <ul class="mod-list">
+                  <li><strong>Баланс сил</strong> (<em>Balance of Power</em>)</li>
+                  <li><strong>Странные антипатии</strong> (<em>Strange Aversions</em>)</li>
+                  <li><strong>Тёмные глубины</strong> (<em>Dark Depths</em>)</li>
+                  <li><strong>Гниющие кости</strong> (<em>Rotting Bones</em>)</li>
+                </ul>
+              </div>
+              <div class="callout">
+                <div class="callout-title">3-я очередь</div>
+                <ul class="mod-list">
+                  <li><strong>Жуткие реликвии</strong> (<em>Ghastly Relics</em>)</li>
+                  <li><strong>Нечистые сокровища</strong> (<em>Vile Treasures</em>)</li>
+                  <li><strong>Разворошённый рой</strong> (<em>Stir the Swarm</em>)</li>
+                  <li><strong>Бесконечная война</strong> &amp; <strong>Гнев Бездны</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Precursor Tablets Stages -->
+        <div class="rules-grid" style="margin-top:14px;">
+          <div class="paper-card">
+            <span class="badge" style="margin-bottom:6px;">Таблички &middot; Этап 1</span>
+            <h3 style="font-size:16px;margin-bottom:6px;">Бюджетный старт (зона 79–81)</h3>
+            <p style="font-size:13.5px;">
+              <strong>Ritual + Irradiated</strong> (+1 к уровню монстров: T15 &rarr; 80, T16 &rarr; 81; проверяй реальный уровень по <code>Tab</code>) + <strong>Overseer</strong> для сустейна T15–T16 с боссов.
+            </p>
+          </div>
+          <div class="paper-card">
+            <span class="badge badge-gold" style="margin-bottom:6px;">Таблички &middot; Этап 2</span>
+            <h3 style="font-size:16px;margin-bottom:6px;">Разгон Ритуала под омены</h3>
+            <p style="font-size:13.5px;">
+              <strong>Freedom of Faith</strong> + таблички на <strong>~56%+ снижения стоимости отсрочки</strong> (= 0 дани) + <strong>Irradiated / Delirium</strong>.
+            </p>
+          </div>
+          <div class="paper-card">
+            <span class="badge badge-emerald" style="margin-bottom:6px;">Таблички &middot; Этап 3</span>
+            <h3 style="font-size:16px;margin-bottom:6px;">Города (4 слота Rare)</h3>
+            <p style="font-size:13.5px;">
+              4-модовые Rare таблички (через <em>Окружение исключительного</em> + <em>Божественную силу</em>): <strong>Abyss + Delirium + Ritual + Irradiated</strong>. Топ-моды: <code>+1–2 Additional Modifiers</code>, <code>Brimming</code>, <code>Pack Size</code>, <code>Item Rarity</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Atlas Masters 1.0 (3 x 12) -->
+      <section class="section-block" aria-label="Мастера Атласа 1.0">
+        <div class="section-head">
+          <h2>Мастера Атласа 1.0 (3 панели 4&times;3 &middot; до 4 очков)</h2>
+          <span class="section-sub">Зелёным выделены готовые 4-очковые сборки под каждую задачу</span>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="Выбор Мастера Атласа">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-master-tab="hilda">
+            <span><strong>Хильда (Hilda)</strong><span class="tab-sub">Таблички (+8% за тип) + Ритуал</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-master-tab="doryani">
+            <span><strong>Дориани (Doryani)</strong><span class="tab-sub">Жирные карты и терраформинг</span></span>
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-master-tab="jado">
+            <span><strong>Джадо (Jado)</strong><span class="tab-sub">Exceptional-базы и камни</span></span>
+          </button>
+        </div>
+
+        <div id="master-panel-container"></div>
+      </section>
+
+      <!-- Section 4: Hideout Farming (3 Working Methods) -->
+      <section class="section-block" aria-label="Hideout Farming">
+        <div class="section-head">
+          <h2>Hideout Farming — 3 рабочих метода в убежище</h2>
+          <span class="section-sub">Всегда фильтруй Trade 2: Instant Buyout Only + Collapse Listings by Account</span>
+        </div>
+
+        <div class="rules-grid">
+          <div class="paper-card-strong">
+            <span class="badge badge-gold" style="margin-bottom:8px;">Метод 1 &middot; Base-Prepping</span>
+            <h3 style="font-size:18px;margin-bottom:8px;">Подготовка баз ilvl 82+</h3>
+            <p style="font-size:13.5px;">
+              Топ-крафтеры доплачивают за готовую <code>Magic</code> базу с нужным <code>T1</code>-модом. Флагман 1.0 — <strong>Greatswords (ilvl 82+, 2S/3S)</strong> под <em>Master at Arms</em>.
+            </p>
+            <ul class="mod-list" style="margin-top:8px;">
+              <li>Кидай <em>Perfect Transmute</em> (16 Ex) &rarr; выпал суффикс (~50%) &rarr; кидай <em>Perfect Aug</em> (61 Ex). Мусорный префикс — сразу в отвал!</li>
+              <li>Любой <code>T1 Phys</code> (~10.44%): ~1 из 9.6 баз (~1.22 Div валютой). Продавай все T1 (<em>Merciless, Flaring, Dictator's</em>).</li>
+              <li><strong>Также берут:</strong> <em>Boots 2S ilvl 82+</em> (35% MS), <em>Bows/Crossbows 3S</em>, <em>Amulets ilvl 75+</em> (+3 / Spirit), <em>Wands/Staves</em>.</li>
+            </ul>
+          </div>
+
+          <div class="paper-card-strong">
+            <span class="badge badge-crimson" style="margin-bottom:8px;">Метод 2 &middot; Vaal-флип (+1 слот)</span>
+            <h3 style="font-size:18px;margin-bottom:8px;">Коррапт уников на 2S / 3S</h3>
+            <p style="font-size:13.5px;">
+              Скупай ликвидные уники по <em>Instant Buyout</em>, <strong>добей сокеты Artificer's Orb ДО Vaal</strong>. Шанс <code>+1</code> гнезда ~1 из 4.
+            </p>
+            <ul class="mod-list" style="margin-top:8px;">
+              <li><strong>Svalinn (10–14%):</strong> вход ~11–12c &rarr; <code>2S</code> за <strong>5–7+ Div</strong>.</li>
+              <li><strong>The Hallowed Monarch:</strong> вход 32–35c &rarr; <code>2S</code> за <strong>7–9 Div</strong>.</li>
+              <li><strong>Chernobog's Pillar (Fire &ge; 35%):</strong> вход 1–10 Ex &rarr; <code>2S</code> за 40–65c.</li>
+              <li><strong>Чёрный список (НЕ ваалить):</strong> <em>The Vertex, Constricting Command, Windscream, Blood Price, Blueflame Bracers, The Flame of Hope</em>.</li>
+            </ul>
+          </div>
+
+          <div class="paper-card-strong">
+            <span class="badge badge-emerald" style="margin-bottom:8px;">Метод 3 &middot; Бюджетный докрафт</span>
+            <h3 style="font-size:18px;margin-bottom:8px;">Сапоги 35% MS + Immune to Chill</h3>
+            <p style="font-size:13.5px;">
+              Себестоимость <strong>~4.5–6.5 Div</strong>, рынок <strong>12–18 Div</strong> (общие базы) и <strong>25–45 Div</strong> (<em>Fortress Sabatons</em>).
+            </p>
+            <ul class="mod-list" style="margin-top:8px;">
+              <li>Купи <code>2S ilvl 82+</code> с <em>Fractured Immune to Chill</em> (либо зафрактурь через <em>Bloodvial of Eldra</em>).</li>
+              <li>Крути <code>35% MS</code> через 6-mod <em>Chaos / Greater Chaos</em> (~1.8–2.6 Div).</li>
+              <li>Добери <code>Life 100–139</code> через <em>Ancient Rib + Sinistral Necromancy</em> (66% шанс; <em>Omen of Light</em> не жги!).</li>
+              <li>Вставь <em>Farrul's Rune of the Chase</em> (+5% MS) &rarr; попадают в фильтр <strong>40% MS</strong>!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:10px;background:linear-gradient(135deg,#251a12 0%,#17100b 100%);border:2px solid #8a6432;color:#f4e3be;">
+          <div>
+            <strong style="font-family:Georgia,serif;font-size:19px;display:block;color:#f7e4b6;">Нужна интерактивная карта всех 4 деревьев Атласа 1.0?</strong>
+            <span style="font-size:13.5px;color:#d0b792;">Открывай Atlas Helper: зум, тултипы RU/EN на каждый нод, подсветка 1–3 очереди и вкладка Мастеров.</span>
+          </div>
+          <a class="btn btn-emerald" href="./atlas-helper.html">Запустить Atlas Helper &rarr;</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>PoE 2 Field Guide &middot; Фарм, Атлас 1.0 и Hideout</span>
+    <span><a href="./crafting.html">&larr; Крафт 1.0.1.1</a> &middot; <a href="./uniques.html">152 Уника &rarr;</a></span>
+  </footer>
+
+  <script src="./assets/js/common.js"></script>
+  <script src="./assets/js/farming.js"></script>
+</body>
+</html>

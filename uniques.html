@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>152 Дорогих уника 1.0 — PoE 2 Field Guide</title>
+  <meta name="description" content="Справочник 152 ликвидных уников Path of Exile 2 (1.0 Conquerors of Wraeclast) с игровыми иконками, живым поиском, фильтрами по тирам цены и слотам." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="152 Дорогих уника 1.0 с иконками — PoE 2 Field Guide" />
+  <meta property="og:description" content="Живой поиск по RU/EN названию, базе и роли предмета, фильтры по цене (от 0.4 Div до джекпотов 10+ Div) и источнику дропа." />
+  <meta property="og:image" content="https://denisov-sergey.github.io/poe2-field-guide/assets/art/header-vignette.jpg" />
+  <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">
+          <img src="./assets/icons/divine.png" alt="Divine Orb" />
+        </span>
+        <span>
+          <span class="brand-title">PoE 2 Field Guide</span>
+          <span class="brand-sub">Полевой дневник Wraeclast</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="./index.html">Главная</a>
+        <a class="nav-link" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
+        <a class="nav-link is-active" href="./uniques.html">152 Уника</a>
+        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="league-select-wrap">
+          <label for="league-select">Лига:</label>
+          <select id="league-select" class="league-select" aria-label="Выбор лиги">
+            <option value="1.0" selected>1.0 Conquerors of Wraeclast</option>
+            <option value="future" disabled>1.1+ (архитектура готова)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <article class="parchment-page">
+      <header class="page-header">
+        <div>
+          <span class="wax-seal">152 UNIQUES &middot; LIVE SEARCH</span>
+          <h1>152 Дорогих уника 1.0</h1>
+          <p>
+            Быстрый справочник дропа для карт и Ритуала (120 мировых/ритуальных + 32 боссовых уника от 10c+).
+            Ищи по RU/EN названию, базе или описанию, почему предмет стоит Divine.
+          </p>
+        </div>
+        <div class="recipe-metrics-row">
+          <span class="badge badge-gold num">18 джекпотов 10+ Div</span>
+          <span class="badge badge-emerald num">120 карт/Ритуал &middot; 32 боссовых</span>
+        </div>
+      </header>
+
+      <div class="callout callout-gold" style="margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <span style="font-size:13.5px;">
+          <strong>Срез рынка: 21.12.2026 (1 Div = 24.6c)</strong> &middot; цены меняются ежедневно &mdash; сверяй live на <a href="https://poe.ninja/poe2/economy/conquerors" target="_blank" rel="noopener noreferrer">poe.ninja</a>
+        </span>
+        <span class="badge badge-gold num">Срез цен: 21.12.2026</span>
+      </div>
+
+      <!-- Search, Slot & Sort Controls -->
+      <section aria-label="Поиск и фильтры уников">
+        <div class="uniques-toolbar">
+          <div>
+            <label class="field-label" for="uniques-search">Поиск (RU / EN / база / заметка)</label>
+            <input id="uniques-search" class="field-input" type="search" placeholder="Например: Headhunter, пояс, Spirit, крит..." autocomplete="off" />
+          </div>
+
+          <div>
+            <label class="field-label" for="uniques-slot">Слот экипировки</label>
+            <select id="uniques-slot" class="field-select">
+              <option value="all">Все слоты</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="uniques-sort">Сортировка</label>
+            <select id="uniques-sort" class="field-select">
+              <option value="price-desc">Цена: сначала дорогие</option>
+              <option value="price-asc">Цена: сначала дешёвые</option>
+              <option value="name-asc">Название: A &rarr; Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tier-chips" role="group" aria-label="Фильтр по тиру и источнику">
+          <button class="chip-btn is-active" type="button" data-tier-filter="all">Все (152)</button>
+          <button class="chip-btn" type="button" data-tier-filter="jackpot">Джекпоты 10+ Div</button>
+          <button class="chip-btn" type="button" data-tier-filter="mid">3–10 Div</button>
+          <button class="chip-btn" type="button" data-tier-filter="good">1–3 Div</button>
+          <button class="chip-btn" type="button" data-tier-filter="bread">0.4–1 Div</button>
+          <button class="chip-btn" type="button" data-tier-filter="boss">Только с боссов</button>
+        </div>
+
+        <div class="uniques-meta-bar">
+          <strong id="uniques-count" class="num">Загрузка каталога 152 уников...</strong>
+          <button id="uniques-reset" class="btn btn-sm" type="button">Сбросить фильтры</button>
+        </div>
+
+        <div id="uniques-grid" class="uniques-grid" aria-live="polite"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>PoE 2 Field Guide &middot; Каталог 152 дорогих уников (срез poe.ninja + poe2db.tw)</span>
+    <span><a href="./farming.html">&larr; Фарм и Атлас</a> &middot; <a href="./atlas-helper.html">Atlas Helper &rarr;</a></span>
+  </footer>
+
+  <script src="./assets/js/common.js"></script>
+  <script src="./assets/js/uniques.js"></script>
+</body>
+</html>

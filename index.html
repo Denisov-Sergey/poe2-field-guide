@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PoE 2 Field Guide — Полевой дневник Wraeclast (1.0.1)</title>
+  <meta name="description" content="Справочник по Path of Exile 2 (1.0.1 Conquerors of Wraeclast): проверенные EV-рецепты крафта, фарм и Атлас, 152 дорогих уника и интерактивный Atlas Helper." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PoE 2 Field Guide — Полевой дневник Wraeclast (1.0.1)" />
+  <meta property="og:description" content="Крафт с живым EV-калькулятором, стратегии фарма и 4 дерева Атласа, 152 ликвидных уника с иконками и интерактивный Atlas Helper." />
+  <meta property="og:image" content="https://denisov-sergey.github.io/poe2-field-guide/assets/art/header-vignette.jpg" />
+  <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">
+          <img src="./assets/icons/divine.png" alt="Divine Orb" />
+        </span>
+        <span>
+          <span class="brand-title">PoE 2 Field Guide</span>
+          <span class="brand-sub">Полевой дневник Wraeclast</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link is-active" href="./index.html">Главная</a>
+        <a class="nav-link" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
+        <a class="nav-link" href="./uniques.html">152 Уника</a>
+        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="league-select-wrap">
+          <label for="league-select">Лига:</label>
+          <select id="league-select" class="league-select" aria-label="Выбор лиги">
+            <option value="1.0" selected>1.0 Conquerors of Wraeclast</option>
+            <option value="future" disabled>1.1+ (архитектура готова)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <article class="parchment-page">
+      <!-- Hero Banner -->
+      <section class="hero-banner">
+        <div>
+          <div class="hero-kicker">
+            <span class="wax-seal">1.0.1 &middot; CONQUERORS</span>
+            <span>Срез рынка: 30.12.2026</span>
+          </div>
+          <h1 class="hero-title">Полевой дневник Wraeclast</h1>
+          <p class="hero-lead">
+            Практический справочник для компании по <strong>Path of Exile 2 (1.0.1)</strong>:
+            6 направлений крафта (5 конвейерных рецептов + хай-энд мета) с живым EV-калькулятором, проверенные стратегии фарма и деревья Атласа,
+            каталог 152 дорогих уников и оффлайн-интерактивный Atlas Helper.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./crafting.html">Открыть Крафт и EV-калькулятор &rarr;</a>
+            <a class="btn" href="./uniques.html">Поиск по 152 уникам</a>
+            <a class="btn btn-emerald" href="./atlas-helper.html">Atlas Helper (4 дерева)</a>
+          </div>
+        </div>
+
+        <figure class="vignette-frame" style="margin:0;">
+          <img src="./assets/art/header-vignette.jpg" alt="Акварельная виньетка: Кузница и Колодец Душ Wraeclast" />
+          <figcaption class="vignette-caption">
+            <span>Кузница и Колодец Душ &middot; Wraeclast</span>
+            <span class="num">N = 50,000 MC</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- Market Snapshot Strip -->
+      <section aria-label="Срез рынка лиги">
+        <div class="section-head" style="margin-top:0;">
+          <h2>Срез рынка лиги (30.12.2026)</h2>
+          <span class="section-sub">Ориентир по poe.ninja &middot; Conquerors of Wraeclast</span>
+        </div>
+
+        <div class="market-strip">
+          <div class="market-pill">
+            <span class="inv-slot inv-slot-sm slot-gold">
+              <img src="./assets/icons/divine.png" alt="Divine Orb" />
+            </span>
+            <div>
+              <div class="market-pill-label">Курс 1 Divine</div>
+              <div class="market-pill-val num">345.5 Ex</div>
+            </div>
+          </div>
+
+          <div class="market-pill">
+            <span class="inv-slot inv-slot-sm">
+              <img src="./assets/icons/chaos.png" alt="Chaos Orb" />
+            </span>
+            <div>
+              <div class="market-pill-label">1 Divine в Chaos</div>
+              <div class="market-pill-val num">13.45 Chaos</div>
+            </div>
+          </div>
+
+          <div class="market-pill">
+            <span class="inv-slot inv-slot-sm slot-gold">
+              <img src="./assets/icons/headhunter.png" alt="Headhunter" />
+            </span>
+            <div>
+              <div class="market-pill-label">Headhunter</div>
+              <div class="market-pill-val num">298 Div</div>
+            </div>
+          </div>
+
+          <div class="market-pill">
+            <span class="inv-slot inv-slot-sm slot-crimson">
+              <img src="./assets/icons/omen-of-light.png" alt="Omen of Light" />
+            </span>
+            <div>
+              <div class="market-pill-label">Omen of Light</div>
+              <div class="market-pill-val num">23.6 Div</div>
+            </div>
+          </div>
+
+          <div class="market-pill">
+            <span class="inv-slot inv-slot-sm slot-emerald">
+              <img src="./assets/icons/essence-of-horror.png" alt="Essence of Horror" />
+            </span>
+            <div>
+              <div class="market-pill-label">Essence of Horror</div>
+              <div class="market-pill-val num">1.27 Div</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Main Sections Hub -->
+      <section class="section-block" aria-label="Разделы портала">
+        <div class="section-head">
+          <h2>Разделы справочника</h2>
+          <span class="section-sub">Все данные проверены по beta.craftofexile.com, PoB2 Lua и poe2db.tw</span>
+        </div>
+
+        <div class="hub-grid">
+          <a class="hub-card hub-card-featured" href="./crafting.html">
+            <div>
+              <div class="hub-card-top">
+                <span class="inv-slot inv-slot-lg slot-gold">
+                  <img src="./assets/icons/massive-mitts.png" alt="Massive Mitts" />
+                </span>
+                <div>
+                  <span class="badge badge-gold" style="margin-bottom:6px;">Главный раздел &middot; 6 направлений</span>
+                  <h3>Крафт 1.0.1 и живой EV-калькулятор</h3>
+                </div>
+              </div>
+              <p style="margin-top:12px;">
+                Подробные боевые инструкции для 6 направлений: Перчатки 2S <em>Massive Mitts</em> (ТОП-1, в плюсе даже на обвале рынка),
+                докрафт ботинок <em>Sandsworn Sandals</em>, кольца <em>Flesh x5 + Sinistral</em>, амулеты <em>+3 &rarr; +4 Breach</em>,
+                2H булава <em>Massive Greathammer</em> и новая вкладка <strong>«Хай-энд мета»</strong> (2H Меч, Gold Ring 50%+ Rarity, Mnemonic/MoM).
+              </p>
+              <ul class="hub-meta-list" style="margin-top:12px;">
+                <li>Визуальные цепочки сфер со стрелками и ценами в Divine</li>
+                <li>Базы, входы A/B, цели по префиксам/суффиксам и деревья решений при фейле</li>
+                <li>Живой EV-калькулятор (цена базы, 3 сценария рынка, точка безубыточности, P90 банк)</li>
+                <li>2 рисованных постера с Lightbox-увеличением и 5 ловушек патча</li>
+              </ul>
+            </div>
+            <div class="hub-card-foot">
+              <span>Перейти к рецептам и калькулятору</span>
+              <span>&rarr;</span>
+            </div>
+          </a>
+
+          <a class="hub-card" href="./farming.html">
+            <div>
+              <div class="hub-card-top">
+                <span class="inv-slot slot-emerald">
+                  <img src="./assets/icons/omen-of-whittling.png" alt="Omen of Whittling" />
+                </span>
+                <div>
+                  <span class="badge badge-emerald" style="margin-bottom:5px;">Атлас + Hideout</span>
+                  <h3>Фарм валюты, Атлас и Hideout</h3>
+                </div>
+              </div>
+              <p style="margin-top:10px;">
+                Сравнение стратегий (<em>Abyss + Delirium + Ritual</em>, <em>Grand Expedition</em>, <em>Castles</em>, <em>Breach</em>),
+                4 дерева Атласа, этапы табличек, 36 талантов Мастеров (Хильда, Дориани, Джадо) и 3 рабочих метода Hideout-фарма.
+              </p>
+            </div>
+            <div class="hub-card-foot">
+              <span>Открыть стратегии фарма</span>
+              <span>&rarr;</span>
+            </div>
+          </a>
+
+          <a class="hub-card" href="./uniques.html">
+            <div>
+              <div class="hub-card-top">
+                <span class="inv-slot slot-gold">
+                  <img src="./assets/icons/headhunter.png" alt="Headhunter" />
+                </span>
+                <div>
+                  <span class="badge badge-gold" style="margin-bottom:5px;">152 предмета с иконками</span>
+                  <h3>152 Дорогих уника 1.0</h3>
+                </div>
+              </div>
+              <p style="margin-top:10px;">
+                Мгновенный поиск по RU/EN названию, базе и описанию «на что смотреть», фильтры по тирам цены
+                (от 0.4 Div до джекпотов 10+ Div), слотам и боссам.
+              </p>
+            </div>
+            <div class="hub-card-foot">
+              <span>Открыть каталог уников</span>
+              <span>&rarr;</span>
+            </div>
+          </a>
+
+          <a class="hub-card hub-card-wide" href="./atlas-helper.html">
+            <div>
+              <div class="hub-card-top">
+                <span class="inv-slot">
+                  <img src="./assets/icons/pale-sovereigns-demand.png" alt="Atlas Helper" />
+                </span>
+                <div>
+                  <span class="badge" style="margin-bottom:5px;">Интерактивная карта</span>
+                  <h3>Atlas Helper (4 реальных дерева)</h3>
+                </div>
+              </div>
+              <p style="margin-top:10px;">
+                Интерактивный просмотрщик реальных деревьев Атласа PoE 2 1.0 (Ритуал, Глобальный, Делириум, Бездна)
+                с приоритетами прокачки 1–3 очереди и панелью Мастеров 4&times;3.
+              </p>
+            </div>
+            <div class="hub-card-foot">
+              <span>Запустить Atlas Helper</span>
+              <span>&rarr;</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Top 3 Survival Rules in 1.0.1 -->
+      <section class="section-block" aria-label="Топ-3 правила выживания в патче 1.0.1">
+        <div class="section-head">
+          <h2>Топ-3 правила выживания в патче 1.0.1</h2>
+          <span class="section-sub">На чём чаще всего теряют Divine</span>
+        </div>
+
+        <div class="rules-grid">
+          <div class="callout callout-emerald">
+            <div class="callout-title">1. Фракционные омены — только Weapon &amp; Jewellery</div>
+            <p style="font-size:13.5px;">
+              <strong>Omen of the Liege / Sovereign / Blackblooded</strong> работают <strong>только на Оружии и Бижутерии</strong>
+              и гарантируют <strong>1 слот из 3</strong> (на кольцах с <em>Sovereign</em> — <strong>54.7%</strong> на любой Chaos-гибрид).
+              На броне (перчатки/ботинки) они несовместимы — крути строго <strong>Dextral Necromancy + Preserved Rib</strong>!
+            </p>
+          </div>
+
+          <div class="callout callout-crimson">
+            <div class="callout-title">2. Не жги Omen of Light (23.6d) на конвейере</div>
+            <p style="font-size:13.5px;">
+              Профит конвейерных рецептов на <strong>41–64% держится на сливе «середняков»</strong> за 3–14 Div.
+              Снимать неудачный Desecrated через <em>Omen of Light</em> выгодно только на BiS-вещах ценой от 150+ Div.
+            </p>
+          </div>
+
+          <div class="callout callout-gold">
+            <div class="callout-title">3. Проверяй суффиксы и Sinistral до клика</div>
+            <p style="font-size:13.5px;">
+              На кольцах без <strong>Omen of Sinistral Exaltation (0.061d)</strong> буст от <em>Flesh Catalyst</em> уходит в суффиксы и роняет EV с +0.51d в минус.
+              На перчатках не жми <em>Dextral Necromancy</em> при 3/3 суффиксах — шанс 1 к 3 снести <em>Horror</em> (1.27d).
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>PoE 2 Field Guide &middot; Лига 1.0.1 Conquerors of Wraeclast &middot; Справочник для компании друзей</span>
+    <span>Источники: beta.craftofexile.com &middot; poe.ninja (30.12.2026) &middot; poe2db.tw &middot; PoB2 Lua</span>
+  </footer>
+
+  <script src="./assets/js/common.js"></script>
+</body>
+</html>

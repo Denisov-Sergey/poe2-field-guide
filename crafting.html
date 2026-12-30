@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Крафт 1.0.1 и EV-калькулятор — PoE 2 Field Guide</title>
+  <meta name="description" content="6 направлений крафта Path of Exile 2 (1.0.1): перчатки Massive Mitts, ботинки Sandsworn Sandals, кольца Flesh x5, амулеты +4 Breach, 2H булава, хай-энд мета + живой EV-калькулятор." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Крафт 1.0.1 и живой EV-калькулятор — PoE 2 Field Guide" />
+  <meta property="og:description" content="Визуальные цепочки сфер, альтернативные базы, цели префиксов/суффиксов, деревья решений при фейле и интерактивный EV-калькулятор." />
+  <meta property="og:image" content="https://denisov-sergey.github.io/poe2-field-guide/assets/art/header-vignette.jpg" />
+  <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">
+          <img src="./assets/icons/divine.png" alt="Divine Orb" />
+        </span>
+        <span>
+          <span class="brand-title">PoE 2 Field Guide</span>
+          <span class="brand-sub">Полевой дневник Wraeclast</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="./index.html">Главная</a>
+        <a class="nav-link is-active" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
+        <a class="nav-link" href="./uniques.html">152 Уника</a>
+        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="league-select-wrap">
+          <label for="league-select">Лига:</label>
+          <select id="league-select" class="league-select" aria-label="Выбор лиги">
+            <option value="1.0" selected>1.0 Conquerors of Wraeclast</option>
+            <option value="future" disabled>1.1+ (архитектура готова)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <article class="parchment-page">
+      <header class="page-header">
+        <div>
+          <span class="wax-seal">1.0.1 &middot; FACT-CHECKED 30.12</span>
+          <h1>Крафт 1.0.1 — Боевые рецепты, Хай-энд мета и EV-калькулятор</h1>
+          <p>
+            Все 6 направлений проверены по <strong>beta.craftofexile.com (1.0.1)</strong>, live <em>poe2db.tw</em>,
+            весам <em>PoB2 ModItem.lua / ModVeiled.lua</em> и прогнаны через Монте-Карло (<code>N = 50,000</code>) по ценам <code>30.12.2026</code>.
+            В каждом рецепте: цепочка сфер, выбор базы, что ловить и чёткий план при неудачном проке.
+          </p>
+        </div>
+        <div class="recipe-metrics-row">
+          <span class="badge badge-gold num">1 Div = 345.5 Ex</span>
+          <span class="badge num">1 Div = 13.45 Chaos</span>
+          <a class="btn btn-sm btn-primary" href="#ev-calculator">К EV-калькулятору &darr;</a>
+        </div>
+      </header>
+
+      <!-- 6 Recipe Tabs -->
+      <section aria-label="Направления крафта">
+        <div class="tab-bar" role="tablist" aria-label="Выбор рецепта крафта">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-recipe-tab="gloves">
+            <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/massive-mitts.png" alt="Massive Mitts" /></span>
+            <span>
+              <strong>1. Перчатки 2S (ТОП-1)</strong>
+              <span class="tab-sub">Horror + Rib (БЕЗ Liege!) &middot; +89% ROI</span>
+            </span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-recipe-tab="boots">
+            <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/sandsworn-sandals.png" alt="Sandsworn Sandals" /></span>
+            <span>
+              <strong>2. Ботинки ES (ТОП-2)</strong>
+              <span class="tab-sub">Докрафт 10d + Rib (БЕЗ Sovereign!)</span>
+            </span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-recipe-tab="rings">
+            <span class="inv-slot inv-slot-sm"><img src="./assets/icons/prismatic-ring.png" alt="Prismatic Ring" /></span>
+            <span>
+              <strong>3. Кольца (Flesh x5)</strong>
+              <span class="tab-sub">Sinistral + Sovereign (54.7%) &middot; 2.47d</span>
+            </span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-recipe-tab="amulets">
+            <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/solar-amulet.png" alt="Solar Amulet" /></span>
+            <span>
+              <strong>4. Амулеты +3 &rarr; +4</strong>
+              <span class="tab-sub">Melee/Spell/Minion +4 &middot; +5.12d EV</span>
+            </span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-recipe-tab="mace">
+            <span class="inv-slot inv-slot-sm"><img src="./assets/icons/massive-greathammer.png" alt="Massive Greathammer" /></span>
+            <span>
+              <strong>5. 2H Булава ilvl 82</strong>
+              <span class="tab-sub">Frac %Phys + 3 приёма @xD1RESTx</span>
+            </span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-recipe-tab="meta">
+            <span class="inv-slot inv-slot-sm slot-crimson"><img src="./assets/icons/fracturing-orb.png" alt="Хай-энд мета" /></span>
+            <span>
+              <strong>6. Хай-энд мета</strong>
+              <span class="tab-sub">@xD1RESTx &amp; @Unstoppablebtw (60–1000d)</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- ================= PANEL 1: GLOVES ================= -->
+        <div class="tab-panel is-active" data-recipe-panel="gloves" role="tabpanel">
+          <div class="recipe-header">
+            <div class="recipe-title-group">
+              <span class="inv-slot inv-slot-lg slot-gold">
+                <img src="./assets/icons/massive-mitts.png" alt="Massive Mitts" />
+              </span>
+              <div>
+                <span class="badge badge-emerald" style="margin-bottom:4px;">ТОП-1 &middot; В плюсе даже на обвале рынка (Pess +0.25d)</span>
+                <h2>Перчатки 2S Massive Mitts (Horror + Dextral Necro + Rib, БЕЗ Liege!)</h2>
+              </div>
+            </div>
+            <div class="recipe-metrics-row">
+              <span class="badge num">Круг: ~3.08 Div</span>
+              <span class="badge badge-emerald num">Base EV: +2.75 Div (+89.0%)</span>
+              <span class="badge badge-gold num">P(loss@10): 8.0% &middot; Банк ~12–17d</span>
+            </div>
+          </div>
+
+          <div class="callout callout-crimson" style="margin-bottom:14px;">
+            <div class="callout-title">Важно (патч 1.0.1): НЕ используй Omen of the Liege / Sovereign / Blackblooded на перчатках!</div>
+            <p style="font-size:13.5px;">
+              Фракционные омены (<code>Liege / Sovereign / Blackblooded</code>) работают <strong>ТОЛЬКО на Оружии и Бижутерии (Weapon / Jewellery)</strong> — на броне (перчатки/ботинки) игра выдаст ошибку несовместимости.
+              На перчатках <strong>Dextral Necromancy (0.345d) + Preserved Rib (0.010d)</strong> крутят общий пул из <strong>8 veiled-суффиксов</strong> (3 гибридных Chaos-реза):
+              до <strong>82.1%</strong> увидеть любой Chaos-гибрид в чистом veiled-пуле (Base EV <strong>+2.75d</strong>, Pess <strong>+0.25d</strong>, Opt <strong>+3.94d</strong>) и <strong>~50–58%</strong> при примеси базовых модов (Base EV <strong>+0.84..+1.37d</strong>).
+            </p>
+          </div>
+
+          <!-- Block 1: Visual Orb Chain -->
+          <div class="orb-chain-box">
+            <div class="block-kicker">1. Визуальная цепочка сфер со стрелками (цены 30.12.2026)</div>
+            <div class="orb-chain">
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm"><img src="./assets/icons/massive-mitts.png" alt="2S Massive Mitts" /></span>
+                <div>
+                  <div class="orb-step-name">База 2S ilvl 80+</div>
+                  <div class="orb-step-price num">~1.00 Div</div>
+                  <div class="orb-step-note">Rare с 1–2 стартовыми модами</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/omen-of-dextral-crystallisation.png" alt="Omen of Dextral Crystallisation" /></span>
+                <div>
+                  <div class="orb-step-name">Dextral Crystallisation</div>
+                  <div class="orb-step-price num">0.350 Div</div>
+                  <div class="orb-step-note">Защита префиксов</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/essence-of-horror.png" alt="Essence of Horror" /></span>
+                <div>
+                  <div class="orb-step-name">Essence of Horror</div>
+                  <div class="orb-step-price num">1.270 Div</div>
+                  <div class="orb-step-note">+60% Socketed Effect</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/omen-of-dextral-necromancy.png" alt="Omen of Dextral Necromancy" /></span>
+                <div>
+                  <div class="orb-step-name">Dextral Necromancy</div>
+                  <div class="orb-step-price num">0.345 Div</div>
+                  <div class="orb-step-note">S &le; 2! БЕЗ Omen of Liege</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/preserved-rib.png" alt="Preserved Rib" /></span>
+                <div>
+                  <div class="orb-step-name">Preserved Rib</div>
+                  <div class="orb-step-price num">0.010 Div</div>
+                  <div class="orb-step-note">3/8 пул: до 82.1% Chaos (50–58% смеш.)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm"><img src="./assets/icons/greater-exalted-orb.png" alt="Greater Exalted Orb" /></span>
+                <div>
+                  <div class="orb-step-name">Greater Exalt &times;2–4</div>
+                  <div class="orb-step-price num">~0.11 Div</div>
+                  <div class="orb-step-note">Добить свободные слоты</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-blocks-grid">
+            <!-- Block 2: Where to Start -->
+            <div class="recipe-block">
+              <h3>2. С чего начать (база и входы)</h3>
+              <p style="font-size:13.5px;">
+                <strong>Уровень и сокеты:</strong> строго <strong>Exceptional 2S</strong> (2 гнезда под руны — ради них и работает <em>Essence of Horror</em>) и <strong>ilvl 80+</strong> (открывает T1 Life, T1 Flat Phys/Ele и T1 AS).
+              </p>
+              <p style="font-size:13.5px;">
+                <strong>Альтернативные базы:</strong>
+                под <em>+2 Melee Skills</em> — <strong>Massive / Vaal / Titan Mitts</strong> (STR);
+                под <em>+2 Projectile Skills</em> и лучников — <strong>EV / ES 2S перчатки</strong> (например, <em>Sirenscale / Intricate Gloves</em> — механика <em>Dextral Necromancy + Preserved Rib</em> там идентична).
+              </p>
+              <div class="entry-split">
+                <div class="entry-box">
+                  <strong>Вход А — Чистая белая/синяя 2S база (~0.8–1.2d)</strong>
+                  Крутим префиксы дешёвым <em>Greater Exalt</em> (0.013d) или ловим 1 хороший префикс до траты <em>Horror</em>. Хорошо для массового конвейера.
+                </div>
+                <div class="entry-box">
+                  <strong>Вход Б — Готовая заготовка с 1–2 модами (~1.5–2.5d)</strong>
+                  Покупаем 2S перчатки с готовым <em>T1–T2 Life</em> или <em>T1 Flat Phys</em> + 1 открытым/мусорным суффиксом, сразу защищаем префиксы через <em>Dextral Crystallisation + Horror</em>.
+                </div>
+              </div>
+            </div>
+
+            <!-- Block 3: What to Catch -->
+            <div class="recipe-block">
+              <h3>3. Что именно ловить (цель и альтернативы)</h3>
+              <div class="mod-columns">
+                <div class="mod-col">
+                  <div class="mod-col-head">Префиксы (урон и выживаемость)</div>
+                  <ul class="mod-list">
+                    <li><strong>Джекпот:</strong> T1–T2 <code>+max Life (120–159)</code> + T1–T2 <code>Flat Phys</code> (или T1 <code>Flat Light/Cold</code>) + <code>%Armour/ES</code>.</li>
+                    <li><strong>Рабочая альтернатива:</strong> 1 хороший <code>Life</code> + 1 любой флэт урона (Fire/Cold/Light) или <code>Mana Leech</code>.</li>
+                    <li><strong>На слив:</strong> хотя бы <code>Life 80+</code> или один флэт + защита — в связке с <em>Horror + Chaos-гибрид</em> уходит за 4–7 Div.</li>
+                  </ul>
+                </div>
+                <div class="mod-col">
+                  <div class="mod-col-head">Суффиксы (главная цена вещи)</div>
+                  <ul class="mod-list">
+                    <li><strong>База конвейера:</strong> <code>+60% Socketed Effect</code> (<em>Horror</em>) + любой гибридный <code>Ele+Chaos Res</code> через <em>Dextral Necro + Preserved Rib</em> (до 82.1% в чистом 3/8 пуле, ~50–58% при примеси базовых модов).</li>
+                    <li><strong>Джекпот 3-й суффикс:</strong> <code>+2 Melee Skills</code> (0.585% на Greater Exalt) или <code>T1–T2 Attack Speed (12–16%)</code> (2.34%).</li>
+                    <li><strong>Альтернатива:</strong> <code>T1–T2 Crit Damage / Accuracy / All Res / Attributes</code> (продаётся за 12–28 Div).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Block 4: Decision Tree if Failed -->
+            <div class="recipe-block recipe-block-full">
+              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <div class="decision-grid">
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП ДО Horror: префиксы вышли совсем пустыми</div>
+                  Если при входе с белой базы первые 2–3 префикса — низкотирный мусор (без Life и флэтов), <strong>НЕ трать Essence of Horror (1.27d)</strong>. Перекинь базу <em>Chaos</em> или отложи, пока не зацепится хотя бы 1 годный префикс.
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП при 3/3 суффиксах: НЕ жми Dextral Necromancy!</div>
+                  Если на перчатках уже 3 суффикса (включая <em>Horror</em>), нажатие <em>Dextral Necromancy + Rib</em> снесёт случайный суффикс — <strong>шанс 1 к 3 уничтожить Horror (1.27d)</strong>. Всегда проверяй, что суффиксов <code>&le; 2</code>!
+                </div>
+                <div class="decision-card is-salvage">
+                  <div class="decision-title">3-й суффикс вышел мусором (67.6% попыток)</div>
+                  <strong>Сливай середняка за 4–7 Div!</strong> Именно эти середняки с <em>Horror + Chaos-гибридом</em> приносят <strong>63.7% всей выручки</strong> конвейера и окупают круги до джекпота.
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: НИКОГДА не жги Omen of Light (23.6d) на конвейере</div>
+                  Реролл за 23.6d на перчатках со средней ценой 5.5–28d мгновенно уводит EV в глубокий минус. <em>Omen of Light</em> оправдан только если у тебя уже есть <code>Horror + +2 Melee + T1 Life + T1 Flat</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 2: BOOTS ================= -->
+        <div class="tab-panel" data-recipe-panel="boots" role="tabpanel">
+          <div class="recipe-header">
+            <div class="recipe-title-group">
+              <span class="inv-slot inv-slot-lg slot-emerald">
+                <img src="./assets/icons/sandsworn-sandals.png" alt="Sandsworn Sandals" />
+              </span>
+              <div>
+                <span class="badge badge-emerald" style="margin-bottom:4px;">ТОП-2 &middot; Строго как докрафт готовых префиксов (4B)</span>
+                <h2>Ботинки Sandsworn Sandals (Докрафт 10d + Safe Horror + Rib, БЕЗ Sovereign!)</h2>
+              </div>
+            </div>
+            <div class="recipe-metrics-row">
+              <span class="badge num">Круг: ~11.99 Div</span>
+              <span class="badge badge-emerald num">Base EV: +2.50 Div (+20.9%)</span>
+              <span class="badge badge-gold num">P(loss@10): 6.6% &middot; Банк ~22d</span>
+            </div>
+          </div>
+
+          <div class="callout callout-crimson" style="margin-bottom:14px;">
+            <div class="callout-title">Важно (патч 1.0.1): НЕ используй Omen of the Sovereign на ботинках!</div>
+            <p style="font-size:13.5px;">
+              <code>Omen of the Liege / Sovereign / Blackblooded</code> работают <strong>ТОЛЬКО на Оружии и Бижутерии</strong> — на броне игра выдаст ошибку несовместимости.
+              На ботинках <strong>Dextral Necromancy (0.345d) + Preserved Rib (0.010d)</strong> крутят общий пул из <strong>15 veiled-суффиксов</strong>:
+              <strong>51.6%</strong> на любой из 3 Chaos-гибридов и <strong>63.7%</strong> на Chaos-гибрид или <em>Corrupted Blood Immunity</em> (Pess <strong>-3.63d</strong>, Opt <strong>+5.51d</strong>).
+            </p>
+          </div>
+
+          <div class="orb-chain-box">
+            <div class="block-kicker">1. Визуальная цепочка сфер со стрелками (цены 30.12.2026)</div>
+            <div class="orb-chain">
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/sandsworn-sandals.png" alt="Ready Prefix Boots" /></span>
+                <div>
+                  <div class="orb-step-name">Заготовка 2S (MS + ES)</div>
+                  <div class="orb-step-price num">8.0–10.0 Div</div>
+                  <div class="orb-step-note">Готовые 30–35% MS + 2&times;ES</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/omen-of-dextral-crystallisation.png" alt="Omen of Dextral Crystallisation" /></span>
+                <div>
+                  <div class="orb-step-name">Dextral Crystallisation</div>
+                  <div class="orb-step-price num">0.350 Div</div>
+                  <div class="orb-step-note">100% сейф префиксов</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/essence-of-horror.png" alt="Essence of Horror" /></span>
+                <div>
+                  <div class="orb-step-name">Essence of Horror</div>
+                  <div class="orb-step-price num">1.270 Div</div>
+                  <div class="orb-step-note">+60% к рунам (MS/ES)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/omen-of-dextral-necromancy.png" alt="Omen of Dextral Necromancy" /></span>
+                <div>
+                  <div class="orb-step-name">Dextral Necromancy</div>
+                  <div class="orb-step-price num">0.345 Div</div>
+                  <div class="orb-step-note">БЕЗ Omen of Sovereign!</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/preserved-rib.png" alt="Preserved Rib" /></span>
+                <div>
+                  <div class="orb-step-name">Preserved Rib</div>
+                  <div class="orb-step-price num">0.010 Div</div>
+                  <div class="orb-step-note">51.6% Chaos / 63.7% Chaos+CB</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm"><img src="./assets/icons/greater-exalted-orb.png" alt="Greater Exalted Orb" /></span>
+                <div>
+                  <div class="orb-step-name">Greater Exalt</div>
+                  <div class="orb-step-price num">0.013 Div</div>
+                  <div class="orb-step-note">Финальный 3-й суффикс</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-blocks-grid">
+            <div class="recipe-block">
+              <h3>2. С чего начать (база и входы)</h3>
+              <p style="font-size:13.5px;">
+                <strong>Уровень и сокеты:</strong> <strong>ilvl 82+</strong> (нужен для T1 <code>35% Movement Speed</code>) и строго <strong>2S (Exceptional)</strong>.
+              </p>
+              <p style="font-size:13.5px;">
+                <strong>Альтернативные базы:</strong> помимо чистых ES <strong>Sandsworn Sandals / Sekhema Sandals</strong>, отлично продаются <strong>Fortress Sabatons</strong> (STR/Armour под Life-билды) и гибридные <strong>EV/ES 2S</strong> ботинки.
+              </p>
+              <div class="entry-split">
+                <div class="entry-box" style="border-color:var(--crimson-border);background:var(--crimson-bg);">
+                  <strong>Вход А — Чистая 2S база с нуля (НЕ ДЕЛАТЬ!)</strong>
+                  У ботинок <strong>0 Desecrated-префиксов</strong>. Выбить <code>35% MS + 2&times;T1–T3 ES</code> через <em>Greater Exalt</em> с нуля стоит в среднем <strong>86.1 Div</strong> (шанс 2.37%).
+                </div>
+                <div class="entry-box" style="border-color:var(--emerald-border);background:var(--emerald-bg);">
+                  <strong>Вход Б — Готовые префиксы за 8–10d (РАБОЧИЙ!)</strong>
+                  Покупаем на Trade 2 (<em>Instant Buyout</em>) готовые 2S ботинки с <code>30–35% MS + 2 хороших ES</code> и мусорными суффиксами. Докрафт суффиксов стоит ровно <strong>~1.99 Div</strong>!
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block">
+              <h3>3. Что именно ловить (цель и альтернативы)</h3>
+              <div class="mod-columns">
+                <div class="mod-col">
+                  <div class="mod-col-head">Префиксы (покупаем готовыми!)</div>
+                  <ul class="mod-list">
+                    <li><strong>Топ:</strong> <code>35% MS</code> + <code>T1–T2 Flat ES</code> + <code>T1–T2 %ES</code> (либо <code>T1 Life + %Armour</code> для Sabatons).</li>
+                    <li><strong>Рабочий вход:</strong> <code>30% MS</code> + высокий суммарный ES — база стоит 6–8d и всё равно отлично масштабируется <em>Horror</em>.</li>
+                  </ul>
+                </div>
+                <div class="mod-col">
+                  <div class="mod-col-head">Суффиксы (докрафчиваем за 1.99d)</div>
+                  <ul class="mod-list">
+                    <li><strong>Гарантия:</strong> <code>+60% Socketed Effect</code> (<em>Horror</em>).</li>
+                    <li><strong>Preserved Rib (общий пул 15 суффиксов):</strong> любой гибридный <code>Ele+Chaos Res</code> (<strong>51.6%</strong>) или <code>Corrupted Blood Immunity</code> (вместе <strong>63.7%</strong>!).</li>
+                    <li><strong>3-й суффикс (Greater Exalt):</strong> T1–T2 <code>Res / Intelligence / Dexterity / Chaos Res</code> &rarr; 21–32+ Div.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block recipe-block-full">
+              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <div class="decision-grid">
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП на покупке базы: дороже 12 Div не брать!</div>
+                  При базе 8d &rarr; EV <strong>+4.50d</strong>, при 10d &rarr; <strong>+2.50d</strong>, при 12d &rarr; <strong>+0.50d</strong>. Если рынок перегрет и заготовка стоит 13d+, прибыль съедается.
+                </div>
+                <div class="decision-card is-salvage">
+                  <div class="decision-title">Rib не дал Chaos Res, но дал Corrupted Blood</div>
+                  <strong>Бери Corrupted Blood Immunity!</strong> Вместе с <em>Horror</em> ботинки спокойно уходят за 14–18 Div.
+                </div>
+                <div class="decision-card is-salvage">
+                  <div class="decision-title">3-й суффикс вышел мусором (42.6% случаев)</div>
+                  Префиксы и <em>Horror</em> остались нетронутыми — выставляй на слив за <strong>9.5–11 Div</strong> (лёгкий минус). <strong>Не трать 23.6d на Omen of Light!</strong>
+                </div>
+                <div class="decision-card is-go">
+                  <div class="decision-title">Бонус к цене: вставь руну на +5% MS перед продажей</div>
+                  Вставка <em>Farrul's Rune of the Chase</em> переводит 35% MS ботинки в фильтр <strong>40%+ MS</strong> на Trade 2 — продаются заметно быстрее и дороже.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 3: RINGS ================= -->
+        <div class="tab-panel" data-recipe-panel="rings" role="tabpanel">
+          <div class="recipe-header">
+            <div class="recipe-title-group">
+              <span class="inv-slot inv-slot-lg">
+                <img src="./assets/icons/prismatic-ring.png" alt="Prismatic Ring" />
+              </span>
+              <div>
+                <span class="badge badge-gold" style="margin-bottom:4px;">Бюджетный вход 2.47d &middot; Честная механика Well of Souls</span>
+                <h2>Кольца Prismatic / Gold Ring (Flesh x4 + Sinistral + Sovereign)</h2>
+              </div>
+            </div>
+            <div class="recipe-metrics-row">
+              <span class="badge num">Круг: ~2.47 Div</span>
+              <span class="badge badge-emerald num">Base EV: +0.51 Div (+20.7%)</span>
+              <span class="badge badge-crimson num">P(loss@10): 46.5% &middot; Банк ~17d</span>
+            </div>
+          </div>
+
+          <div class="callout callout-gold" style="margin-bottom:14px;">
+            <div class="callout-title">Честная механика Well of Souls на бижутерии (патч 1.0.1)</div>
+            <p style="font-size:13.5px;">
+              <strong>Omen of the Sovereign (0.0011d)</strong> работает на бижутерии, но гарантирует ровно <strong>1 Ulaman-слот из 3</strong>
+              (<code>~25%</code> увидеть конкретный <em>Lightning+Chaos Res</em> в этом слоте + 2 слота общего пула = <strong>54.7%</strong> на любой Chaos-гибрид против <strong>51.6%</strong> без омена).
+              Омен почти бесплатен и добавляет <code>+3.0%</code> к шансу Chaos-реза (Pess <strong>-0.63d</strong>, Opt <strong>+1.22d</strong>), но высокой стабильности здесь нет — <code>P(loss@10) = 46.5%</code>.
+            </p>
+          </div>
+
+          <div class="orb-chain-box">
+            <div class="block-kicker">1. Визуальная цепочка сфер со стрелками (цены 30.12.2026)</div>
+            <div class="orb-chain">
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm"><img src="./assets/icons/prismatic-ring.png" alt="Ring Base" /></span>
+                <div>
+                  <div class="orb-step-name">База ilvl 79+ (2 мода)</div>
+                  <div class="orb-step-price num">~1.50 Div</div>
+                  <div class="orb-step-note">1 флэт T1–T2 + 1 рез/атрибут</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-crimson"><img src="./assets/icons/flesh-catalyst.png" alt="Flesh Catalyst" /></span>
+                <div>
+                  <div class="orb-step-name">Flesh Catalyst &times;4 (20%)</div>
+                  <div class="orb-step-price num">0.329 Div</div>
+                  <div class="orb-step-note">Вес Life &times;5.0!</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/omen-of-catalysing-exaltation.png" alt="Omen of Catalysing Exaltation" /></span>
+                <div>
+                  <div class="orb-step-name">Catalysing + Sinistral Ex</div>
+                  <div class="orb-step-price num">0.191 Div</div>
+                  <div class="orb-step-note">0.130d + 0.061d (ОБЯЗАТЕЛЬНО!)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm"><img src="./assets/icons/greater-exalted-orb.png" alt="Greater Exalted Orb" /></span>
+                <div>
+                  <div class="orb-step-name">Greater Exalt &times;2</div>
+                  <div class="orb-step-price num">0.025 Div</div>
+                  <div class="orb-step-note">Шанс Life: 27.75%</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/omen-of-the-sovereign.png" alt="Omen of the Sovereign" /></span>
+                <div>
+                  <div class="orb-step-name">Dextral Necro + Sovereign</div>
+                  <div class="orb-step-price num">0.346 Div</div>
+                  <div class="orb-step-note">1 Ulaman слот из 3 (+2 общих)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/preserved-collarbone.png" alt="Preserved Collarbone" /></span>
+                <div>
+                  <div class="orb-step-name">Preserved Collarbone</div>
+                  <div class="orb-step-price num">0.084 Div</div>
+                  <div class="orb-step-note">54.7% любой Chaos-гибрид</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-blocks-grid">
+            <div class="recipe-block">
+              <h3>2. С чего начать (база и входы)</h3>
+              <p style="font-size:13.5px;">
+                <strong>Уровень базы:</strong> <strong>ilvl 79+</strong> (открывает T1 Flat Phys/Ele 75+ и топовые резисты).
+              </p>
+              <p style="font-size:13.5px;">
+                <strong>Альтернативные базы:</strong>
+                <strong>Prismatic Ring</strong> (универсальный All Res, самый ликвидный),
+                <strong>Gold Ring</strong> (под MF/Rarity-билды),
+                <strong>Breach Ring</strong> (берёт <strong>40% Flesh Catalyst = &times;7.4 к весу Life</strong>, шанс Life растёт до 33.97%, но база и катализаторы дороже),
+                <strong>Amethyst Ring</strong> (встроенный Chaos Res).
+              </p>
+              <div class="entry-split">
+                <div class="entry-box">
+                  <strong>Вход А — Синяя 2-модовая база (~1.2–1.5d)</strong>
+                  Покупаем или прокручиваем 1 нужный T1–T2 флэт урона (Phys/Light/Cold) + 1 хороший суффикс (Res/Cast/Attributes), апаем в Rare и запускаем связку <em>Flesh + Sinistral</em>.
+                </div>
+                <div class="entry-box">
+                  <strong>Вход Б — Незакрытый Rare с 2 флэтами (~2–3d)</strong>
+                  Если попалось кольцо с 2 флэтами и 1 открытым префиксом — <em>Flesh + Catalysing + Sinistral Exalt</em> закрывает 3-й префикс в Life с шансом ~28%.
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block">
+              <h3>3. Что именно ловить (цель и альтернативы)</h3>
+              <div class="mod-columns">
+                <div class="mod-col">
+                  <div class="mod-col-head">Префиксы (флэты + Life)</div>
+                  <ul class="mod-list">
+                    <li><strong>Джекпот:</strong> 2&times; T1–T2 <code>Flat Phys / Light / Cold</code> + T1–T2 <code>+max Life (100–139)</code>.</li>
+                    <li><strong>Альтернатива:</strong> <code>T1 Life</code> + 1 сильный флэт + <code>%Rarity</code> (на Gold Ring) или <code>Mana / Evasion</code>.</li>
+                    <li><strong>Середняк:</strong> 1 флэт + Life или 2 флэта без Life (при хороших суффиксах уходит за ~3 Div).</li>
+                  </ul>
+                </div>
+                <div class="mod-col">
+                  <div class="mod-col-head">Суффиксы (резисты + Chaos)</div>
+                  <ul class="mod-list">
+                    <li><strong>Well of Souls с Sovereign:</strong> 1 слот Ulaman (~25% на <code>Lightning+Chaos Res</code>) + 2 общих слота = <strong>54.7%</strong> на любой Chaos-гибрид (против 51.6% без омена).</li>
+                    <li><strong>Джекпот:</strong> <code>Ele+Chaos Res</code> + 2&times; T1–T2 <code>Ele Res / All Res / Attributes / Cast Speed</code> (16–45+ Div).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block recipe-block-full">
+              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <div class="decision-grid">
+                <div class="decision-card is-stop">
+                  <div class="decision-title">КРИТИЧЕСКИЙ СТОП: забыл Omen of Sinistral Exaltation!</div>
+                  Без <em>Sinistral Exaltation</em> (0.061d) множитель <em>Flesh Catalyst</em> улетает в суффиксы (<em>Life Regen / Leech / Life on Kill</em>). Шанс <code>+max Life</code> падает вдвое, а EV рушится в минус (потеря <strong>0.82 Div</strong> с круга!).
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: НИКОГДА не спасай фейл через Auric / Eternal Gold!</div>
+                  <em>Auric Gold</em> (1.74d) и <em>Eternal Gold</em> (6.58d) дают строго <strong>отрицательный EV (-0.24d .. -5.50d)</strong>. При цене свежей 2-модовой базы 1.50d сломанное кольцо всегда дешевле бросить.
+                </div>
+                <div class="decision-card is-salvage">
+                  <div class="decision-title">Не прокнул Life, но зашли 2–3 хороших резиста (41.2%)</div>
+                  Не трать больше ни одной сферы — выставляй за <strong>2.5–3.5 Div</strong>. Эти середняки дают 41.4% выручки.
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">Полный брик (50.8% попыток)</div>
+                  Не сжигай <em>Chaos / Annul / Whittling</em> в попытке «отбить» 2.47 Div. Фиксируй убыток и бери следующую базу — при серии из 20+ кругов математика выравнивается.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 4: AMULETS ================= -->
+        <div class="tab-panel" data-recipe-panel="amulets" role="tabpanel">
+          <div class="recipe-header">
+            <div class="recipe-title-group">
+              <span class="inv-slot inv-slot-lg slot-gold">
+                <img src="./assets/icons/solar-amulet.png" alt="Solar Amulet" />
+              </span>
+              <div>
+                <span class="badge badge-crimson" style="margin-bottom:4px;">Chaos подорожал (13.45c/d) &middot; Потолок базы упал до ~15.1 Div!</span>
+                <h2>Амулет Solar Amulet ilvl 75 (Fractured T1 Spirit + Chaos +3 &rarr; +4)</h2>
+              </div>
+            </div>
+            <div class="recipe-metrics-row">
+              <span class="badge num">Круг: ~35.96 Div</span>
+              <span class="badge badge-emerald num">Base EV: +5.12 Div (+14.2%)</span>
+              <span class="badge badge-crimson num">P90 просадка: ~168 Div</span>
+            </div>
+          </div>
+
+          <div class="callout callout-crimson" style="margin-bottom:14px;">
+            <div class="callout-title">Исправленное правило катализаторов +3 &rarr; +4 (проверено по ModItem.lua 1.0.1)</div>
+            <ul class="hub-meta-list" style="margin-top:6px;">
+              <li><strong><code>+3 Melee</code></strong> (тег <code>attack</code>) &rarr; апается в <strong>+4</strong> через <strong>Reaver Catalyst 40%</strong> (<code>0.346d</code>/шт) &#9989;</li>
+              <li><strong><code>+3 Spell</code></strong> (тег <code>caster</code>) &rarr; апается в <strong>+4</strong> через <strong>Sibilant Catalyst 40%</strong> (<code>0.147d</code>/шт, НЕ Reaver!) &#9989;</li>
+              <li><strong><code>+3 Minion</code></strong> (тег <code>minion</code>) &rarr; апается в <strong>+4</strong> профильным катализатором &#9989;</li>
+              <li><strong><code>+3 Projectile</code> и <code>+3 Trap</code> НЕ имеют тегов &rarr; НИ ОДИН катализатор НЕ апает их в +4!</strong> Продаются как <code>+3</code>!</li>
+            </ul>
+          </div>
+
+          <div class="orb-chain-box">
+            <div class="block-kicker">1. Визуальная цепочка сфер со стрелками (цены 30.12.2026: 1 Div = 13.45 Chaos)</div>
+            <div class="orb-chain">
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/solar-amulet.png" alt="Fractured Solar Amulet" /></span>
+                <div>
+                  <div class="orb-step-name">Solar ilvl 75 (Frac T1 Spirit)</div>
+                  <div class="orb-step-price num">&le; 10–15 Div</div>
+                  <div class="orb-step-note">Безубыточность базы ~15.1d!</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm"><img src="./assets/icons/chaos.png" alt="Chaos Orb" /></span>
+                <div>
+                  <div class="orb-step-name">Обычный Chaos Orb</div>
+                  <div class="orb-step-price num">24.0–30.0 Div</div>
+                  <div class="orb-step-note">323c (любой из 5) / 404c (4 ликв.)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/essence-of-the-breach.png" alt="Essence of the Breach" /></span>
+                <div>
+                  <div class="orb-step-name">Essence of the Breach</div>
+                  <div class="orb-step-price num">0.156 Div</div>
+                  <div class="orb-step-note">2-й Frac (+20% Max Q)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/reaver-catalyst.png" alt="Reaver / Sibilant Catalyst" /></span>
+                <div>
+                  <div class="orb-step-name">Reaver / Sibilant (40%)</div>
+                  <div class="orb-step-price num">0.147–0.346d/шт</div>
+                  <div class="orb-step-note">Melee=Reaver, Spell=Sibilant!</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/preserved-collarbone.png" alt="Preserved Collarbone" /></span>
+                <div>
+                  <div class="orb-step-name">Collarbone + Runic Alloy</div>
+                  <div class="orb-step-price num">0.084 + 0.063d</div>
+                  <div class="orb-step-note">Цикл без Omen of Light!</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="recipe-blocks-grid">
+            <div class="recipe-block">
+              <h3>2. С чего начать + 2 лайфхака от @Unstoppablebtw</h3>
+              <p style="font-size:13.5px;">
+                <strong>Почему ilvl 75 лучше ilvl 82:</strong> база <strong>ilvl 75</strong> математически чище (<code>40P / 68S</code> против <code>43P / 77S</code>) — шанс <code>+3 Skills</code> выше на <strong>25–48%</strong>, а <code>Spirit</code> — на 20%.
+              </p>
+              <div class="entry-split">
+                <div class="entry-box" style="border-color:var(--emerald-border);background:var(--emerald-bg);">
+                  <strong>Лайфхак #1 (@Unstoppablebtw): Вскрытие белых баз</strong>
+                  Кидай в белые <em>Solar Amulet ilvl 75+</em> дешёвый <strong>Perfect Orb of Transmutation (0.041d)</strong> — он отсекает моды <code>&lt; ilvl 70</code> и даёт <strong>~1 к 26</strong> шанс сразу поймать <code>+3 Skills</code> или <code>T1 Spirit</code>!
+                </div>
+                <div class="entry-box" style="border-color:var(--gold-border);background:var(--gold-bg);">
+                  <strong>Лайфхак #2 (@Unstoppablebtw): Финиш +3 Proj/Trap без Omen of Light (23.6d)</strong>
+                  Если на амулете 2 залоченных префикса (или 2 фрактуры), крути <strong>Preserved Collarbone (0.084d)</strong>, а неудачный Desecrated перебивай через <strong>Essence of Global Def / Runic Alloy (0.063d)</strong> вместо сжигания <code>Omen of Light (23.6d)</code>!
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block">
+              <h3>3. Что именно ловить (продаём ВСЕ 5 проков +3!)</h3>
+              <div class="mod-columns">
+                <div class="mod-col">
+                  <div class="mod-col-head">Суффиксы (+3 &rarr; +4 строго по тегам!)</div>
+                  <ul class="mod-list">
+                    <li><strong>+4 Джекпот (40%):</strong> <code>+3 Melee</code> &rarr; <em>Reaver 40%</em>; <code>+3 Spell</code> &rarr; <em>Sibilant 40%</em> (48–72+ Div).</li>
+                    <li><strong>+4 Minion (20%):</strong> тег <code>minion</code> &rarr; апается в <code>+4</code> (~38 Div).</li>
+                    <li><strong>+3 Projectile (20%):</strong> нет тегов &rarr; <strong>остаётся +3</strong> (~36 Div, не трать Reaver!).</li>
+                    <li><strong>+3 Trap (20%):</strong> нет тегов &rarr; продаём сырым (~16 Div).</li>
+                  </ul>
+                </div>
+                <div class="mod-col">
+                  <div class="mod-col-head">Префиксы и экономика 30.12</div>
+                  <ul class="mod-list">
+                    <li><strong>База:</strong> зафрактуренный <code>T1 Spirit (+47–50)</code> не дороже <strong>10–12 Div</strong> (безубыточность <strong>~15.1 Div</strong>!).</li>
+                    <li><strong>Топ-добор:</strong> <code>T1–T2 +max Life</code>, <code>%ES</code>, <code>%Spell Damage</code> или <code>Crit Chance / Crit Multi</code>.</li>
+                    <li><strong>Сценарии (база 10d):</strong> Base EV <strong>+5.12d (+14.2%)</strong>, Pess <strong>-10.78d</strong>, Opt <strong>+14.76d</strong>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block recipe-block-full">
+              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <div class="decision-grid">
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: НЕ используй Greater Chaos Orb!</div>
+                  <em>Greater Chaos</em> (0.228d) в <strong>3.07 раза дороже</strong> обычного <em>Chaos</em> (0.074d), но ускоряет шанс +3 лишь в 1.85–2.08 раза. Средний чек на 4 ликвидных +3: <strong>30.0d обычным</strong> против <strong>44.3–49.8d Greater</strong>!
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: НЕ перекручивай «не свой» +3!</div>
+                  Охота за 1 конкретным <code>+3</code> требует в среднем <strong>1,615 Chaos (120.1 Div, P90 = 278 Div!)</strong>. Поймал любой из 5 <code>+3</code> &rarr; финишируй и продавай!
+                </div>
+                <div class="decision-card is-salvage">
+                  <div class="decision-title">Попал в хвост неудач (500–900 Chaos без прока)</div>
+                  Медиана до 1 из 4 ликвидных +3 — 281 Chaos, но <strong>P90 = 931 Chaos (69.2d)</strong>, а <strong>P90 просадка серии из 10 = ~168 Div</strong>. В рецепт нельзя заходить с маленьким банком!
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: НЕ покупай базу дороже 15 Div!</div>
+                  Из-за роста <em>Chaos Orb</em> до <code>13.45c/Div</code> точка безубыточности базы упала до <strong>~15.1 Div</strong>. На базе 20d рецепт даёт чистый минус <code>-4.89d</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 5: 2H MACE ================= -->
+        <div class="tab-panel" data-recipe-panel="mace" role="tabpanel">
+          <div class="recipe-header">
+            <div class="recipe-title-group">
+              <span class="inv-slot inv-slot-lg">
+                <img src="./assets/icons/massive-greathammer.png" alt="Massive Greathammer" />
+              </span>
+              <div>
+                <span class="badge badge-crimson" style="margin-bottom:4px;">Важно: +6 / +7 Melee в 1.0.0 НЕТ! Максимум +5</span>
+                <h2>Двуручная булава Massive Greathammer ilvl 82</h2>
+              </div>
+            </div>
+            <div class="recipe-metrics-row">
+              <span class="badge badge-gold num">Fracture T1 %Phys: &times;19 выгоднее</span>
+              <span class="badge badge-emerald num">Life Leech: ~0.95 Div</span>
+              <span class="badge badge-emerald num">Aftershock: ~0.28 Div</span>
+            </div>
+          </div>
+
+          <div class="orb-chain-box">
+            <div class="block-kicker">1. Визуальная цепочка сфер для докрутки топ-булавы</div>
+            <div class="orb-chain">
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/massive-greathammer.png" alt="Fractured T1 Phys Mace" /></span>
+                <div>
+                  <div class="orb-step-name">База ilvl 82 (Frac T1 %Phys)</div>
+                  <div class="orb-step-price num">Стартовая база</div>
+                  <div class="orb-step-note">Merciless 170–179% (w=25)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm"><img src="./assets/icons/greater-exalted-orb.png" alt="Greater Exalt + Dextral" /></span>
+                <div>
+                  <div class="orb-step-name">Greater Ex + Dextral Ex</div>
+                  <div class="orb-step-price num">0.048 Div / попытка</div>
+                  <div class="orb-step-note">Life Leech 5.06% (~0.95d ср.)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/omen-of-dextral-necromancy.png" alt="Dextral Necromancy" /></span>
+                <div>
+                  <div class="orb-step-name">Dextral Necro + Liege</div>
+                  <div class="orb-step-price num">0.347 Div</div>
+                  <div class="orb-step-note">Оружие: 1 Amanamu слот из 3</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-emerald"><img src="./assets/icons/preserved-jawbone.png" alt="Preserved Jawbone" /></span>
+                <div>
+                  <div class="orb-step-name">Preserved Jawbone</div>
+                  <div class="orb-step-price num">0.005 Div</div>
+                  <div class="orb-step-note">Aftershock 20–27% (~0.35d!)</div>
+                </div>
+              </div>
+              <span class="orb-arrow">&rarr;</span>
+
+              <div class="orb-step">
+                <span class="inv-slot inv-slot-sm slot-crimson"><img src="./assets/icons/omen-of-whittling.png" alt="Omen of Whittling" /></span>
+                <div>
+                  <div class="orb-step-name">Whittling (только на BiS)</div>
+                  <div class="orb-step-price num">6.18 Div</div>
+                  <div class="orb-step-note">100% снимает низший ilvl</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-gold" style="margin-bottom:14px;">
+            <div class="callout-title">3 золотых приёма от @xD1RESTx (работают и на 2H Булаве, и на 2H Мече!)</div>
+            <ol style="margin:6px 0 0 18px;padding:0;font-size:13.5px;display:grid;gap:6px;">
+              <li><strong>Ловля <code>T1 %Phys (170–179%)</code> на дешёвой синей базе <code>ilvl 82</code>:</strong> крути связку <em>Orb of Annulment (0.511d)</em> + <strong>Perfect Orb of Augmentation (0.168d)</strong> — в среднем <strong>~30 циклов</strong> вместо сжигания сотен Chaos!</li>
+              <li><strong>Кэшбэк при промахе <code>Fracturing Orb (3.74d)</code> (3 из 4):</strong> если вместо <code>%Phys</code> зафрактурило <code>Attack Speed</code> — не выкидывай базу! Докинь <strong>Perfect Essence of Battle (<code>+3 Attack</code>) + Jawbone</strong> &rarr; продажа за <strong>45–135 Div</strong> окупает базу и попытки.</li>
+              <li><strong>Экономия на <code>Omen of Light (23.6d)</code> и <code>Ancient Jawbone (7.6d)</code>:</strong> вместо них используй <strong>Sinistral Crystallisation (0.191d) + Essence of the Abyss (0.048d)</strong> &rarr; дешёвая <strong>Preserved Jawbone (0.005d) + Abyssal Echoes (3.46d)</strong>!</li>
+            </ol>
+          </div>
+
+          <div class="recipe-blocks-grid">
+            <div class="recipe-block">
+              <h3>2. С чего начать (база и почему ilvl 82)</h3>
+              <p style="font-size:13.5px;">
+                <strong>Уровень базы:</strong> <strong>ilvl 82+</strong> нужен строго ради <strong>T1 % Physical Damage (<em>Merciless</em>, 170–179%, вес всего 25!)</strong>, а не ради мифического «+7 Melee» (потолок 2H Mace в 1.0 — <strong>+5 Melee</strong> на ilvl 81).
+              </p>
+              <p style="font-size:13.5px;">
+                <strong>Альтернативные базы:</strong> <strong>Massive Greathammer</strong> (максимум разового хита под Slam/HotG), <strong>Cultist Greathammer</strong> (встроенный сплеш), <strong>Oak Greathammer</strong> (бюджетный физ-базис).
+              </p>
+              <div class="entry-split">
+                <div class="entry-box" style="border-color:var(--crimson-border);background:var(--crimson-bg);">
+                  <strong>Вход А — С нуля или от Fractured +5 Melee (ДОРОГО!)</strong>
+                  Вес <code>T1 %Phys</code> (25) в 10 раз ниже <code>+5 Melee</code> (250). Стартовать от <code>+5 Melee</code> и ловить 3 физ-префикса в ~19 раз дороже.
+                </div>
+                <div class="entry-box" style="border-color:var(--emerald-border);background:var(--emerald-bg);">
+                  <strong>Вход Б — Готовая 900+ pDPS или Frac T1 %Phys</strong>
+                  Покупаем готовую базу с сильными префиксами (или <em>Fractured Merciless</em>) и за копейки (~1.25 Div) докручиваем <em>Life Leech</em> и <em>Aftershock</em>!
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block">
+              <h3>3. Что именно ловить (точные веса PoE 2 1.0)</h3>
+              <div class="mod-columns">
+                <div class="mod-col">
+                  <div class="mod-col-head">Префиксы (pDPS ядро)</div>
+                  <ul class="mod-list">
+                    <li><code>Merciless</code> 170–179% Phys — ilvl 82, вес <strong>25</strong> (0.055%).</li>
+                    <li><code>Dictator's</code> Hybrid 75–79% Phys/Acc — ilvl 81, вес <strong>100</strong> (0.223%).</li>
+                    <li><code>Flaring</code> Flat Phys — ilvl 75, вес <strong>100</strong> (0.223%).</li>
+                    <li><em>Kurgal Prefix (0.046d):</em> 110–154% Phys (минус 15% AS) или 86–99% Empowered Attacks.</li>
+                  </ul>
+                </div>
+                <div class="mod-col">
+                  <div class="mod-col-head">Суффиксы (утилити и скейл)</div>
+                  <ul class="mod-list">
+                    <li><code>+5 Melee Skills</code> (<em>of War</em>) — ilvl 81, вес <strong>250</strong> (0.372%); T2 <code>+4</code> (ilvl 55, вес 500).</li>
+                    <li><code>Life Leech 9.0–9.9%</code> — ilvl 65, вес <strong>1000</strong> (1.491% &rarr; 5.06% на Greater Exalt!).</li>
+                    <li><strong>Amanamu Suffix (0.28d):</strong> <code>20–27% Mace Slam Aftershock</code> или <code>Break Armour 4–7%</code>.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="recipe-block recipe-block-full">
+              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <div class="decision-grid">
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: НЕ используй Perfect Exalt для Life Leech!</div>
+                  <em>Perfect Exalt</em> (2.79d) отрезает T3 Leech и обходится в <strong>~72 Div</strong> в среднем. Обычный <em>Greater Exalt + Dextral Exaltation</em> (0.048d) ловит Leech за <strong>~0.95 Div</strong>!
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: НЕ покупай Ancient Jawbone (7.65d) ради Aftershock!</div>
+                  <em>Ancient Jawbone</em> в <strong>1500 раз дороже</strong> <em>Preserved Jawbone</em> (0.005d), а для <em>Aftershock</em> в пуле Amanamu достаточно обычного <em>Preserved</em> + <em>Omen of the Liege</em> (0.0014d).
+                </div>
+                <div class="decision-card is-go">
+                  <div class="decision-title">Зашёл низкий тир в суффиксе на дорогой 900+ pDPS булаве</div>
+                  Проверь минимальный ilvl всех модов: <strong>Omen of Whittling (6.18d) + Chaos</strong> 100% снимет мод с самым низким ilvl-требованием, не тронув T1 префиксы и +5 Melee.
+                </div>
+                <div class="decision-card is-stop">
+                  <div class="decision-title">СТОП: не кидай Omen of Sanctification на рабочую пушку</div>
+                  <em>Sanctification</em> (0.60d) навсегда блокирует дальнейший крафт и может порезать роллы коэффициентом <code>0.8&times;</code>.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 6: HIGH-END META ================= -->
+        <div class="tab-panel" data-recipe-panel="meta" role="tabpanel">
+          <div class="recipe-header">
+            <div class="recipe-title-group">
+              <span class="inv-slot inv-slot-lg slot-crimson">
+                <img src="./assets/icons/fracturing-orb.png" alt="Хай-энд мета" />
+              </span>
+              <div>
+                <span class="badge badge-crimson" style="margin-bottom:4px;">Хай-энд мета декабря 2026 &middot; Высокие риски и просадки!</span>
+                <h2>Хай-энд мета: 2H Меч, Gold Ring 50%+ Rarity и Mnemonic/MoM (@xD1RESTx &amp; @Unstoppablebtw)</h2>
+              </div>
+            </div>
+            <div class="recipe-metrics-row">
+              <span class="badge badge-crimson num">Бюджет: 60–1000 Div</span>
+              <span class="badge badge-gold num">Цены poe.ninja: 30.12.2026</span>
+              <span class="badge num">Просадки: -150..-800 Div</span>
+            </div>
+          </div>
+
+          <!-- Honest Comparison -->
+          <div class="recipe-block" style="margin-bottom:16px;">
+            <h3>Наш конвейер (10–30 Div) vs Хай-энд YouTube (@xD1RESTx, @Unstoppablebtw, 60–1000 Div)</h3>
+            <div class="entry-split" style="margin-top:10px;">
+              <div class="entry-box" style="border-color:var(--emerald-border);background:var(--emerald-bg);">
+                <strong>Наш конвейер (Перчатки / Ботинки / Кольца, 10–30 Div)</strong>
+                <ul class="mod-list" style="margin-top:6px;">
+                  <li><strong>Плюсы:</strong> быстрый оборот (круги 2.5–12d), низкий порог входа, 41–64% выручки возвращают «середняки», перчатки 2S в плюсе даже на обвале рынка.</li>
+                  <li><strong>Минусы:</strong> потолок прибыли с одной вещи скромный (+0.5..+2.75d EV за круг) — нужна серийная работа.</li>
+                </ul>
+              </div>
+              <div class="entry-box" style="border-color:var(--crimson-border);background:var(--crimson-bg);">
+                <strong>Хай-энд YouTube (@xD1RESTx &amp; @Unstoppablebtw, 60–1000 Div)</strong>
+                <ul class="mod-list" style="margin-top:6px;">
+                  <li><strong>Плюсы:</strong> одиночный прок продаётся за <strong>150–400+ Div</strong>, отличные инженерные трюки (<em>Perfect Aug</em>, <em>Swift Alloy</em>, <em>Blood Vial of Rithva</em>, <em>Altered Collarbone</em>).</li>
+                  <li><strong>Минусы и предупреждение:</strong> в комментариях зрителей реальные просадки составляют <strong>-150 .. -800 Div</strong> (10% серий уходят вдвое выше средней сметы). Не заходи туда последним банком!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Meta Craft Breakdowns -->
+          <div class="recipe-blocks-grid">
+            <!-- Meta 1: 2H Sword -->
+            <div class="recipe-block recipe-block-full">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">1. 2H Меч 1250 pDPS +5 Melee (@xD1RESTx, 22.12.2026)</h3>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <span class="badge badge-crimson num">С 30% Q: 600–1000 Div</span>
+                  <span class="badge badge-emerald">Без 30% Q: в разы дешевле</span>
+                  <a class="btn btn-sm" href="https://www.youtube.com/watch?v=ZOSj1o2VeYg" target="_blank" rel="noopener noreferrer">Видео @xD1RESTx &nearr;</a>
+                </div>
+              </div>
+              <p style="font-size:13.5px;">
+                <strong>Цепочка:</strong> синяя база <code>ilvl 82</code> &rarr; <strong>Annul (0.511d) + Perfect Orb of Augmentation (0.168d)</strong> до <code>T1 %Phys (170–179%)</code> (~30 циклов) &rarr;
+                <strong>Fracturing Orb (3.74d)</strong> (при промахе в <code>Attack Speed</code> — кэшбэк через <em>Perfect Essence of Battle + Jawbone</em> за 45–135d) &rarr;
+                <strong>Chaos Orb (0.074d)</strong> до <code>+5 Melee (ilvl 81)</code> &rarr; <strong>Whittling + Perfect Chaos (3.87d)</strong> до <code>T1 AS</code> &rarr;
+                <strong>Sinistral Crystallisation (0.191d) + Essence of the Abyss (0.048d)</strong> &rarr; дешёвая <strong>Preserved Jawbone (0.005d) + Abyssal Echoes (3.46d)</strong> в префиксы.
+              </p>
+              <div class="callout callout-crimson" style="margin-top:8px;">
+                <strong>Главное предупреждение:</strong> <strong>пропускай шаг на 30% качества!</strong> Попытка выбить 30% Q сжигает десятки баз и раздувает бюджет до 600–1000 Div; на обычной 20% Q базе крафт обходится в разы дешевле.
+              </div>
+            </div>
+
+            <!-- Meta 2: Gold Ring 50%+ Rarity -->
+            <div class="recipe-block">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">2. Gold Ring 50%+ Rarity (@xD1RESTx, 30.12)</h3>
+                <a class="btn btn-sm" href="https://www.youtube.com/watch?v=mX8EdXuhmR0" target="_blank" rel="noopener noreferrer">Видео @xD1RESTx &nearr;</a>
+              </div>
+              <ul class="mod-list" style="margin-top:6px;">
+                <li><strong>Старт:</strong> <code>Gold Ring ilvl 75</code> с <strong>Fractured T1 Flat Phys</strong> &rarr; <em>Chaos Orb (0.074d)</em> до <code>Rarity</code> суффиксом.</li>
+                <li><strong>All Res:</strong> дешёвый стихийный катализатор (<code>Esh / Xoph / Tul 20%</code>) + <em>Dextral Exaltation (0.026d) + Catalysing (0.130d) + Perfect Exalt (2.67d)</em> до <code>All Res</code>.</li>
+                <li><strong>Гарантия AS:</strong> <strong>Swift Alloy (<code>0.015d</code>, в RU «Лёгкий сплав») + Sinistral Crystallisation (0.191d)</strong> &rarr; гарантированный <code>Attack Speed</code>.</li>
+                <li><strong>Финиш префиксов:</strong> <em>Flesh Catalyst (0.082d) + Catalysing + Perfect Exalt</em> на <code>T1 Life</code> &rarr; <strong>Ancient Collarbone (2.61d)</strong> на <code>Rarity</code> префиксом.</li>
+              </ul>
+              <div class="callout callout-gold" style="margin-top:10px;font-size:13px;">
+                <strong>Честная экономика:</strong> средние затраты <strong>~175 Div</strong>, 10% серий уходят за <strong>314+ Div</strong>, продажа топового кольца — до <strong>400 Div</strong>.
+              </div>
+            </div>
+
+            <!-- Meta 3: Mnemonic / MoM Ring -->
+            <div class="recipe-block">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h3 style="margin:0;">3. Mnemonic Ring: манастак / MoM (@Unstoppablebtw, 29.12)</h3>
+                <a class="btn btn-sm" href="https://www.youtube.com/@Unstoppablebtw/videos" target="_blank" rel="noopener noreferrer">Канал @Unstoppablebtw &nearr;</a>
+              </div>
+              <ul class="mod-list" style="margin-top:6px;">
+                <li><strong>(а) Манастак / Вихри:</strong> <code>Mnemonic Ring</code> со <code>Spell Damage</code> &rarr; <strong>Blood Vial of Rithva (<code>0.057d</code>)</strong> (шанс 1/4 в фрактуру <code>-22..25%</code> снижения резов в вихрях!) &rarr; <em>Essence of the Mind</em> (<code>% Mana</code>) + <em>Catalysing Exaltation (0.130d)</em> + <em>Omen of Kurgal</em> (<code>CDR</code>). Вход <strong>40–130 Div</strong> &rarr; продажа <strong>115–350 Div</strong>.</li>
+                <li><strong>(б) MoM-кольцо:</strong> база <code>Fractured T1 Mana</code> &rarr; дешёвая <strong>Altered Collarbone (<code>1.26d</code>)</strong> <strong>БЕЗ</strong> <em>Abyssal Echoes (3.46d)</em> до прока <code>Mana before Life</code> (~10–30 попыток &rarr; продажа <strong>~150 Div</strong>).</li>
+              </ul>
+              <div class="callout callout-emerald" style="margin-top:10px;font-size:13px;">
+                <strong>Зачем знать даже при малом банке:</strong> приёмы с <code>Blood Vial of Rithva (0.057d)</code> и <code>Altered Collarbone (1.26d)</code> без дорогих оменов легко переносятся на средние бюджеты.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= LIVE INTERACTIVE EV CALCULATOR ================= -->
+      <section id="ev-calculator" class="section-block" aria-label="Живой EV-калькулятор">
+        <div class="section-head">
+          <h2>Живой EV-калькулятор (N = 50,000 MC &middot; цены 30.12.2026)</h2>
+          <span class="section-sub">Подставь реальную цену своей входной базы — всё пересчитается мгновенно</span>
+        </div>
+
+        <div class="ev-calc-panel">
+          <div class="ev-controls-grid">
+            <div>
+              <label class="field-label" for="ev-recipe-select">Рецепт крафта</label>
+              <select id="ev-recipe-select" class="field-select">
+                <option value="gloves">1. Перчатки 2S Massive Mitts (Horror + Rib, БЕЗ Liege)</option>
+                <option value="boots">2. Ботинки Sandsworn Sandals (4B Докрафт, БЕЗ Sovereign)</option>
+                <option value="rings">3. Кольца Prismatic / Gold (Flesh x4 + Sinistral + Sovereign)</option>
+                <option value="amulets">4. Амулет Solar ilvl 75 (+3 &rarr; +4 Breach, 13.45c/d)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="ev-base-input">Цена твоей входной базы (Div)</label>
+              <div class="slider-row">
+                <input id="ev-base-range" type="range" min="0.2" max="8" step="0.1" value="1.0" aria-label="Слайдер цены базы в Divine" />
+                <input id="ev-base-input" class="field-input num" type="number" min="0" max="50" step="0.1" value="1.0" />
+              </div>
+            </div>
+
+            <div>
+              <span class="field-label">Сценарий рынка</span>
+              <div class="market-seg" role="group" aria-label="Выбор сценария рынка">
+                <button class="market-seg-btn is-active" type="button" data-market="base">База</button>
+                <button class="market-seg-btn" type="button" data-market="pessimistic">Пессимист</button>
+                <button class="market-seg-btn" type="button" data-market="optimistic">Оптимист</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="ev-currency-note" style="font-size:13px;color:var(--ink-muted);margin-bottom:14px;">
+            Загрузка модели из <code>data/crafting.json</code>...
+          </div>
+
+          <div class="ev-kpi-grid">
+            <div class="ev-kpi">
+              <div class="ev-kpi-label">Себестоимость круга</div>
+              <div id="ev-cost" class="ev-kpi-val num">—</div>
+              <div id="ev-cost-sub" class="ev-kpi-sub num">база + валюта</div>
+            </div>
+
+            <div class="ev-kpi">
+              <div class="ev-kpi-label">Чистый EV (прибыль)</div>
+              <div id="ev-profit" class="ev-kpi-val num">—</div>
+              <div id="ev-rev-sub" class="ev-kpi-sub num">выручка: —</div>
+            </div>
+
+            <div class="ev-kpi">
+              <div class="ev-kpi-label">ROI % за круг</div>
+              <div id="ev-roi" class="ev-kpi-val num">—</div>
+              <div id="ev-market-sub" class="ev-kpi-sub">сценарий: База</div>
+            </div>
+
+            <div class="ev-kpi">
+              <div class="ev-kpi-label">Точка безубыточности</div>
+              <div id="ev-breakeven" class="ev-kpi-val num">—</div>
+              <div class="ev-kpi-sub">макс. цена базы</div>
+            </div>
+
+            <div class="ev-kpi">
+              <div class="ev-kpi-label">Мин. банк (P90)</div>
+              <div id="ev-bankroll" class="ev-kpi-val num">—</div>
+              <div id="ev-ploss" class="ev-kpi-sub num">шанс минуса за 10: —</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="block-kicker" style="margin-bottom:4px;">Распределение исходов круга (Брик / Середняк / Хорошие / Джекпот)</div>
+            <div id="ev-outcome-bar" class="outcome-bar" aria-label="Полоса вероятностей исходов"></div>
+            <div id="ev-outcome-legend" class="outcome-legend"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= POSTER GALLERY WITH LIGHTBOX ================= -->
+      <section class="section-block" aria-label="Рисованные постеры">
+        <div class="section-head">
+          <h2>Рисованные постеры-шпаргалки (для второго монитора)</h2>
+          <span class="section-sub">Кликни по листу для полного увеличения или скачай PNG</span>
+        </div>
+
+        <div class="poster-grid">
+          <div class="poster-card">
+            <button class="poster-thumb-btn" type="button" data-lightbox-src="./assets/art/guide-page1.png" data-lightbox-title="Лист 1 — 4 проверенных рецепта крафта (Перчатки, Ботинки, Кольца)">
+              <img src="./assets/art/guide-page1.png" alt="Лист 1 — Рисованный гайд по крафту PoE 2 1.0.1" loading="lazy" />
+            </button>
+            <div class="poster-foot">
+              <div>
+                <strong>Лист 1: Перчатки, Ботинки, Кольца</strong>
+                <div style="font-size:12px;color:var(--ink-muted);">Чёткий PNG &middot; EV-сводка и цепочки сфер</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm" type="button" data-lightbox-src="./assets/art/guide-page1.png" data-lightbox-title="Лист 1 — Перчатки, Ботинки, Кольца">Увеличить</button>
+                <a class="btn btn-sm btn-primary" href="./assets/art/guide-page1.png" download="poe2-craft-guide-page1.png">Скачать постер</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="poster-card">
+            <button class="poster-thumb-btn" type="button" data-lightbox-src="./assets/art/guide-page2.png" data-lightbox-title="Лист 2 — Амулеты +4, 2H Булава и 5 ловушек патча 1.0.1">
+              <img src="./assets/art/guide-page2.png" alt="Лист 2 — Амулеты +4, 2H Булава и 5 ловушек патча 1.0.1" loading="lazy" />
+            </button>
+            <div class="poster-foot">
+              <div>
+                <strong>Лист 2: Амулеты +4, 2H Булава и 5 ловушек</strong>
+                <div style="font-size:12px;color:var(--ink-muted);">Чёткий PNG &middot; Экономика и стоп-сигналы</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm" type="button" data-lightbox-src="./assets/art/guide-page2.png" data-lightbox-title="Лист 2 — Амулеты +4, 2H Булава и 5 ловушек">Увеличить</button>
+                <a class="btn btn-sm btn-primary" href="./assets/art/guide-page2.png" download="poe2-craft-guide-page2.png">Скачать постер</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 5 DEADLY TRAPS OF 1.0.1 ================= -->
+      <section class="section-block" aria-label="5 смертельных ловушек патча 1.0.1">
+        <div class="section-head">
+          <h2>5 смертельных ловушек патча 1.0.1</h2>
+          <span class="section-sub">Проверено по live poe2db.tw + PoB2 Lua + poe.ninja (30.12.2026)</span>
+        </div>
+
+        <div class="traps-grid">
+          <div class="callout callout-crimson">
+            <div class="callout-title">1. Фракционные омены НЕ работают на броне (перчатки / ботинки)!</div>
+            <p style="font-size:13.5px;"><strong>Omen of the Liege / Sovereign / Blackblooded</strong> работают <strong>ТОЛЬКО на Оружии и Бижутерии (Weapon / Jewellery)</strong> — на перчатках и ботинках игра выдаст ошибку несовместимости. На кольцах омен гарантирует лишь <strong>1 слот из 3</strong> (54.7% Chaos).</p>
+          </div>
+          <div class="callout callout-crimson">
+            <div class="callout-title">2. +3 Projectile / Trap не апаются в +4, а +3 Spell нужен Sibilant!</div>
+            <p style="font-size:13.5px;">У <code>+3 Projectile</code> и <code>+3 Trap</code> нет тегов — ни один катализатор не даёт им +4. Для <code>+3 Spell</code> нужен <strong>Sibilant Catalyst (40%)</strong>, а <strong>Reaver Catalyst</strong> работает только на <code>+3 Melee</code>.</p>
+          </div>
+          <div class="callout callout-crimson">
+            <div class="callout-title">3. Кольца без Sinistral и забитые суффиксы (3/3) на перчатках</div>
+            <p style="font-size:13.5px;">Без <em>Sinistral Exaltation</em> (0.061d) буст <em>Flesh Catalyst</em> уходит в суффиксы и роняет EV в минус. На перчатках при 3/3 суффиксах <em>Dextral Necromancy</em> с шансом 1/3 снесёт <em>Horror</em> (1.27d).</p>
+          </div>
+          <div class="callout callout-crimson">
+            <div class="callout-title">4. Крафт 35% MS сапог с нуля, Greater Chaos и 2H Mace «+6/+7»</div>
+            <p style="font-size:13.5px;">Сапоги с нуля стоят ~86.1 Div (против 8–10d за базу); <em>Greater Chaos</em> дороже обычного на 50%+; на 2H Mace потолок <strong>+5 Melee (ilvl 81)</strong>, а <code>ilvl 82</code> нужен ради <code>T1 %Phys</code>.</p>
+          </div>
+          <div class="callout callout-crimson" style="grid-column:1 / -1;">
+            <div class="callout-title">5. Спасение бюджетных фейлов через Omen of Light (23.6d) и Auric Gold (1.74d)</div>
+            <p style="font-size:13.5px;">На бюджетных кольцах <em>Auric Gold</em> даёт отрицательный EV (-0.24d..-0.66d), а <em>Omen of Light (23.6d)</em> на конвейере перчаток/ботинок мгновенно сжигает всю прибыль серии. Сливай середняков или используй <em>Essence of the Abyss (0.048d) / Runic Alloy (0.063d)</em> там, где это работает!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SOURCES ================= -->
+      <section class="section-block" aria-label="Источники и проверка данных">
+        <div class="paper-card" style="font-size:13.5px;">
+          <strong style="display:block;margin-bottom:6px;">Источники данных и методология (30.12.2026)</strong>
+          <ul class="hub-meta-list">
+            <li><strong>Эмулятор и правила 1.0.1:</strong> <code>beta.craftofexile.com/?game=poe2</code> + live <code>poe2db.tw</code> (проверка тегов катализаторов и ограничений фракционных оменов Weapon/Jewellery).</li>
+            <li><strong>Проверка тиров и пулов:</strong> локальный парсинг <code>PoB2 Community</code> (<em>ModItem.lua</em> — 2 672 мода, <em>ModVeiled.lua</em> — 443 мода).</li>
+            <li><strong>Живые цены валюты:</strong> <code>poe.ninja</code> для лиги <em>Conquerors of Wraeclast</em> на <strong>30.12.2026</strong> (<code>1 Div = 345.5 Ex = 13.45 Chaos</code>).</li>
+            <li><strong>Проверенные маршруты YouTube-крафтеров:</strong> <em>nbszq085</em> (перчатки 2S), <em>r.k.berg</em> (Safe Horror ботинки), <em>Fredrikxd</em> (кольца + разоблачение Auric Gold), <em>Diztoh / XTheFarmerX</em> (амулеты +3 &rarr; +4 Breach), <em>@xD1RESTx</em> (2H Меч/Булава, Gold Ring 50%+ Rarity), <em>@Unstoppablebtw</em> (Mnemonic/MoM кольца, лайфхаки амулетов).</li>
+          </ul>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="poster-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр постера">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title">Постер</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="lightbox-download" class="btn btn-sm btn-primary" href="#" download>Скачать PNG</a>
+          <button id="lightbox-close" class="btn btn-sm" type="button">Закрыть (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="./assets/art/guide-page1.png" alt="Увеличенный постер" />
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>PoE 2 Field Guide &middot; Крафт 1.0.1 Conquerors of Wraeclast &middot; Срез 30.12.2026</span>
+    <span><a href="./index.html">&larr; На главную</a> &middot; <a href="./farming.html">Фарм и Атлас &rarr;</a></span>
+  </footer>
+
+  <script src="./assets/js/common.js"></script>
+  <script src="./assets/js/crafting.js"></script>
+</body>
+</html>
