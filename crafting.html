@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Крафт 1.0.1 и EV-калькулятор — PoE 2 Field Guide</title>
-  <meta name="description" content="6 направлений крафта Path of Exile 2 (1.0.1): перчатки Massive Mitts, ботинки Sandsworn Sandals, кольца Flesh x5, амулеты +4 Breach, 2H булава, хай-энд мета + живой EV-калькулятор." />
+  <meta name="description" content="7 направлений крафта Path of Exile 2 (1.0.1): перчатки Massive Mitts, ботинки Sandsworn Sandals, кольца Flesh x5, амулеты +4 Breach, 2H булава, хай-энд мета, ниши Дня 20+ (Самоцветы, Фокусы ilvl <= 35, Скипетры, Таблички) + EV-калькулятор." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Крафт 1.0.1 и живой EV-калькулятор — PoE 2 Field Guide" />
   <meta property="og:description" content="Визуальные цепочки сфер, альтернативные базы, цели префиксов/суффиксов, деревья решений при фейле и интерактивный EV-калькулятор." />
@@ -51,22 +51,22 @@
     <article class="parchment-page">
       <header class="page-header">
         <div>
-          <span class="wax-seal">1.0.1 &middot; FACT-CHECKED 30.12</span>
-          <h1>Крафт 1.0.1 — Боевые рецепты, Хай-энд мета и EV-калькулятор</h1>
+          <span class="wax-seal">1.0.1 &middot; FACT-CHECKED 31.12</span>
+          <h1>Крафт 1.0.1 — Боевые рецепты, Ниши Дня 20+ и EV-калькулятор</h1>
           <p>
-            Все 6 направлений проверены по <strong>beta.craftofexile.com (1.0.1)</strong>, live <em>poe2db.tw</em>,
-            весам <em>PoB2 ModItem.lua / ModVeiled.lua</em> и прогнаны через Монте-Карло (<code>N = 50,000</code>) по ценам <code>30.12.2026</code>.
-            В каждом рецепте: цепочка сфер, выбор базы, что ловить и чёткий план при неудачном проке.
+            Все 7 направлений проверены по <strong>beta.craftofexile.com (1.0.1.1)</strong>, live <em>poe2db.tw</em>,
+            весам <em>PoB2 ModItem.lua / ModJewel.lua / ModVeiled.lua / Bases/mace.lua</em> и свежим ценам <code>poe.ninja (31.12.2026)</code>.
+            В каждом рецепте: цепочка сфер, выбор базы, точные диапазоны и план действий при фейле.
           </p>
         </div>
         <div class="recipe-metrics-row">
-          <span class="badge badge-gold num">1 Div = 345.5 Ex</span>
-          <span class="badge num">1 Div = 13.45 Chaos</span>
+          <span class="badge badge-gold num">1 Div = 318.9 Ex</span>
+          <span class="badge num">1 Div = 16.72 Chaos</span>
           <a class="btn btn-sm btn-primary" href="#ev-calculator">К EV-калькулятору &darr;</a>
         </div>
       </header>
 
-      <!-- 6 Recipe Tabs -->
+      <!-- 7 Recipe Tabs -->
       <section aria-label="Направления крафта">
         <div class="tab-bar" role="tablist" aria-label="Выбор рецепта крафта">
           <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-recipe-tab="gloves">
@@ -105,7 +105,7 @@
             <span class="inv-slot inv-slot-sm"><img src="./assets/icons/massive-greathammer.png" alt="Massive Greathammer" /></span>
             <span>
               <strong>5. 2H Булава ilvl 82</strong>
-              <span class="tab-sub">Frac %Phys + 3 приёма @xD1RESTx</span>
+              <span class="tab-sub">Giant Maul + Frac %Phys + @xD1RESTx</span>
             </span>
           </button>
 
@@ -114,6 +114,14 @@
             <span>
               <strong>6. Хай-энд мета</strong>
               <span class="tab-sub">@xD1RESTx &amp; @Unstoppablebtw (60–1000d)</span>
+            </span>
+          </button>
+
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-recipe-tab="day20">
+            <span class="inv-slot inv-slot-sm slot-gold"><img src="./assets/icons/headhunter.png" alt="Ниши Дня 20+" /></span>
+            <span>
+              <strong>&#9889; 7. Ниши Дня 20+ (10/30/70d)</strong>
+              <span class="tab-sub">Самоцветы, Фокус 35, Скипетр, Таблички</span>
             </span>
           </button>
         </div>
@@ -898,6 +906,88 @@
                 </div>
               </div>
             </div>
+
+            <!-- Block 5: Giant's Blood Bases Table -->
+            <div class="recipe-block recipe-block-full">
+              <h3>5. Базы 2H Булавы без суффикса Reduced Attribute Requirements (влезают в &le;382 Str под Giant's Blood)</h3>
+              <p style="font-size:13.5px;margin-bottom:10px;">
+                Данные сверены с <code>Bases/mace.lua</code>: под <strong>Giant's Blood</strong> требования силы умножаются на <code>3&times;</code>.
+                Выбор базы с <code>3&times; Str &le; 382</code> освобождает <strong>3-й суффикс</strong> под связку <code>Attack Speed + Life Leech + +5 Melee</code> вместо обязательного <code>Reduced Attribute Requirements</code>.
+              </p>
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>База 2H Булавы</th>
+                      <th>Тип / Lvl</th>
+                      <th>Str (3&times; Giant's Blood)</th>
+                      <th>Урон (Phys)</th>
+                      <th>APS</th>
+                      <th>Base pDPS</th>
+                      <th>Особенность и заметка по трейду</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Giant Maul</strong></td>
+                      <td>Обычная (100% дроп) &middot; lvl 61</td>
+                      <td class="num"><strong style="color:var(--emerald);">108 Str (324 Str)</strong></td>
+                      <td class="num">104–156</td>
+                      <td class="num">1.00</td>
+                      <td class="num"><strong>130.0</strong></td>
+                      <td>Освобождает 3-й суффикс под <code>AS + Life Leech + +5 Melee</code>! Всегда есть на трейде.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Runeforged Felled Greatclub</strong></td>
+                      <td>Runeforged</td>
+                      <td class="num"><strong style="color:var(--emerald);">68 Str (204 Str)</strong></td>
+                      <td class="num">118–160</td>
+                      <td class="num">1.20</td>
+                      <td class="num"><strong>166.8</strong></td>
+                      <td>Топ по pDPS и APS; <em>проверяй наличие не-уникальных ilvl 82 Runeforged баз на трейде</em>.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Runeforged Forge Maul</strong></td>
+                      <td>Runeforged</td>
+                      <td class="num"><strong style="color:var(--emerald);">72 Str (216 Str)</strong></td>
+                      <td class="num">126–171</td>
+                      <td class="num">1.10</td>
+                      <td class="num"><strong>163.4</strong></td>
+                      <td>Встроенный имплисит <em>Crushes</em>; <em>проверяй наличие не-уникальных ilvl 82 Runeforged на трейде</em>.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Runeforged Pointed Maul</strong></td>
+                      <td>Runeforged &middot; lvl 65</td>
+                      <td class="num"><strong style="color:var(--emerald);">114 Str (342 Str)</strong></td>
+                      <td class="num">114–172</td>
+                      <td class="num">1.10</td>
+                      <td class="num"><strong>157.3</strong></td>
+                      <td>Встроенный имплисит <em>Splash</em>; <em>проверяй наличие не-уникальных ilvl 82 Runeforged на трейде</em>.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Massive Greathammer</strong> <em>(сравнение)</em></td>
+                      <td>Обычная &middot; lvl 77</td>
+                      <td class="num"><strong style="color:var(--crimson);">163 Str (489 Str)</strong></td>
+                      <td class="num">109–147</td>
+                      <td class="num">1.10</td>
+                      <td class="num"><strong>140.8</strong></td>
+                      <td>Не влезает в &le;382 Str — под <em>Giant's Blood</em> требует <code>25–30% Reduced Attr Req</code> суффиксом.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="callout callout-emerald" style="margin-top:12px;">
+                <div class="callout-title">Боевой 5-шаговый чеклист сборки Giant Maul (ilvl 82, 20% Q — БЕЗ 30%!)</div>
+                <ol style="margin:6px 0 0 18px;padding:0;font-size:13.5px;display:grid;gap:5px;">
+                  <li><strong>База:</strong> купи белую/синюю <code>Giant Maul ilvl 82</code> и подними качество до <strong>20% Q</strong> (пропусти охоту за 30% Q — экономишь сотни Div).</li>
+                  <li><strong>Фрактура <code>T1 %Phys</code>:</strong> на синей базе крути <em>Annul (0.461d) + Perfect Aug</em> до <code>Merciless (170–179% Phys)</code> &rarr; <strong>Fracturing Orb (3.68d)</strong> (если зафрактурило <code>AS</code> — кэшбэк через <em>Perfect Essence of Battle + Jawbone</em>).</li>
+                  <li><strong>Ядро префиксов:</strong> докручивай <code>T1–T2 Flat Phys</code> / <code>Hybrid Phys+Acc</code>; при доборе 3-го префикса через <em>Well of Souls</em> используй <strong>Sinistral Crystallisation + Essence of the Abyss (0.034d)</strong> &rarr; <strong>Preserved Jawbone (0.008d) + Abyssal Echoes (2.93d)</strong> вместо <code>Omen of Light (23.18d)</code>.</li>
+                  <li><strong>Суффиксы (все 3 свободные!):</strong> лови <code>+5 Melee Skills (ilvl 81)</code> + <code>T1–T2 Attack Speed</code>, а <code>Life Leech (9.0–9.9%)</code> добирай дешёвым <strong>Greater Exalt + Dextral Exaltation</strong> (~0.95d ср., не <em>Perfect Exalt</em>!).</li>
+                  <li><strong>Финиш:</strong> если 3-й суффикс нужен под <em>Slam</em>, ставь <strong>Dextral Necromancy (0.284d) + Omen of the Liege + Preserved Jawbone</strong> ради <code>20–27% Mace Slam Aftershock</code>; проверяй <code>324 Str</code> под <em>Giant's Blood</em> и <strong>не кидай</strong> <em>Sanctification</em>.</li>
+                </ol>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -993,6 +1083,283 @@
               </ul>
               <div class="callout callout-emerald" style="margin-top:10px;font-size:13px;">
                 <strong>Зачем знать даже при малом банке:</strong> приёмы с <code>Blood Vial of Rithva (0.057d)</code> и <code>Altered Collarbone (1.26d)</code> без дорогих оменов легко переносятся на средние бюджеты.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= PANEL 7: DAY 20+ NICHES & BUDGET PLAN ================= -->
+        <div class="tab-panel" data-recipe-panel="day20" role="tabpanel">
+          <div class="recipe-header">
+            <div class="recipe-title-group">
+              <span class="inv-slot inv-slot-lg slot-gold">
+                <img src="./assets/icons/headhunter.png" alt="Ниши Дня 20+ и план до Headhunter" />
+              </span>
+              <div>
+                <span class="badge badge-gold" style="margin-bottom:4px;">Срез 31.12.2026 &middot; Разгон 10d / 30d / 70d &rarr; Headhunter (298d)</span>
+                <h2>&#9889; Ниши Дня 20+ и план по бюджету (10d / 30d / 70d)</h2>
+              </div>
+            </div>
+            <div class="recipe-metrics-row">
+              <span class="badge badge-gold num">Headhunter: 298.0d</span>
+              <span class="badge num">Pale Sovereign's Demand: 39.0d</span>
+              <span class="badge badge-emerald num">Horror: 1.18d &middot; Omen of Light: 23.18d</span>
+            </div>
+          </div>
+
+          <div class="paper-card" style="margin-bottom:16px;font-size:13px;">
+            <strong>Ключевые бенчмарки рынка 31.12.2026 (<code>1 Div = 16.72 Chaos = 318.9 Ex</code>):</strong>
+            <code>Fracturing Orb 3.68d</code> &middot;
+            <code>Abyssal Echoes 2.93d</code> &middot;
+            <code>Sanguine Iron 0.891d</code> &middot;
+            <code>Transcendent Alloy 0.344d</code> &middot;
+            <code>Dextral Crystallisation 0.341d</code> &middot;
+            <code>Preserved Cranium 0.299d</code> &middot;
+            <code>Dextral Necromancy 0.284d</code> &middot;
+            <code>Sovereign Alloy 0.176d</code> &middot;
+            <code>Essence of the Breach 0.148d</code> &middot;
+            <code>The Runebinder's Alloy 0.134d</code> &middot;
+            <code>Void/Blazing/Chilling/Crackling Flux 0.103 / 0.076 / 0.072 / 0.066d</code> &middot;
+            <code>Essence of the Abyss 0.034d</code> &middot;
+            <code>Sanguar Resin 0.031d</code> &middot;
+            <code>Potent Liquid Melancholy 0.026d</code> &middot;
+            <code>Sanguar Thread 0.006d</code>.
+          </div>
+
+          <div class="recipe-blocks-grid">
+            <!-- Block A: Budget Strategy -->
+            <div class="recipe-block recipe-block-full">
+              <h3>Блок А — Стратегия по бюджету (10–15d / 30–50d / 70d &rarr; Headhunter 298d)</h3>
+
+              <div class="priority-grid" style="margin-top:10px;">
+                <div class="entry-box">
+                  <strong>Старт: 10–15 Div (быстрый оборот)</strong>
+                  Крути <strong>Перчатки 2S Massive/Vaal Mitts</strong> (круг ~3d, в плюсе даже на обвале) + быстрый кэшфлоу на <strong>Precursor Tablets</strong> и <strong>Самоцветах</strong> (20% Refined Catalysts). Держи 2–3d резерва в <code>Chaos Orb</code>.
+                </div>
+                <div class="entry-box" style="border-color:var(--gold-border);background:var(--gold-bg);">
+                  <strong>Середина: 30–50 Div (2 конвейера)</strong>
+                  Добавляй <strong>докрафт ES-ботинок Sandsworn Sandals</strong> (базы строго <code>8–10d</code>) и точечные <strong>Фокусы ilvl &le; 35</strong> (<code>Sanguar Thread</code>) / <strong>Скипетры</strong> (<code>Sanguar Resin</code>).
+                </div>
+                <div class="entry-box" style="border-color:var(--emerald-border);background:var(--emerald-bg);">
+                  <strong>Разгон: 70 Div &rarr; Headhunter (298d)</strong>
+                  Диверсифицируй портфель по 4 корзинам ниже, чтобы не ловить просадку на одном лоте и стабильно дойти до <strong>Headhunter (298d)</strong>.
+                </div>
+              </div>
+
+              <div class="callout callout-emerald" style="margin-top:12px;">
+                <div class="callout-title">План распределения портфеля на 70 Div (разгон до Headhunter 298d)</div>
+                <div class="decision-grid" style="margin-top:8px;">
+                  <div class="entry-box" style="background:rgba(255,250,239,0.85);">
+                    <strong>25 Div &mdash; Перчатки 2S Massive/Vaal Mitts</strong>
+                    24% ладдера играют через <code>Master at Arms</code>. Стабильный спрос и быстрый оборот даже на позднем рынке.
+                  </div>
+                  <div class="entry-box" style="background:rgba(255,250,239,0.85);">
+                    <strong>25 Div &mdash; Докрафт ES-ботинок Sandsworn Sandals</strong>
+                    Забираем готовые 2S префиксы строго за <strong>8–10d</strong> и докрафчиваем суффиксы (<em>Horror 1.18d + Dextral Necro 0.284d + Rib</em>).
+                  </div>
+                  <div class="entry-box" style="background:rgba(255,250,239,0.85);">
+                    <strong>10–12 Div &mdash; Быстрый кэшфлоу</strong>
+                    Ролл <strong>Precursor Tablets</strong> по regex либо <strong>Самоцветы + 3-к-1 рефордж Refined Catalysts</strong>.
+                  </div>
+                  <div class="entry-box" style="background:rgba(255,250,239,0.85);">
+                    <strong>8–10 Div &mdash; Ликвидный резерв в Chaos Orb</strong>
+                    Подушка на выкуп дешёвых баз, прокрутки и подстраховку при затяжных продажах.
+                  </div>
+                </div>
+              </div>
+
+              <div class="callout callout-crimson" style="margin-top:12px;">
+                <div class="callout-title">Что умерло к 20-му дню лиги (НЕ трать туда время и Div)</div>
+                <ul class="hub-meta-list" style="margin-top:6px;">
+                  <li><strong>Простые пояса</strong> и <strong>проходной шмот 1–5 Div</strong> — рынок завален дропом, маржа около нуля.</li>
+                  <li><strong>Крит-шмот</strong> — в текущей мете всего <strong>~15% ладдера</strong>, висит на трейде днями.</li>
+                  <li><strong>1-дырые шлемы</strong>, <strong>колчаны</strong> и <strong>Bloodmark на шлемы</strong> — проигрывают 2S-базам и современным методам докрафта.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Block B: Jewels & Refined Catalysts -->
+            <div class="recipe-block recipe-block-full">
+              <h3>Блок Б — Самоцветы (Sapphire / Emerald / Ruby + 20% Refined Catalysts + Preserved Cranium)</h3>
+              <p style="font-size:13.5px;">
+                Проверено в <strong>beta CoE2 (1.0.1.1)</strong> + <code>ModJewel.lua</code>: у всех базовых модов самоцветов <strong><code>Tiers = 1, ilvl = 1, Weight = 1</code></strong>
+                (размеры пулов: <code>Sapphire 26P / 34S</code>, <code>Emerald 34P / 42S</code>, <code>Ruby 29P / 24S</code>).
+                <strong>Важно:</strong> базовый <code>Crit Chance</code> полностью <strong>убран в 1.0</strong> — из крита остался только <code>Crit Damage Bonus (12–18%) [S]</code>.
+              </p>
+
+              <div class="table-scroll" style="margin-top:10px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Самоцвет (пул)</th>
+                      <th>Целевые префиксы [P]</th>
+                      <th>Целевые суффиксы [S]</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Sapphire</strong><br /><span style="font-size:12px;color:var(--ink-muted);">26P / 34S</span></td>
+                      <td><code>(12–18)% Max ES</code>, <code>(8–12)% Spell / Ele Dmg</code></td>
+                      <td><code>Recover (1–2)% Mana on Kill</code>, <code>(2–4)% Cast Speed</code>, <code>Crit Dmg Bonus (12–18%)</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Emerald</strong><br /><span style="font-size:12px;color:var(--ink-muted);">34P / 42S</span></td>
+                      <td><code>(12–18)% Dmg vs Rare/Unique</code>, <code>(12–18)% Dmg with active Charm</code></td>
+                      <td><code>(2–4)% Attack Speed</code>, <code>(1–2)% Movement Speed</code>, <code>Crit Dmg Bonus (12–18%)</code></td>
+                    </tr>
+                    <tr>
+                      <td><strong>Ruby</strong><br /><span style="font-size:12px;color:var(--ink-muted);">29P / 24S</span></td>
+                      <td><code>(8–12)% Attack / Melee / Ele Dmg</code>, <code>(12–18)% Armour</code></td>
+                      <td><code>(6–9)% Life Regen</code>, <code>Crit Dmg Bonus (12–18%)</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="priority-grid" style="margin-top:12px;">
+                <div class="entry-box">
+                  <strong>Refined Carapace Catalyst (0.060d)</strong>
+                  Формула 20% качества: <code>floor(roll &times; 1.20)</code>. На <em>Sapphire</em> превращает <code>17% &rarr; 20% Max ES</code> и <code>18% &rarr; 21% Max ES</code> (переводит камень в дорогой фильтр 20%+ ES).
+                </div>
+                <div class="entry-box">
+                  <strong>Potent Liquid Melancholy (0.026d)</strong>
+                  Вешает суффиксный crafted-мод <code>Elemental Exposure on Hit</code>, но <strong>удаляет 1 случайный мод</strong> на Rare-самоцвете — кидай с оглядкой на ценность остальных строк.
+                </div>
+                <div class="entry-box">
+                  <strong>Preserved Cranium (0.299d)</strong>
+                  Добавляет veiled-мод самоцвету: <code>27P</code> (шанс конкретного <strong>4.34%</strong>) / <code>3S</code> (<code>% Str / Dex / Int</code> — <strong>44.85%</strong> на целевой).
+                </div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <div class="block-kicker">3-к-1 рефордж Refined Catalysts (срез 31.12.2026)</div>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Вход (3&times; самый дешёвый)</th>
+                        <th>Топ-выходы (цены 31.12.2026)</th>
+                        <th>Средняя остальных 12</th>
+                        <th>Без Necrotic</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="num"><strong>3&times; Refined Adaptive</strong><br /><code>0.0253d &times; 3 = 0.076d</code></td>
+                        <td class="num">
+                          <strong>Refined Necrotic (2.64d)</strong> &middot;
+                          Reaver (<code>0.313d</code>) &middot;
+                          Chayula's (<code>0.199d</code>) &middot;
+                          Sibilant (<code>0.177d</code>) &middot;
+                          Skittering (<code>0.153d</code>)
+                        </td>
+                        <td class="num"><strong style="color:var(--emerald);">0.342d (+349%)</strong></td>
+                        <td class="num"><strong style="color:var(--emerald);">0.133d (+74%)</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="font-size:12.5px;color:var(--ink-muted);margin-top:6px;">
+                  <em>Оговорка:</em> расчёт показан при равном распределении выходов — точные серверные веса 3-к-1 рефорджа GGG не публикует; тестируй малой партией перед масштабированием.
+                </p>
+              </div>
+            </div>
+
+            <!-- Block V: Foci ilvl <= 35 & Minion Sceptres -->
+            <div class="recipe-block">
+              <h3>Блок В1 — Фокусы ilvl &le; 35 (4&times; Sanguar Thread + Transcendent Alloy)</h3>
+              <p style="font-size:13.5px;">
+                Подтверждено в <strong>beta CoE2</strong>: <strong>4&times; Sanguar Thread (<code>0.006d</code>, max ilvl 35)</strong> при <code>Reforge</code>
+                одновременно апают 4 мода на <strong>+1 тир</strong> и делают их <strong>Fractured</strong>!
+              </p>
+              <ul class="mod-list" style="margin-top:8px;">
+                <li><strong><code>+1 to Level of all Spell Skills</code> [P]:</strong> <code>ilvl 33</code>, <code>W = 250</code>, шанс <strong>1.299%</strong> на <code>ilvl 35</code> против <code>0.654%</code> на <code>ilvl 100</code>. <strong><code>+2 / +3</code> на фокусах в 1.0 НЕТ!</strong></li>
+                <li><strong><code>(10–21)% MORE Spell Damage</code> [P]:</strong> именно <strong>MORE</strong>, а не <code>increased</code>!</li>
+                <li><strong>ES и крит:</strong> <code>Flat / Hybrid / % ES</code>, <code>Crit Spell Chance (27–59%)</code>, <code>Crit Spell Dmg (10–34%)</code>.</li>
+                <li><strong><code>Transcendent Alloy (0.344d)</code> [S]:</strong> вешает <code>(26–31)% Cast Speed + Gain (7–11)% Ele as Extra Cold</code> <em>(конфликтует с обычным Cast Speed!)</em>.</li>
+              </ul>
+            </div>
+
+            <div class="recipe-block">
+              <h3>Блок В2 — Скипетры миньонов (Rattling Sceptre ilvl 35 / 78+)</h3>
+              <p style="font-size:13.5px;">
+                Подтверждённые тиры префикса <strong><code>+1..+4 to Level of all Minion Skills</code></strong>:
+                <code>+1</code> (ilvl 2, <code>W=750</code>), <code>+2</code> (ilvl 25, <code>W=500</code>), <code>+3</code> (ilvl 55, <code>W=250</code>),
+                <strong><code>+4</code> (ilvl 78, <code>W=100</code> — <code>+5</code> ОТКЛЮЧЁН!)</strong>.
+              </p>
+              <ul class="mod-list" style="margin-top:8px;">
+                <li><strong>Ядро статов:</strong> <strong><code>% Spirit (20–65%)</code></strong> (плоского Spirit в модах нет!), <code>Allies Dmg (25–119%)</code>, <code>Presence AoE (36–80%)</code>.</li>
+                <li><strong><code>Sanguar Resin (0.031d, max ilvl 35)</code>:</strong> реально апает <code>+2 &rarr; Fractured +3 Minions</code>!</li>
+                <li><strong><code>Sanguine Iron (0.891d, любой ilvl)</code>:</strong> <strong>НЕ апает тир</strong>, а перековывает в случайный Fractured — не путай с Resin!</li>
+                <li><strong><code>The Runebinder's Alloy (0.134d)</code> [S]:</strong> вешает <code>+(3–4) max stacks of Puppet Master</code>.</li>
+              </ul>
+            </div>
+
+            <!-- Block G: Precursor Tablets + Sovereign Alloy + Fluxes + ES Helm Block -->
+            <div class="recipe-block recipe-block-full">
+              <h3>Блок Г — Precursor Tablets (точные диапазоны для regex) + Sovereign Alloy, Fluxes и блок Max Life</h3>
+              <p style="font-size:13.5px;margin-bottom:10px;">
+                <strong>Общие префиксы всех табличек (<code>poe2db.tw</code>):</strong>
+                <code>Rarity (8–12%)</code> &middot; <code>Pack Size (5–7%)</code> &middot; <code>Rare Monsters (25–35%)</code> &middot; <code>Magic Monsters (30–40%)</code>.
+                <strong style="color:var(--crimson);">Общего <code>% Quantity</code> на табличках НЕТ!</strong>
+              </p>
+
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Табличка</th>
+                      <th>Цена чистой базы (31.12)</th>
+                      <th>Топовые суффиксы и точные диапазоны (для regex)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Abyss Tablet</strong></td>
+                      <td class="num"><strong>0.286 Div</strong></td>
+                      <td><code>20–40%</code> 4 add. Abysses &middot; <code>20–30%</code> Desecrated Currency &middot; <code>10–20%</code> Depths</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Ritual Tablet</strong></td>
+                      <td class="num"><strong>0.283 Div</strong></td>
+                      <td><code>35–70%</code> Omens &middot; <code>1–3</code> Rerolls &middot; <code>20–30%</code> Defer / Reroll cost</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Breach Tablet</strong></td>
+                      <td class="num"><strong>0.114 Div</strong></td>
+                      <td><code>30–60%</code> Hiveblood / Wombgifts &middot; <code>5–15%</code> Pack Size</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Delirium Tablet</strong></td>
+                      <td class="num"><strong>0.100 Div</strong></td>
+                      <td><code>15–30%</code> Splinters &middot; <code>15–30%</code> Pack Size &middot; <code>15–30%</code> Fracturing Mirrors</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="priority-grid" style="margin-top:14px;">
+                <div class="callout callout-gold" style="margin:0;">
+                  <div class="callout-title">Sovereign Alloy (0.176d)</div>
+                  <p style="font-size:13px;">
+                    Вешает Prefix <code>(20–30)% increased Explicit Resistance Modifier magnitudes</code>.
+                    Работает на <strong>6-модовых кольцах без Essence</strong> и поддерживает защиту через <strong>Sinistral Crystallisation</strong>.
+                  </p>
+                </div>
+                <div class="callout callout-emerald" style="margin:0;">
+                  <div class="callout-title">Fluxes (0.066–0.103d)</div>
+                  <p style="font-size:13px;">
+                    Меняют <strong>ровно 1 случайный подходящий рез</strong> в выбранную стихию:
+                    <code>Blazing (0.076d) &rarr; Fire</code>, <code>Chilling (0.072d) &rarr; Cold</code>, <code>Crackling (0.066d) &rarr; Light</code>,
+                    <strong><code>Void Flux (0.103d) &rarr; Chaos Res</code></strong>. Выдаст ошибку, если целевая стихия уже есть на предмете!
+                  </p>
+                </div>
+                <div class="callout callout-crimson" style="margin:0;">
+                  <div class="callout-title">Блок Max Life на ES-шлемах</div>
+                  <p style="font-size:13px;">
+                    Чтобы не ловить мусорный <code>Max Life</code> на ES-шлеме: выбери <strong><code>Max Life</code> в Well of Souls</strong> как временный блок самого тяжёлого веса перед <code>Exalt</code>, а после закрытия ES перекуй <code>Life</code> через <strong>Forgemark</strong>.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -1156,11 +1523,11 @@
       <!-- ================= SOURCES ================= -->
       <section class="section-block" aria-label="Источники и проверка данных">
         <div class="paper-card" style="font-size:13.5px;">
-          <strong style="display:block;margin-bottom:6px;">Источники данных и методология (30.12.2026)</strong>
+          <strong style="display:block;margin-bottom:6px;">Источники данных и методология (31.12.2026)</strong>
           <ul class="hub-meta-list">
-            <li><strong>Эмулятор и правила 1.0.1:</strong> <code>beta.craftofexile.com/?game=poe2</code> + live <code>poe2db.tw</code> (проверка тегов катализаторов и ограничений фракционных оменов Weapon/Jewellery).</li>
-            <li><strong>Проверка тиров и пулов:</strong> локальный парсинг <code>PoB2 Community</code> (<em>ModItem.lua</em> — 2 672 мода, <em>ModVeiled.lua</em> — 443 мода).</li>
-            <li><strong>Живые цены валюты:</strong> <code>poe.ninja</code> для лиги <em>Conquerors of Wraeclast</em> на <strong>30.12.2026</strong> (<code>1 Div = 345.5 Ex = 13.45 Chaos</code>).</li>
+            <li><strong>Эмулятор и правила 1.0.1.1:</strong> <code>beta.craftofexile.com/?game=poe2</code> + live <code>poe2db.tw</code> (теги катализаторов, ограничения фракционных оменов, Sanguar Thread/Resin, Precursor Tablets, Sovereign Alloy и Fluxes).</li>
+            <li><strong>Проверка тиров, баз и пулов:</strong> локальный парсинг <code>PoB2 Community</code> (<em>ModItem.lua</em> — 2 672 мода, <em>ModJewel.lua</em>, <em>ModVeiled.lua</em> — 443 мода, <em>Bases/mace.lua</em>).</li>
+            <li><strong>Живые цены валюты:</strong> <code>poe.ninja</code> для лиги <em>Conquerors of Wraeclast</em> на <strong>31.12.2026</strong> (<code>1 Div = 318.9 Ex = 16.72 Chaos</code>).</li>
             <li><strong>Проверенные маршруты YouTube-крафтеров:</strong> <em>nbszq085</em> (перчатки 2S), <em>r.k.berg</em> (Safe Horror ботинки), <em>Fredrikxd</em> (кольца + разоблачение Auric Gold), <em>Diztoh / XTheFarmerX</em> (амулеты +3 &rarr; +4 Breach), <em>@xD1RESTx</em> (2H Меч/Булава, Gold Ring 50%+ Rarity), <em>@Unstoppablebtw</em> (Mnemonic/MoM кольца, лайфхаки амулетов).</li>
           </ul>
         </div>
@@ -1185,7 +1552,7 @@
   </div>
 
   <footer class="site-footer">
-    <span>PoE 2 Field Guide &middot; Крафт 1.0.1 Conquerors of Wraeclast &middot; Срез 30.12.2026</span>
+    <span>PoE 2 Field Guide &middot; Крафт 1.0.1 Conquerors of Wraeclast &middot; Срез 31.12.2026</span>
     <span><a href="./index.html">&larr; На главную</a> &middot; <a href="./farming.html">Фарм и Атлас &rarr;</a></span>
   </footer>
 
