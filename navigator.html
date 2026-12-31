@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Библиотека рецептов крафта — PoE 2 Field Guide (1.0.1)</title>
+  <meta name="description" content="Интерактивная библиотека рецептов и деревьев решений крафта Path of Exile 2 (1.0.1): пошаговый алгоритм «Что выпало?», счётчик Divine, откат шагов и шпаргалка всей схемы." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Библиотека рецептов крафта — PoE 2 Field Guide" />
+  <meta property="og:description" content="Выбирай рецепт, отмечай что выпало на каждом шаге и веди учёт потраченных Divine без лишних вкладок." />
+  <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/navigator.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">
+          <img src="./assets/icons/divine.png" alt="Divine Orb" />
+        </span>
+        <span>
+          <span class="brand-title">PoE 2 Field Guide</span>
+          <span class="brand-sub">Полевой дневник Wraeclast</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="./index.html">Главная</a>
+        <a class="nav-link is-active" href="./navigator.html">Библиотека рецептов</a>
+        <a class="nav-link" href="./crafting.html">Крафт</a>
+        <a class="nav-link" href="./farming.html">Фарм</a>
+        <a class="nav-link" href="./uniques.html">Уники</a>
+        <a class="nav-link" href="./atlas-helper.html">Атлас</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="league-select-wrap">
+          <label for="league-select">Лига:</label>
+          <select id="league-select" class="league-select" aria-label="Выбор лиги">
+            <option value="1.0" selected>1.0 Conquerors of Wraeclast</option>
+            <option value="future" disabled>1.1+ (архитектура готова)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <article class="parchment-page">
+      <header class="page-header">
+        <div>
+          <span class="wax-seal">CRAFT NAVIGATOR &middot; 1.0.1</span>
+          <h1>Библиотека рецептов крафта</h1>
+          <p>
+            Пошаговый навигатор по проверенным рецептам Path of Exile 2: выбирай предмет, отмечай, что выпало на каждом шаге,
+            контролируй вложенные Divine и в любой момент переключайся на полную шпаргалку схемы.
+          </p>
+        </div>
+        <div class="recipe-metrics-row" id="nav-meta-badges">
+          <span class="badge badge-gold num" id="nav-meta-count">Загрузка каталога...</span>
+          <span class="badge badge-emerald" id="nav-meta-patch">Патч 1.0.1</span>
+        </div>
+      </header>
+
+      <!-- Deep-link not-found notice -->
+      <div id="nav-not-found" class="callout callout-crimson nav-notice" role="status" hidden>
+        <div class="nav-notice-body">
+          <div class="callout-title">Рецепт не найден</div>
+          <p id="nav-not-found-text">Указанный в ссылке рецепт отсутствует в каталоге.</p>
+        </div>
+        <button id="nav-not-found-close" class="btn btn-sm" type="button">Скрыть</button>
+      </div>
+
+      <!-- Data loading error -->
+      <section id="nav-error" class="callout callout-crimson nav-error-box" role="alert" hidden>
+        <div class="callout-title">Не удалось загрузить каталог рецептов</div>
+        <p id="nav-error-text">Проверь подключение или наличие файла <code>./data/craft-trees.json</code>.</p>
+        <div class="nav-error-actions">
+          <button id="nav-retry-btn" class="btn btn-primary btn-sm" type="button">Повторить загрузку</button>
+        </div>
+      </section>
+
+      <!-- Showcase View -->
+      <section id="nav-showcase" aria-label="Каталог рецептов крафта">
+        <div class="nav-toolbar">
+          <div class="nav-search-field">
+            <label class="field-label" for="nav-search">Поиск (RU / EN / теги / источник)</label>
+            <input
+              id="nav-search"
+              class="field-input"
+              type="search"
+              placeholder="Например: перчатки, Massive Mitts, Horror, кольцо, Sinistral..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div>
+            <label class="field-label" for="nav-budget">Бюджет</label>
+            <select id="nav-budget" class="field-select">
+              <option value="all">Все</option>
+              <option value="low">До 15 Div</option>
+              <option value="mid">30–70 Div</option>
+              <option value="high">120+ Div</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="nav-status">Статус</label>
+            <select id="nav-status" class="field-select">
+              <option value="all">Все</option>
+              <option value="active">Рабочий</option>
+              <option value="caution">Осторожно</option>
+              <option value="hypothesis">Гипотеза</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="nav-category-chips" class="tier-chips nav-category-chips" role="group" aria-label="Фильтр по категории рецептов">
+          <button class="chip-btn is-active" type="button" data-category="all">Все</button>
+        </div>
+
+        <div class="uniques-meta-bar nav-meta-bar">
+          <strong id="nav-count" class="num" aria-live="polite">Загрузка рецептов...</strong>
+          <button id="nav-reset-filters" class="btn btn-sm" type="button">Сбросить фильтры</button>
+        </div>
+
+        <div id="nav-recipe-grid" class="nav-recipe-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- Active Recipe Workspace -->
+      <section id="nav-workspace" class="nav-workspace" aria-label="Рабочая панель рецепта" hidden>
+        <div class="nav-workspace-top">
+          <button id="nav-back-to-list" class="btn btn-sm" type="button">&larr; Все рецепты</button>
+
+          <div class="nav-mode-switch" role="tablist" aria-label="Режим просмотра рецепта">
+            <button
+              id="mode-btn-algorithm"
+              class="nav-mode-btn is-active"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="nav-panel-algorithm"
+              data-mode="algorithm"
+            >
+              Алгоритм («Что выпало?»)
+            </button>
+            <button
+              id="mode-btn-cheatsheet"
+              class="nav-mode-btn"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="nav-panel-cheatsheet"
+              data-mode="cheatsheet"
+            >
+              Вся схема целиком (Шпаргалка)
+            </button>
+          </div>
+        </div>
+
+        <!-- Recipe Header -->
+        <div id="nav-recipe-header" class="nav-recipe-header paper-card-strong"></div>
+
+        <!-- Mode 1: Interactive Algorithm -->
+        <div id="nav-panel-algorithm" class="nav-panel" role="tabpanel" aria-labelledby="mode-btn-algorithm">
+          <div class="nav-algo-layout">
+            <div id="nav-step-stage" class="nav-step-stage" aria-live="polite"></div>
+            <aside class="nav-sidebar" aria-label="Прогресс и история шагов">
+              <div id="nav-tracker" class="nav-tracker paper-card-strong"></div>
+              <div id="nav-history" class="nav-history paper-card"></div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Mode 2: Full Cheatsheet -->
+        <div id="nav-panel-cheatsheet" class="nav-panel" role="tabpanel" aria-labelledby="mode-btn-cheatsheet" hidden>
+          <div id="nav-cheatsheet-list" class="nav-cheatsheet-list"></div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>PoE 2 Field Guide &middot; Библиотека рецептов крафта (1.0.1 Conquerors of Wraeclast)</span>
+    <span><a href="./index.html">&larr; Главная</a> &middot; <a href="./crafting.html">Крафт и EV-калькулятор &rarr;</a></span>
+  </footer>
+
+  <script src="./assets/js/common.js"></script>
+  <script type="module" src="./assets/js/navigator.js"></script>
+</body>
+</html>

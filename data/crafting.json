@@ -1,30 +1,31 @@
 {
   "meta": {
     "league": "Conquerors of Wraeclast",
-    "patch": "1.0.1",
-    "snapshotDate": "2026-12-30",
+    "patch": "1.0.1.1",
+    "generated": "2026-12-31T16:28:44.768251+00:00",
+    "snapshotDate": "2026-12-31",
     "rates": {
-      "divToEx": 345.5,
-      "divToChaos": 13.45,
+      "divToEx": 331.8,
+      "divToChaos": 18.23,
       "headhunterDiv": 298.0,
-      "omenOfLightDiv": 23.6,
-      "essenceOfHorrorDiv": 1.27
+      "omenOfLightDiv": 22.95,
+      "essenceOfHorrorDiv": 1.24
     },
     "simulations": {
       "monteCarloAttempts": 50000,
       "bankrollSeries": 1000
     },
     "sources": [
-      "beta.craftofexile.com (1.0.1 confirmed GGG weights)",
-      "poe.ninja (Conquerors of Wraeclast 30.12.2026)",
+      "beta.craftofexile.com (1.0.1.1 confirmed GGG weights)",
+      "poe.ninja (Conquerors of Wraeclast 31.12.2026)",
       "PoB2 Community ModItem.lua / ModVeiled.lua",
-      "poe2db.tw (30.12.2026 live item & omen rules)"
+      "poe2db.tw (31.12.2026 live item & omen rules)"
     ]
   },
   "marketMultipliers": {
     "base": {
-      "label": "База (рынок 30.12)",
-      "desc": "Текущие средние цены продаж по poe.ninja (1 Div = 13.45 Chaos)",
+      "label": "База (рынок 31.12)",
+      "desc": "Текущие средние цены продаж по poe.ninja (1 Div = 18.23 Chaos)",
       "midMult": 1.0,
       "goodMult": 1.0
     },
@@ -53,16 +54,16 @@
       "minBasePrice": 0.2,
       "maxBasePrice": 8.0,
       "stepBasePrice": 0.1,
-      "craftCurrencyCost": 2.085,
-      "currencyNote": "Horror (1.27d) + Dextral Cryst (0.35d) + Dextral Necro (0.345d) + Preserved Rib (0.010d) + Greater Exalt x4 (~0.11d) = ~2.09d (чистый пул 3/8 = 82.1% Chaos; при примеси базовых 50–58% EV +0.84..+1.37d)",
+      "craftCurrencyCost": 1.968,
+      "currencyNote": "Horror (1.24d) + Dextral Cryst (0.318d) + Dextral Necro (0.277d) + Preserved Rib (0.011d) + Greater Exalt x4 (~0.12d) = ~1.97d (чистый пул 3/8 = 82.1% Chaos; при примеси базовых 50–58% EV +0.96..+1.49d)",
       "recommendedBankroll": {
-        "base": 13,
-        "pessimistic": 18,
-        "optimistic": 13
+        "base": 12,
+        "pessimistic": 16,
+        "optimistic": 12
       },
       "pLoss10": {
         "base": 8.0,
-        "pessimistic": 63.3,
+        "pessimistic": 61.3,
         "optimistic": 2.1
       },
       "buckets": [
@@ -107,12 +108,12 @@
       "minBasePrice": 4.0,
       "maxBasePrice": 18.0,
       "stepBasePrice": 0.5,
-      "craftCurrencyCost": 1.988,
-      "currencyNote": "Dextral Cryst (0.35d) + Horror (1.27d) + Dextral Necro (0.345d) + Preserved Rib (0.010d) + Greater Exalt (0.013d) = ~1.99d (пул 15 суффиксов: 51.6% Chaos / 63.7% Chaos+CB)",
+      "craftCurrencyCost": 1.862,
+      "currencyNote": "Dextral Cryst (0.318d) + Horror (1.24d) + Dextral Necro (0.277d) + Preserved Rib (0.011d) + Greater Exalt (0.015d) = ~1.86d (пул 15 суффиксов: 51.6% Chaos / 63.7% Chaos+CB)",
       "recommendedBankroll": {
         "base": 22,
-        "pessimistic": 65,
-        "optimistic": 17
+        "pessimistic": 64,
+        "optimistic": 16
       },
       "pLoss10": {
         "base": 6.6,
@@ -154,15 +155,15 @@
       "id": "rings",
       "rank": 3,
       "name": "Кольца Prismatic / Gold Ring",
-      "shortName": "Кольца (Flesh x5 + Sinistral)",
+      "shortName": "Кольца (Flesh x4 + Sinistral)",
       "subtitle": "Flesh Catalyst x4 + Sinistral Exaltation + Sovereign (1 Ulaman слот из 3 = 54.7% Chaos)",
       "icon": "./assets/icons/prismatic-ring.png",
       "defaultBasePrice": 1.5,
       "minBasePrice": 0.2,
       "maxBasePrice": 5.0,
       "stepBasePrice": 0.1,
-      "craftCurrencyCost": 0.974,
-      "currencyNote": "Flesh x4 (0.329d) + Catalysing (0.130d) + Sinistral Ex (0.061d) + Greater Ex x2 (0.025d) + Dextral Necro (0.345d) + Sovereign (0.001d) + Collarbone (0.084d) = ~0.97d",
+      "craftCurrencyCost": 0.996,
+      "currencyNote": "Flesh x4 (0.422d) + Catalysing (0.127d) + Sinistral Ex (0.060d) + Greater Ex x2 (0.031d) + Dextral Necro (0.277d) + Sovereign (0.003d) + Collarbone (0.076d) = ~1.00d",
       "recommendedBankroll": {
         "base": 17,
         "pessimistic": 21,
@@ -209,23 +210,28 @@
       "rank": 4,
       "name": "Амулет Solar Amulet (ilvl 75)",
       "shortName": "Амулеты (+3 → +4 Breach)",
-      "subtitle": "Fractured T1 Spirit + Chaos Spam (13.45c/d) → +4 Melee/Spell/Minion (Proj остаётся +3!)",
+      "subtitle": "Fractured T1 Spirit + Chaos Spam (18.23c/d) → +4 Melee/Spell/Minion (20 катализаторов; Proj остаётся +3!)",
       "icon": "./assets/icons/solar-amulet.png",
       "defaultBasePrice": 10.0,
       "minBasePrice": 3.0,
       "maxBasePrice": 22.0,
       "stepBasePrice": 0.5,
-      "craftCurrencyCost": 25.957,
-      "currencyNote": "Ср. 323 Chaos (24.01d по 13.45c/d; 404 Chaos = 30.0d без Trap) + финиш Breach/Reaver/Sibilant/Desecrate (~1.95d) = ~25.96d",
+      "craftCurrencyCost": 20.668,
+      "currencyNote": "Ср. 323 Chaos (17.71d по 18.23c/d; 404 Chaos = 22.13d без Trap) + финиш Breach + 20× катализаторов (Reaver 20×=6.52d / Sibilant 20×=3.08d / Necrotic 20×=0.75d; взвеш. финиш ~2.93d) = ~20.67d",
       "recommendedBankroll": {
-        "base": 169,
-        "pessimistic": 259,
-        "optimistic": 158
+        "base": 115,
+        "pessimistic": 184,
+        "optimistic": 113
       },
       "pLoss10": {
-        "base": 29.2,
-        "pessimistic": 90.3,
-        "optimistic": 9.3
+        "base": 8.3,
+        "pessimistic": 79.3,
+        "optimistic": 1.7
+      },
+      "chaosSpamModel": {
+        "meanChaosCostDiv": 17.71,
+        "meanChaosClicks": 322.9,
+        "chaosPriceDiv": 0.05484
       },
       "buckets": [
         {
@@ -233,35 +239,40 @@
           "label": "Слив +3 Trap (сырой)",
           "kind": "mid",
           "prob": 0.20018,
-          "basePrice": 16.0
+          "basePrice": 16.0,
+          "finishCost": 0.3
         },
         {
           "key": "mid",
           "label": "+3 Projectile (без +4)",
           "kind": "mid",
           "prob": 0.1989,
-          "basePrice": 36.0
+          "basePrice": 36.0,
+          "finishCost": 0.73
         },
         {
           "key": "mid",
-          "label": "+4 Minion (Minion tag)",
+          "label": "+4 Minion (20× Necrotic)",
           "kind": "mid",
           "prob": 0.199,
-          "basePrice": 38.0
+          "basePrice": 38.0,
+          "finishCost": 1.75
         },
         {
           "key": "good",
-          "label": "+4 Melee (Reaver) / +4 Spell (Sibilant)",
+          "label": "+4 Melee (20× Reaver) / +4 Spell (20× Sibilant)",
           "kind": "good",
           "prob": 0.2409,
-          "basePrice": 48.0
+          "basePrice": 48.0,
+          "finishCost": 5.94
         },
         {
           "key": "top",
           "label": "Топ +4 Melee/Spell + T1 Life/Crit",
           "kind": "top",
           "prob": 0.16102,
-          "basePrice": 72.0
+          "basePrice": 72.0,
+          "finishCost": 5.94
         }
       ]
     }

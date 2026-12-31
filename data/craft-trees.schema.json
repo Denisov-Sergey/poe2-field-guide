@@ -1,0 +1,357 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "data/craft-trees.schema.json",
+  "title": "PoE 2 Field Guide Craft Trees Catalog",
+  "description": "JSON Schema for assembled data/craft-trees.json and per-shard data/trees/<shard>.json files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "categories", "budgetTiers", "statuses", "recipes"],
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/LabeledId"
+      }
+    },
+    "budgetTiers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/LabeledId"
+      }
+    },
+    "statuses": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/LabeledId"
+      }
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Recipe"
+      }
+    }
+  },
+  "$defs": {
+    "Meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "league",
+        "patch",
+        "snapshotDate",
+        "recipeCount",
+        "sources"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "1.0"
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshotDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "recipeCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "LabeledId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Shard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shard", "recipes"],
+      "properties": {
+        "shard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Recipe"
+          }
+        }
+      }
+    },
+    "IconPath": {
+      "type": "string",
+      "pattern": "^\\./assets/icons/[a-z0-9][a-z0-9._-]*\\.png$",
+      "not": {
+        "enum": [
+          "./assets/icons/auric-gold.png",
+          "./assets/icons/omen-of-sinistral-exaltation.png",
+          "./assets/icons/omen-of-the-liege.png"
+        ]
+      }
+    },
+    "Recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "titleEn",
+        "category",
+        "budgetTier",
+        "budgetLabel",
+        "status",
+        "icon",
+        "summary",
+        "searchTags",
+        "sources",
+        "evergreenNote",
+        "leaguePriceNote",
+        "evLink",
+        "startStepId",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,48}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "titleEn": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "gloves",
+            "boots",
+            "rings",
+            "amulets",
+            "weapons",
+            "jewels-offhand",
+            "tablets-prep",
+            "uniques"
+          ]
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["low", "mid", "high"]
+        },
+        "budgetLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "caution", "hypothesis"]
+        },
+        "icon": {
+          "$ref": "#/$defs/IconPath"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "searchTags": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "evergreenNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "leaguePriceNote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evLink": {
+          "type": ["string", "null"]
+        },
+        "startStepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Step"
+          }
+        }
+      }
+    },
+    "Step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "icon",
+        "instruction",
+        "costDiv",
+        "costLabel",
+        "volatility",
+        "warning",
+        "outcomeTone",
+        "choices"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["action", "terminal"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "icon": {
+          "$ref": "#/$defs/IconPath"
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "costDiv": {
+          "type": "number",
+          "minimum": 0
+        },
+        "costLabel": {
+          "type": "string"
+        },
+        "volatility": {
+          "type": "string",
+          "enum": ["evergreen", "market"]
+        },
+        "warning": {
+          "type": ["string", "null"]
+        },
+        "outcomeTone": {
+          "type": "string",
+          "enum": ["profit", "salvage", "brick", "neutral"]
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Choice"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "action"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "choices": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "terminal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "choices": {
+                "maxItems": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Choice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "tone", "nextStepId", "extraCostDiv"],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tone": {
+          "type": "string",
+          "enum": ["good", "mid", "warn", "brick"]
+        },
+        "nextStepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extraCostDiv": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

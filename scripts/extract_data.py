@@ -117,33 +117,62 @@ def build_crafting_json(ev_src: Path, crafting_dst: Path) -> dict:
     r2 = recipes_raw["recipe_2_budget_ring"]
     r1 = recipes_raw["recipe_1_solar_amulet"]
 
+    ninja_rates = raw["poe_ninja_live_prices"]["rates_per_div"]
+    ninja_sel = raw["poe_ninja_live_prices"]["selected"]
+    fetched_utc = raw["meta"]["fetched_at_utc"]
+    snapshot_iso = fetched_utc[:10]
+    y, m, d = snapshot_iso.split("-")
+    snapshot_ru = f"{d}.{m}.{y}"
+    snapshot_short = f"{d}.{m}"
+
+    div_to_ex = ninja_rates["exalted"]
+    div_to_chaos = ninja_rates["chaos"]
+    omen_of_light_div = ninja_sel["omens"]["omen-of-light"]
+
+    r3c = r3["cost_breakdown_div"]
+    r3_cur = round(r3c["total"] - r3c["base_2s"], 3)
+    r3_m50 = r3["mixed_pool_sensitivity"]["mixed_50pct_chaos"]["stress_test"]["base"]["ev_profit_div"]
+    r3_m58 = r3["mixed_pool_sensitivity"]["mixed_58pct_chaos"]["stress_test"]["base"]["ev_profit_div"]
+
+    r4c = r4["cost_breakdown_div"]
+    r4_cur = round(r4c["total"] - r4c["ready_prefix_base"], 3)
+
+    r2c = r2["cost_breakdown_div"]
+    r2_cur = round(r2c["total_with_sovereign"] - r2c["base"], 3)
+
+    r1_ana5 = r1["analytical_stop_any5"]
+    r1_ana4 = r1["analytical_roll_over_trap_4_liquid"]
+    r1_cat = r1["catalyst_cost_audit_div"]
+    r1_cur = round(r1["stress_test"]["base"]["mean_cost_div"] - r1["assumed_base_price_div"], 3)
+
     crafting_data = {
         "meta": {
             "league": "Conquerors of Wraeclast",
-            "patch": "1.0.1",
-            "snapshotDate": "2026-12-30",
+            "patch": "1.0.1.1",
+            "generated": fetched_utc,
+            "snapshotDate": snapshot_iso,
             "rates": {
-                "divToEx": raw["poe_ninja_live_prices"]["rates_per_div"]["exalted"],
-                "divToChaos": raw["poe_ninja_live_prices"]["rates_per_div"]["chaos"],
-                "headhunterDiv": raw["poe_ninja_live_prices"]["selected"]["uniques"]["Headhunter"]["primaryValue_div"],
-                "omenOfLightDiv": 23.6,
-                "essenceOfHorrorDiv": raw["poe_ninja_live_prices"]["selected"]["essences"]["essence-of-horror"],
+                "divToEx": div_to_ex,
+                "divToChaos": div_to_chaos,
+                "headhunterDiv": ninja_sel["uniques"]["Headhunter"]["primaryValue_div"],
+                "omenOfLightDiv": omen_of_light_div,
+                "essenceOfHorrorDiv": ninja_sel["essences"]["essence-of-horror"],
             },
             "simulations": {
                 "monteCarloAttempts": raw["meta"]["n_mc"],
                 "bankrollSeries": raw["meta"]["n_bankroll_series"],
             },
             "sources": [
-                "beta.craftofexile.com (1.0.1 confirmed GGG weights)",
-                "poe.ninja (Conquerors of Wraeclast 30.12.2026)",
+                "beta.craftofexile.com (1.0.1.1 confirmed GGG weights)",
+                f"poe.ninja (Conquerors of Wraeclast {snapshot_ru})",
                 "PoB2 Community ModItem.lua / ModVeiled.lua",
-                "poe2db.tw (30.12.2026 live item & omen rules)",
+                f"poe2db.tw ({snapshot_ru} live item & omen rules)",
             ],
         },
         "marketMultipliers": {
             "base": {
-                "label": "База (рынок 30.12)",
-                "desc": "Текущие средние цены продаж по poe.ninja (1 Div = 13.45 Chaos)",
+                "label": f"База (рынок {snapshot_short})",
+                "desc": f"Текущие средние цены продаж по poe.ninja (1 Div = {div_to_chaos:.2f} Chaos)",
                 "midMult": 1.0,
                 "goodMult": 1.0,
             },
@@ -172,8 +201,13 @@ def build_crafting_json(ev_src: Path, crafting_dst: Path) -> dict:
                 "minBasePrice": 0.2,
                 "maxBasePrice": 8.0,
                 "stepBasePrice": 0.1,
-                "craftCurrencyCost": round(r3["cost_breakdown_div"]["total"] - r3["cost_breakdown_div"]["base_2s"], 3),
-                "currencyNote": "Horror (1.27d) + Dextral Cryst (0.35d) + Dextral Necro (0.345d) + Preserved Rib (0.010d) + Greater Exalt x4 (~0.11d) = ~2.09d (чистый пул 3/8 = 82.1% Chaos; при примеси базовых 50–58% EV +0.84..+1.37d)",
+                "craftCurrencyCost": r3_cur,
+                "currencyNote": (
+                    f"Horror ({r3c['essence_of_horror']:.2f}d) + Dextral Cryst ({r3c['omen_dextral_crystallisation']:.3f}d) + "
+                    f"Dextral Necro ({r3c['omen_dextral_necromancy']:.3f}d) + Preserved Rib ({r3c['preserved_rib']:.3f}d) + "
+                    f"Greater Exalt x4 (~{r3c['greater_exalt_x4_plus_setup']:.2f}d) = ~{r3_cur:.2f}d "
+                    f"(чистый пул 3/8 = 82.1% Chaos; при примеси базовых 50–58% EV {r3_m50:+.2f}..{r3_m58:+.2f}d)"
+                ),
                 "recommendedBankroll": {
                     "base": r3["stress_test_pure_veiled_82pct"]["base"]["bankroll"]["series_10"]["recommended_bankroll_div"],
                     "pessimistic": r3["stress_test_pure_veiled_82pct"]["pessimistic"]["bankroll"]["series_10"]["recommended_bankroll_div"],
@@ -202,8 +236,12 @@ def build_crafting_json(ev_src: Path, crafting_dst: Path) -> dict:
                 "minBasePrice": 4.0,
                 "maxBasePrice": 18.0,
                 "stepBasePrice": 0.5,
-                "craftCurrencyCost": round(r4["cost_breakdown_div"]["total"] - r4["cost_breakdown_div"]["ready_prefix_base"], 3),
-                "currencyNote": "Dextral Cryst (0.35d) + Horror (1.27d) + Dextral Necro (0.345d) + Preserved Rib (0.010d) + Greater Exalt (0.013d) = ~1.99d (пул 15 суффиксов: 51.6% Chaos / 63.7% Chaos+CB)",
+                "craftCurrencyCost": r4_cur,
+                "currencyNote": (
+                    f"Dextral Cryst ({r4c['omen_dextral_crystallisation']:.3f}d) + Horror ({r4c['essence_of_horror']:.2f}d) + "
+                    f"Dextral Necro ({r4c['omen_dextral_necromancy']:.3f}d) + Preserved Rib ({r4c['preserved_rib']:.3f}d) + "
+                    f"Greater Exalt ({r4c['greater_exalt']:.3f}d) = ~{r4_cur:.2f}d (пул 15 суффиксов: 51.6% Chaos / 63.7% Chaos+CB)"
+                ),
                 "recommendedBankroll": {
                     "base": r4["stress_test"]["base"]["bankroll"]["series_10"]["recommended_bankroll_div"],
                     "pessimistic": r4["stress_test"]["pessimistic"]["bankroll"]["series_10"]["recommended_bankroll_div"],
@@ -225,15 +263,20 @@ def build_crafting_json(ev_src: Path, crafting_dst: Path) -> dict:
                 "id": "rings",
                 "rank": 3,
                 "name": "Кольца Prismatic / Gold Ring",
-                "shortName": "Кольца (Flesh x5 + Sinistral)",
+                "shortName": "Кольца (Flesh x4 + Sinistral)",
                 "subtitle": "Flesh Catalyst x4 + Sinistral Exaltation + Sovereign (1 Ulaman слот из 3 = 54.7% Chaos)",
                 "icon": "./assets/icons/prismatic-ring.png",
                 "defaultBasePrice": 1.5,
                 "minBasePrice": 0.2,
                 "maxBasePrice": 5.0,
                 "stepBasePrice": 0.1,
-                "craftCurrencyCost": round(r2["cost_breakdown_div"]["total_with_sovereign"] - r2["cost_breakdown_div"]["base"], 3),
-                "currencyNote": "Flesh x4 (0.329d) + Catalysing (0.130d) + Sinistral Ex (0.061d) + Greater Ex x2 (0.025d) + Dextral Necro (0.345d) + Sovereign (0.001d) + Collarbone (0.084d) = ~0.97d",
+                "craftCurrencyCost": r2_cur,
+                "currencyNote": (
+                    f"Flesh x4 ({r2c['flesh_catalyst_x4']:.3f}d) + Catalysing ({r2c['omen_catalysing_exaltation']:.3f}d) + "
+                    f"Sinistral Ex ({r2c['omen_sinistral_exaltation']:.3f}d) + Greater Ex x2 ({r2c['greater_exalt_x2']:.3f}d) + "
+                    f"Dextral Necro ({r2c['omen_dextral_necromancy']:.3f}d) + Sovereign ({r2c['omen_sovereign_optional']:.3f}d) + "
+                    f"Collarbone ({r2c['preserved_collarbone']:.3f}d) = ~{r2_cur:.2f}d"
+                ),
                 "recommendedBankroll": {
                     "base": r2["stress_test_with_sovereign"]["base"]["bankroll"]["series_10"]["recommended_bankroll_div"],
                     "pessimistic": r2["stress_test_with_sovereign"]["pessimistic"]["bankroll"]["series_10"]["recommended_bankroll_div"],
@@ -256,14 +299,19 @@ def build_crafting_json(ev_src: Path, crafting_dst: Path) -> dict:
                 "rank": 4,
                 "name": "Амулет Solar Amulet (ilvl 75)",
                 "shortName": "Амулеты (+3 → +4 Breach)",
-                "subtitle": "Fractured T1 Spirit + Chaos Spam (13.45c/d) → +4 Melee/Spell/Minion (Proj остаётся +3!)",
+                "subtitle": f"Fractured T1 Spirit + Chaos Spam ({div_to_chaos:.2f}c/d) → +4 Melee/Spell/Minion (20 катализаторов; Proj остаётся +3!)",
                 "icon": "./assets/icons/solar-amulet.png",
                 "defaultBasePrice": 10.0,
                 "minBasePrice": 3.0,
                 "maxBasePrice": 22.0,
                 "stepBasePrice": 0.5,
-                "craftCurrencyCost": round(r1["stress_test"]["base"]["mean_cost_div"] - r1["assumed_base_price_div"], 3),
-                "currencyNote": "Ср. 323 Chaos (24.01d по 13.45c/d; 404 Chaos = 30.0d без Trap) + финиш Breach/Reaver/Sibilant/Desecrate (~1.95d) = ~25.96d",
+                "craftCurrencyCost": r1_cur,
+                "currencyNote": (
+                    f"Ср. 323 Chaos ({r1_ana5['mean_chaos_cost_div']:.2f}d по {div_to_chaos:.2f}c/d; "
+                    f"404 Chaos = {r1_ana4['mean_chaos_cost_div']:.2f}d без Trap) + финиш Breach + 20× катализаторов "
+                    f"(Reaver 20×={r1_cat['reaver_20x']:.2f}d / Sibilant 20×={r1_cat['sibilant_20x']:.2f}d / "
+                    f"Necrotic 20×={r1_cat['necrotic_20x']:.2f}d; взвеш. финиш ~{r1_ana5['mean_finish_cost_div']:.2f}d) = ~{r1_cur:.2f}d"
+                ),
                 "recommendedBankroll": {
                     "base": r1["stress_test"]["base"]["bankroll"]["series_10"]["recommended_bankroll_div"],
                     "pessimistic": r1["stress_test"]["pessimistic"]["bankroll"]["series_10"]["recommended_bankroll_div"],
@@ -274,12 +322,17 @@ def build_crafting_json(ev_src: Path, crafting_dst: Path) -> dict:
                     "pessimistic": r1["stress_test"]["pessimistic"]["bankroll"]["series_10"]["p_loss_pct"],
                     "optimistic": r1["stress_test"]["optimistic"]["bankroll"]["series_10"]["p_loss_pct"],
                 },
+                "chaosSpamModel": {
+                    "meanChaosCostDiv": r1_ana5["mean_chaos_cost_div"],
+                    "meanChaosClicks": r1_ana5["mean_chaos_clicks"],
+                    "chaosPriceDiv": r1_ana5["chaos_price_div"],
+                },
                 "buckets": [
-                    {"key": "brick", "label": "Слив +3 Trap (сырой)", "kind": "mid", "prob": r1["buckets"]["off_target_trap"]["prob"], "basePrice": 16.0},
-                    {"key": "mid", "label": "+3 Projectile (без +4)", "kind": "mid", "prob": r1["buckets"]["proj_plus3_only"]["prob"], "basePrice": 36.0},
-                    {"key": "mid", "label": "+4 Minion (Minion tag)", "kind": "mid", "prob": r1["buckets"]["minion_plus4"]["prob"], "basePrice": 38.0},
-                    {"key": "good", "label": "+4 Melee (Reaver) / +4 Spell (Sibilant)", "kind": "good", "prob": r1["buckets"]["melee_spell_plus4_good"]["prob"], "basePrice": 48.0},
-                    {"key": "top", "label": "Топ +4 Melee/Spell + T1 Life/Crit", "kind": "top", "prob": r1["buckets"]["melee_spell_plus4_top"]["prob"], "basePrice": 72.0},
+                    {"key": "brick", "label": "Слив +3 Trap (сырой)", "kind": "mid", "prob": r1["buckets"]["off_target_trap"]["prob"], "basePrice": 16.0, "finishCost": r1_cat["finish_trap"]},
+                    {"key": "mid", "label": "+3 Projectile (без +4)", "kind": "mid", "prob": r1["buckets"]["proj_plus3_only"]["prob"], "basePrice": 36.0, "finishCost": r1_cat["finish_proj"]},
+                    {"key": "mid", "label": "+4 Minion (20× Necrotic)", "kind": "mid", "prob": r1["buckets"]["minion_plus4"]["prob"], "basePrice": 38.0, "finishCost": r1_cat["finish_minion_20x"]},
+                    {"key": "good", "label": "+4 Melee (20× Reaver) / +4 Spell (20× Sibilant)", "kind": "good", "prob": r1["buckets"]["melee_spell_plus4_good"]["prob"], "basePrice": 48.0, "finishCost": r1_cat["finish_melee_spell_20x"]},
+                    {"key": "top", "label": "Топ +4 Melee/Spell + T1 Life/Crit", "kind": "top", "prob": r1["buckets"]["melee_spell_plus4_top"]["prob"], "basePrice": 72.0, "finishCost": r1_cat["finish_melee_spell_20x"]},
                 ],
             },
         },
@@ -327,10 +380,27 @@ def patch_atlas_helper(src_html: Path, dst_html: Path) -> dict:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--brain-dir", required=True)
-    parser.add_argument("--source-dir", required=True)
+    parser.add_argument("--source-dir", default=None)
+    parser.add_argument(
+        "--crafting-only",
+        action="store_true",
+        help="Regenerate only data/crafting.json from poe2_yt_ev_v2_out.json without touching art/uniques/atlas-helper.",
+    )
     args = parser.parse_args()
 
     brain_dir = Path(args.brain_dir)
+    crafting_report = build_crafting_json(
+        brain_dir / "scratch" / "poe2_yt_ev_v2_out.json",
+        PROJECT_ROOT / "data" / "crafting.json",
+    )
+
+    if args.crafting_only:
+        print(json.dumps({"crafting": crafting_report}, ensure_ascii=False, indent=2))
+        return
+
+    if not args.source_dir:
+        parser.error("--source-dir is required unless --crafting-only is set")
+
     source_dir = Path(args.source_dir)
 
     icons_count = copy_icons(brain_dir / "scratch" / "icons", PROJECT_ROOT / "assets" / "icons")
@@ -338,10 +408,6 @@ def main():
     uniques_report = extract_uniques(
         source_dir / "assets" / "poe2-1-0-atlas-helper.html",
         PROJECT_ROOT / "data" / "uniques.json",
-    )
-    crafting_report = build_crafting_json(
-        brain_dir / "scratch" / "poe2_yt_ev_v2_out.json",
-        PROJECT_ROOT / "data" / "crafting.json",
     )
     atlas_report = patch_atlas_helper(
         source_dir / "assets" / "poe2-1-0-atlas-helper.html",

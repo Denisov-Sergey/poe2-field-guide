@@ -1,0 +1,3555 @@
+{
+  "meta": {
+    "schemaVersion": "1.0",
+    "league": "Conquerors of Wraeclast",
+    "patch": "1.0.1.1",
+    "snapshotDate": "2026-12-31",
+    "recipeCount": 23,
+    "sources": [
+      "@Unstoppablebtw (YouTube)",
+      "@xD1RESTx",
+      "@xD1RESTx (YouTube)",
+      "Bases/mace.lua",
+      "CoE2",
+      "Craft of Exile 2",
+      "Diztoh / XTheFarmerX (YouTube)",
+      "EV v2",
+      "Fredrikxd (YouTube)",
+      "PoE 2 Field Guide",
+      "data/crafting.json (EV v2, 31.12.2026)",
+      "nbszq085 (YouTube)",
+      "poe.ninja",
+      "poe.ninja 31.12",
+      "poe2db.tw",
+      "r.k.berg (YouTube)"
+    ]
+  },
+  "categories": [
+    {
+      "id": "gloves",
+      "label": "Перчатки"
+    },
+    {
+      "id": "boots",
+      "label": "Ботинки"
+    },
+    {
+      "id": "rings",
+      "label": "Кольца"
+    },
+    {
+      "id": "amulets",
+      "label": "Амулеты"
+    },
+    {
+      "id": "weapons",
+      "label": "Оружие"
+    },
+    {
+      "id": "jewels-offhand",
+      "label": "Самоцветы/Фокусы/Скипетры"
+    },
+    {
+      "id": "tablets-prep",
+      "label": "Таблички и Base-Prepping"
+    },
+    {
+      "id": "uniques",
+      "label": "Уники"
+    }
+  ],
+  "budgetTiers": [
+    {
+      "id": "low",
+      "label": "До 15 Div"
+    },
+    {
+      "id": "mid",
+      "label": "30–70 Div"
+    },
+    {
+      "id": "high",
+      "label": "120+ Div"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "active",
+      "label": "Рабочий"
+    },
+    {
+      "id": "caution",
+      "label": "Осторожно / дисперсия"
+    },
+    {
+      "id": "hypothesis",
+      "label": "Гипотеза"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "gloves-2s-horror",
+      "title": "Перчатки 2S Massive Mitts",
+      "titleEn": "2S Gloves — Horror + Preserved Rib",
+      "category": "gloves",
+      "budgetTier": "low",
+      "budgetLabel": "2.5–3.5 Div за круг",
+      "status": "active",
+      "icon": "./assets/icons/massive-mitts.png",
+      "summary": "Бюджетный крафт перчаток через Essence of Horror и Preserved Rib. Стабильно работает за счёт того, что средний результат окупает круг, а топ-проки приносят основной плюс.",
+      "searchTags": [
+        "gloves",
+        "перчатки",
+        "massive mitts",
+        "vaal mitts",
+        "titan mitts",
+        "horror",
+        "preserved rib",
+        "dextral necromancy",
+        "nbszq085"
+      ],
+      "sources": [
+        "nbszq085 (YouTube)",
+        "data/crafting.json (EV v2, 31.12.2026)"
+      ],
+      "evergreenNote": "Essence of Horror в патче 1.0.1.1 даёт 60% increased Effect of Socketed Items, а не 100%. Horror с Dextral Crystallisation снимает случайный суффикс, поэтому при трёх суффиксах всегда есть риск задеть нужный мод. Dextral Necromancy и Preserved Rib работают на перчатках без Omen of the Liege.",
+      "leaguePriceNote": "В новой лиге следи за ценой базы 2S ilvl 80+ и стоимостью Essence of Horror. Если база дороже потолка 3.86 Div, средний прок перестаёт окупать попытку.",
+      "evLink": "./crafting.html#ev-calculator",
+      "startStepId": "buy-base",
+      "steps": [
+        {
+          "id": "buy-base",
+          "kind": "action",
+          "title": "Купи базу 2S ilvl 80+",
+          "icon": "./assets/icons/massive-mitts.png",
+          "instruction": "Ищи Massive, Vaal или Titan Mitts с двумя сокетами и уровнем предмета 80+. Цель по цене до 1.5 Div. Не переплачивай выше 3.86 Div, иначе круг уходит в минус на длинной дистанции.",
+          "costDiv": 1.0,
+          "costLabel": "1.0–1.5 Div (потолок 3.86 Div)",
+          "volatility": "market",
+          "warning": "Сразу посмотри количество суффиксов на предмете. При 3 из 3 суффиксов не начинай крафт — Horror с шансом 1 из 3 сотрёт сам себя или нужный стат.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "На базе 1–2 суффикса",
+              "tone": "good",
+              "nextStepId": "apply-horror",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "На базе уже 3 из 3 суффиксов",
+              "tone": "brick",
+              "nextStepId": "stop-full-suffix",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "stop-full-suffix",
+          "kind": "terminal",
+          "title": "Стоп: база не подходит",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Продай базу обратно или оставь для другого крафта. На трёх суффиксах Dextral Crystallisation бьёт вслепую и может снести Horror с вероятностью 33%.",
+          "costDiv": 0,
+          "costLabel": "0 Div (без потерь валюты)",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        },
+        {
+          "id": "apply-horror",
+          "kind": "action",
+          "title": "Dextral Crystallisation + Essence of Horror",
+          "icon": "./assets/icons/essence-of-horror.png",
+          "instruction": "Включи Omen of Dextral Crystallisation и кинь Essence of Horror. Свободное место в суффиксах гарантирует, что Horror ляжет без риска затереть нужный мод. В патче 1.0.1.1 Essence of Horror даёт 60% increased Effect of Socketed Items, а не 100%.",
+          "costDiv": 1.56,
+          "costLabel": "~1.56 Div (Horror 1.24 + Omen 0.32)",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Horror встал чисто",
+              "tone": "good",
+              "nextStepId": "desecrate-rib",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "desecrate-rib",
+          "kind": "action",
+          "title": "Dextral Necromancy + Preserved Rib",
+          "icon": "./assets/icons/preserved-rib.png",
+          "instruction": "Активируй Omen of Dextral Necromancy и примени Preserved Rib. Не добавляй Omen of the Liege — на перчатках он здесь не нужен и только сжигает лишнюю валюту.",
+          "costDiv": 0.29,
+          "costLabel": "~0.29 Div (Omen 0.28 + Rib 0.01)",
+          "volatility": "market",
+          "warning": "Строго без Omen of the Liege.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Закрыл нужный суффикс",
+              "tone": "good",
+              "nextStepId": "finish-exalt",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпал слабый суффикс (67.6%)",
+              "tone": "mid",
+              "nextStepId": "term-mid",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "finish-exalt",
+          "kind": "action",
+          "title": "Добивка Greater Exalt",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "Заполни оставшиеся пустые слоты Greater Exalted Orb. Не трать Omen of Light на переролл середняка — он стоит слишком дорого и ломает окупаемость.",
+          "costDiv": 0.12,
+          "costLabel": "~0.12 Div (2–4 Exalt)",
+          "volatility": "market",
+          "warning": "Не жги Omen of Light ради спасения средних префиксов.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Сильные префиксы и +2 / AS",
+              "tone": "good",
+              "nextStepId": "term-top",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Средний итог",
+              "tone": "mid",
+              "nextStepId": "term-mid",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Пустые или мусорные префиксы",
+              "tone": "brick",
+              "nextStepId": "term-brick",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-top",
+          "kind": "terminal",
+          "title": "Топ-перчатки: 15–30+ Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй на рынок за 15–30+ Div в зависимости от тира жизни, скорости атаки и уровня камней. Удачный BiS-ролл уходит значительно дороже.",
+          "costDiv": 0,
+          "costLabel": "Продажа: 15–30+ Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-mid",
+          "kind": "terminal",
+          "title": "Середняк: слив за 4–7 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Это самый частый исход, примерно 68% всех кругов. Выставляй за 4–7 Div и сразу переходи к следующей базе. Не пытайся спасать вещь дорогими оменами.",
+          "costDiv": 0,
+          "costLabel": "Продажа: 4–7 Div",
+          "volatility": "market",
+          "warning": "Не трать Omen of Light.",
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "term-brick",
+          "kind": "terminal",
+          "title": "Пустые префиксы: слив 1–2 Div",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Сливай за 1–2 Div как базу под перекрафт и фиксируй убыток. Попытка докрутить такие перчатки в ноль обходится дороже новой базы.",
+          "costDiv": 0,
+          "costLabel": "Продажа: 1–2 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "boots-4b-sandsworn",
+      "title": "Ботинки ES Sandsworn Sandals 4B",
+      "titleEn": "ES Boots — Ready Prefixes + Safe Horror",
+      "category": "boots",
+      "budgetTier": "mid",
+      "budgetLabel": "10–12 Div за круг",
+      "status": "active",
+      "icon": "./assets/icons/sandsworn-sandals.png",
+      "summary": "Докрафт энергощитовых ботинок с уже готовыми префиксами 30–35% скорости бега и двумя модами ES. Мы не ловим префиксы сами, а безопасно добираем суффиксы.",
+      "searchTags": [
+        "boots",
+        "ботинки",
+        "sandsworn sandals",
+        "4b",
+        "es",
+        "horror",
+        "preserved rib",
+        "corrupted blood",
+        "farrul",
+        "r.k.berg"
+      ],
+      "sources": [
+        "r.k.berg (YouTube)",
+        "data/crafting.json (EV v2, 31.12.2026)"
+      ],
+      "evergreenNote": "У ботинок нет эксклюзивных Desecrated-префиксов, а в пуле суффиксов 15 позиций. Поэтому Omen of the Sovereign здесь не нужен, а при отсутствии Chaos resistance разумный запасной выбор — Corrupted Blood.",
+      "leaguePriceNote": "Главный ограничитель прибыли — цена заготовки с готовыми префиксами. Потолок входа 12 Div: дороже него математика перестаёт окупать неудачные суффиксы.",
+      "evLink": "./crafting.html#ev-calculator",
+      "startStepId": "buy-prefixes",
+      "steps": [
+        {
+          "id": "buy-prefixes",
+          "kind": "action",
+          "title": "Купи готовые префиксы 8–10 Div",
+          "icon": "./assets/icons/sandsworn-sandals.png",
+          "instruction": "Бери Sandsworn Sandals ilvl 82+ с двумя сокетами и готовыми префиксами: 30–35% Movement Speed плюс два высоких мода ES. Целевая цена строго 8–10 Div.",
+          "costDiv": 10.0,
+          "costLabel": "8–10 Div (потолок 12 Div)",
+          "volatility": "market",
+          "warning": "Если на рынке нет заготовки дешевле 12 Div, не входи в крафт.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Купил за 8–10 Div",
+              "tone": "good",
+              "nextStepId": "horror-boots",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Цена выше 12 Div",
+              "tone": "brick",
+              "nextStepId": "stop-expensive",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "stop-expensive",
+          "kind": "terminal",
+          "title": "Стоп: база дороже 12 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Жди дешёвую базу или переключись на перчатки. При дорогом входе даже удачные суффиксы не перекрывают сливы.",
+          "costDiv": 0,
+          "costLabel": "0 Div (отмена входа)",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        },
+        {
+          "id": "horror-boots",
+          "kind": "action",
+          "title": "Dextral Crystallisation + Horror",
+          "icon": "./assets/icons/essence-of-horror.png",
+          "instruction": "Положи Omen of Dextral Crystallisation и примени Essence of Horror. Свободные префиксы остаются нетронутыми, работаем только с суффиксами.",
+          "costDiv": 1.56,
+          "costLabel": "~1.56 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Horror лёг в суффикс",
+              "tone": "good",
+              "nextStepId": "rib-boots",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "rib-boots",
+          "kind": "action",
+          "title": "Dextral Necromancy + Preserved Rib",
+          "icon": "./assets/icons/preserved-rib.png",
+          "instruction": "Включи Omen of Dextral Necromancy и примени Preserved Rib. Строго без Omen of the Sovereign: у ботинок 0 эксклюзивных Desecrated-префиксов и 15 суффиксов.",
+          "costDiv": 0.29,
+          "costLabel": "~0.29 Div",
+          "volatility": "market",
+          "warning": "Без Omen of the Sovereign. Если Chaos resistance не выпал, бери Corrupted Blood.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймал Chaos res или Corrupted Blood",
+              "tone": "good",
+              "nextStepId": "exalt-and-rune",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпал слабый суффикс",
+              "tone": "mid",
+              "nextStepId": "term-salvage",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "exalt-and-rune",
+          "kind": "action",
+          "title": "Greater Exalt и руна скорости",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "Закрой последний пустой слот через Greater Exalted Orb и поставь Farrul's Rune of the Chase, чтобы довести скорость бега до 40%.",
+          "costDiv": 0.02,
+          "costLabel": "~0.02 Div + цена руны",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Хороший 3-й суффикс",
+              "tone": "good",
+              "nextStepId": "term-top",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Мусорный 3-й суффикс",
+              "tone": "mid",
+              "nextStepId": "term-salvage",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-top",
+          "kind": "terminal",
+          "title": "Топ-ботинки: 20–40+ Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "С сильным третьим суффиксом и Farrul's Rune пара уходит за 20–40+ Div. Выставляй с запасом и снижай цену постепенно.",
+          "costDiv": 0,
+          "costLabel": "Продажа: 20–40+ Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-salvage",
+          "kind": "terminal",
+          "title": "Слив середняка: 9.5–11 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Продавай за 9.5–11 Div, чтобы вернуть почти всю стоимость заготовки и пойти в следующий круг без глубокой просадки.",
+          "costDiv": 0,
+          "costLabel": "Продажа: 9.5–11 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "boots-eldra-chill",
+      "title": "Бюджетные сапоги 35% MS + Immune to Chill",
+      "titleEn": "Eldra Chill Boots — Bloodvial Reforge",
+      "category": "boots",
+      "budgetTier": "low",
+      "budgetLabel": "4.5–6.5 Div за круг",
+      "status": "active",
+      "icon": "./assets/icons/sandsworn-sandals.png",
+      "summary": "Обходной путь для сапог с 35% скорости бега и защитой от охлаждения через Bloodvial of Eldra. Подходит, когда готовые базы под Sandsworn слишком дороги.",
+      "searchTags": [
+        "boots",
+        "сапоги",
+        "bloodvial of eldra",
+        "eldra",
+        "immune to chill",
+        "cannot be frozen",
+        "decompose",
+        "35 ms",
+        "mystic alloy"
+      ],
+      "sources": [
+        "Craft of Exile 2",
+        "poe2db.tw",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "Bloodvial of Eldra заменяет выбранный суффикс на метку Bloodmarked by Eldra, но не фрактурит его. После Reforge метка превращается в один из трёх полезных модов: Immune to Chill, Cannot be Frozen или Decompose.",
+      "leaguePriceNote": "Сверяй цену Bloodvial of Eldra и 6-mod Chaos прокрутки до 35% MS. На пике спроса такие сапоги продаются за 12–18 Div, а на базе Sabatons до 25–45 Div.",
+      "evLink": null,
+      "startStepId": "prep-eldra",
+      "steps": [
+        {
+          "id": "prep-eldra",
+          "kind": "action",
+          "title": "База 2S ilvl 82+ и Bloodvial of Eldra",
+          "icon": "./assets/icons/sandsworn-sandals.png",
+          "instruction": "Возьми 2S ботинки ilvl 82+ и примени Bloodvial of Eldra. Он заменяет выбранный суффикс на Bloodmarked by Eldra, после чего предмет можно перековать.",
+          "costDiv": 1.0,
+          "costLabel": "~1.0 Div (база + Bloodvial)",
+          "volatility": "market",
+          "warning": "Bloodvial не фрактурит мод — после метки нужен именно Reforge.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Повесил Bloodmarked by Eldra",
+              "tone": "good",
+              "nextStepId": "reforge-eldra",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "reforge-eldra",
+          "kind": "action",
+          "title": "Reforge в один из трёх модов",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Перекуй метку в один из трёх вариантов: Immune to Chill, Cannot be Frozen или Decompose. Самый ходовой под рынок — Immune to Chill.",
+          "costDiv": 0.5,
+          "costLabel": "~0.5 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймал Immune to Chill / Frozen / Decompose",
+              "tone": "good",
+              "nextStepId": "roll-ms",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Неудобный исход для перепродажи",
+              "tone": "mid",
+              "nextStepId": "term-stop-eldra",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "roll-ms",
+          "kind": "action",
+          "title": "6-mod Chaos до 35% MS",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Крути Chaos на шести модах до тех пор, пока не встанет 35% Movement Speed. Средний расход на этом шаге около 1.8–2.6 Div.",
+          "costDiv": 2.2,
+          "costLabel": "~1.8–2.6 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймал 35% MS",
+              "tone": "good",
+              "nextStepId": "sinistral-rib",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Кончился бюджет на прокрутку",
+              "tone": "brick",
+              "nextStepId": "term-stop-eldra",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sinistral-rib",
+          "kind": "action",
+          "title": "Ancient/Preserved Rib + Sinistral Necromancy",
+          "icon": "./assets/icons/preserved-rib.png",
+          "instruction": "Используй Sinistral Necromancy и Ancient или Preserved Rib. Этот шаг даёт выбор из трёх базовых префиксов: Life, ES или дополнительный MS.",
+          "costDiv": 0.4,
+          "costLabel": "~0.4 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Забрал Life / ES / MS",
+              "tone": "good",
+              "nextStepId": "finish-eldra",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "finish-eldra",
+          "kind": "action",
+          "title": "Dextral Crystallisation + Mystic Alloy / Horror",
+          "icon": "./assets/icons/essence-of-horror.png",
+          "instruction": "Закрой суффикс через Dextral Crystallisation с Mystic Alloy или Essence of Horror, затем поставь Farrul's Rune of the Chase.",
+          "costDiv": 1.6,
+          "costLabel": "~1.6 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Собралась цельная пара",
+              "tone": "good",
+              "nextStepId": "term-profit-eldra",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-profit-eldra",
+          "kind": "terminal",
+          "title": "Готовые сапоги: 12–18 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Обычная пара продаётся за 12–18 Div. Если крафтил на Sabatons с хорошим роллом жизни или брони, цена доходит до 25–45 Div.",
+          "costDiv": 0,
+          "costLabel": "Продажа: 12–18 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-stop-eldra",
+          "kind": "terminal",
+          "title": "Стоп: фиксируй базу",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Не сливай лишние Chaos сверх заложенного бюджета. Продай полуфабрикат с Eldra-меткой и перезайди на чистую базу.",
+          "costDiv": 0,
+          "costLabel": "Выход в рынок",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "rings-flesh-prismatic",
+      "title": "Кольца Prismatic / Gold (Flesh Catalyst)",
+      "titleEn": "Flesh Catalyst Ring — Sovereign Collarbone",
+      "category": "rings",
+      "budgetTier": "low",
+      "budgetLabel": "2.5 Div за круг",
+      "status": "caution",
+      "icon": "./assets/icons/prismatic-ring.png",
+      "summary": "Высокодисперсионный крафт колец через Flesh Catalyst и Omen of the Sovereign. Половина попыток уходит в брик, но редкий джекпот окупает серию.",
+      "searchTags": [
+        "rings",
+        "кольца",
+        "prismatic ring",
+        "gold ring",
+        "flesh catalyst",
+        "catalysing exaltation",
+        "sovereign",
+        "preserved collarbone",
+        "fredrikxd"
+      ],
+      "sources": [
+        "Fredrikxd (YouTube)",
+        "data/crafting.json (EV v2, 31.12.2026)"
+      ],
+      "evergreenNote": "На бижутерии Omen of the Sovereign работает корректно вместе с Preserved Collarbone и Dextral Necromancy. Важно сначала навесить качество Flesh Catalyst, а потом обязательно включить Catalysing и Sinistral Exaltation.",
+      "leaguePriceNote": "Высокая дисперсия: шанс убытка на 10 кругах почти 47%. Не заходи с маленьким банком и не пытайся спасать брики дорогими валютами вроде Auric или Eternal Gold.",
+      "evLink": "./crafting.html#ev-calculator",
+      "startStepId": "buy-ring",
+      "steps": [
+        {
+          "id": "buy-ring",
+          "kind": "action",
+          "title": "Купи 2-мод базу Prismatic / Gold",
+          "icon": "./assets/icons/prismatic-ring.png",
+          "instruction": "Ищи кольцо ilvl 79+ с двумя сильными стартовыми модами по цене около 1.5 Div. Более дорогая база быстро съедает и без того тонкий запас по ожиданию.",
+          "costDiv": 1.5,
+          "costLabel": "~1.5 Div",
+          "volatility": "market",
+          "warning": "С высоким шансом брика нельзя переплачивать за базу.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База готова",
+              "tone": "good",
+              "nextStepId": "catalyst-exalt",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "catalyst-exalt",
+          "kind": "action",
+          "title": "4× Flesh Catalyst и двойной омен на Exalt",
+          "icon": "./assets/icons/flesh-catalyst.png",
+          "instruction": "Доведи качество до 20% четырьмя Flesh Catalyst. После этого обязательно активируй Catalysing Exaltation и Sinistral Exaltation перед двумя Greater Exalt.",
+          "costDiv": 0.45,
+          "costLabel": "~0.45 Div (Catalyst + омены + 2 Exalt)",
+          "volatility": "market",
+          "warning": "Без пары Catalysing + Sinistral Exaltation не кидай Greater Exalt.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Префиксы закрылись ровно",
+              "tone": "good",
+              "nextStepId": "sovereign-collarbone",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Префиксы не попали в нужный тир",
+              "tone": "brick",
+              "nextStepId": "term-brick-ring",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sovereign-collarbone",
+          "kind": "action",
+          "title": "Dextral Necromancy + Sovereign + Preserved Collarbone",
+          "icon": "./assets/icons/preserved-collarbone.png",
+          "instruction": "На кольцах Omen of the Sovereign работает как надо. Включи его вместе с Dextral Necromancy и примени Preserved Collarbone.",
+          "costDiv": 0.55,
+          "costLabel": "~0.55 Div",
+          "volatility": "market",
+          "warning": "Не путай со слотом ботинок — Sovereign работает именно на бижутерии.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Джекпот (1.6%)",
+              "tone": "good",
+              "nextStepId": "term-jackpot-ring",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Середняк",
+              "tone": "mid",
+              "nextStepId": "term-mid-ring",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Брик (50.8%)",
+              "tone": "brick",
+              "nextStepId": "term-brick-ring",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-jackpot-ring",
+          "kind": "terminal",
+          "title": "Джекпот: до 45 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Редкий исход с вероятностью около 1.6%. Именно он вытягивает серию в плюс. Продавай без спешки после проверки аналогов на трейде.",
+          "costDiv": 0,
+          "costLabel": "Продажа: ~45 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-mid-ring",
+          "kind": "terminal",
+          "title": "Середняк: отбить круг",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй по низу рынка за рабочие статы, чтобы вернуть стоимость круга и не замораживать банк.",
+          "costDiv": 0,
+          "costLabel": "Частичный возврат",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "term-brick-ring",
+          "kind": "terminal",
+          "title": "Брик (50.8%): фиксируй убыток",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Не пытайся спасать кольцо через Auric Gold или Eternal Gold. Просто фиксируй минус и не вкладывай новую валюту в испорченную заготовку.",
+          "costDiv": 0,
+          "costLabel": "Убыток (не спасать)",
+          "volatility": "evergreen",
+          "warning": "Запрещено спасать через Auric/Eternal Gold.",
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "rings-sovereign-alloy",
+      "title": "6-модовые кольца через Sovereign Alloy",
+      "titleEn": "6-Mod Rings — Sovereign Alloy + Fluxes",
+      "category": "rings",
+      "budgetTier": "low",
+      "budgetLabel": "Зависит от базы + ~0.2 Div",
+      "status": "active",
+      "icon": "./assets/icons/omen-of-the-sovereign.png",
+      "summary": "Быстрый способ усилить уже готовое 6-модовое кольцо с хорошими префиксами и резистами, перекрасив нужную стихию через Flux.",
+      "searchTags": [
+        "rings",
+        "кольца",
+        "sovereign alloy",
+        "void flux",
+        "blazing flux",
+        "chilling flux",
+        "crackling flux",
+        "resistance magnitudes"
+      ],
+      "sources": [
+        "Craft of Exile 2",
+        "poe2db.tw"
+      ],
+      "evergreenNote": "Sovereign Alloy добавляет префикс 20–30% к величине всех резистов. Flux перекрашивает один случайный резист в выбранную стихию, но дубль стихии на одном кольце вызывает ошибку и не срабатывает.",
+      "leaguePriceNote": "Проверяй стоимость Sovereign Alloy (около 0.18–0.19 Div) и актуальные цены Flux. Выгодно на кольцах с высокими роллами двух-трёх резистов.",
+      "evLink": null,
+      "startStepId": "pick-6mod",
+      "steps": [
+        {
+          "id": "pick-6mod",
+          "kind": "action",
+          "title": "Подбери 6-модовое кольцо",
+          "icon": "./assets/icons/prismatic-ring.png",
+          "instruction": "Найди кольцо с шестью модами, хорошими префиксами и высокими резистами. Сразу проверь, нет ли на нём нужной стихии в дубле.",
+          "costDiv": 1.0,
+          "costLabel": "Цена готового кольца",
+          "volatility": "market",
+          "warning": "Если нужный элемент уже есть, Flux может не дать желаемую перекраску.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Кольцо подходит",
+              "tone": "good",
+              "nextStepId": "use-alloy",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "use-alloy",
+          "kind": "action",
+          "title": "Примени Sovereign Alloy",
+          "icon": "./assets/icons/omen-of-the-sovereign.png",
+          "instruction": "Наложи Sovereign Alloy, чтобы получить префикс 20–30% increased Resistance magnitudes и резко поднять ценность всех резистов на кольце.",
+          "costDiv": 0.19,
+          "costLabel": "~0.18–0.19 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Префикс встал с высоким роллом",
+              "tone": "good",
+              "nextStepId": "use-flux",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Низкий ролл или невыгодный трейд",
+              "tone": "mid",
+              "nextStepId": "term-sell-as-is",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "use-flux",
+          "kind": "action",
+          "title": "Перекраска через Flux",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Используй Void, Blazing, Chilling или Crackling Flux, чтобы заменить один случайный резист на самый дорогой под текущий спрос.",
+          "costDiv": 0.1,
+          "costLabel": "Цена выбранного Flux",
+          "volatility": "market",
+          "warning": "Дубль стихии на кольце даёт ошибку — сначала сверь текущие резисты.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Перекрасил в нужную стихию",
+              "tone": "good",
+              "nextStepId": "term-profit-alloy",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Неудобная комбинация",
+              "tone": "mid",
+              "nextStepId": "term-sell-as-is",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-profit-alloy",
+          "kind": "terminal",
+          "title": "Продажа усиленного кольца",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй кольцо по фильтру суммарных резистов с учётом усиленного префикса. Такие кольца охотно разбирают под сборку эндгейма.",
+          "costDiv": 0,
+          "costLabel": "Продажа с наценкой",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-sell-as-is",
+          "kind": "terminal",
+          "title": "Продажа как есть",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Не трать лишние Flux по кругу. Выстави кольцо по рынку резистов и возьми следующую заготовку.",
+          "costDiv": 0,
+          "costLabel": "Выход по рынку",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "amulet-proj-transmute",
+      "title": "Амулет +3 Projectile (Perfect Transmutation)",
+      "titleEn": "+3 Projectile Amulet — White Bases",
+      "category": "amulets",
+      "budgetTier": "low",
+      "budgetLabel": "Копеечный вход за пачку",
+      "status": "active",
+      "icon": "./assets/icons/solar-amulet.png",
+      "summary": "Простой и дешёвый способ поймать +3 Projectile на белых амулетах ilvl 75+ через Perfect Transmutation без дорогого Omen of Light.",
+      "searchTags": [
+        "amulets",
+        "амулеты",
+        "solar amulet",
+        "projectile",
+        "+3 projectile",
+        "perfect transmutation",
+        "unstoppablebtw"
+      ],
+      "sources": [
+        "@Unstoppablebtw (YouTube)",
+        "poe2db.tw",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "У мода Projectile нет тегов под катализаторы, поэтому пытаться разогнать его с +3 до +4 через Breach и катализаторы невозможно. Также нет смысла сжигать на нём Omen of Light.",
+      "leaguePriceNote": "Проверяй стоимость пачки белых амулетов ilvl 75+ и Perfect Transmutation. Главная прибыль идёт от массовой прокрутки и быстрой продажи баз с +3 Projectile.",
+      "evLink": null,
+      "startStepId": "buy-white",
+      "steps": [
+        {
+          "id": "buy-white",
+          "kind": "action",
+          "title": "Купи белые амулеты ilvl 75+",
+          "icon": "./assets/icons/solar-amulet.png",
+          "instruction": "Собери пачку белых амулетов уровня 75+. Ориентируйся на ходовые базы вроде Solar Amulet с хорошим имплиситом.",
+          "costDiv": 0.1,
+          "costLabel": "Копейки за штуку",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Пачка готова",
+              "tone": "good",
+              "nextStepId": "roll-transmute",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "roll-transmute",
+          "kind": "action",
+          "title": "Кинь Perfect Transmutation",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Прокинь Perfect Transmutation по всей пачке. Ищем ровно +3 Projectile и не тратим на заготовки Omen of Light за 22.95 Div.",
+          "costDiv": 0.05,
+          "costLabel": "Цена Perfect Transmutation",
+          "volatility": "market",
+          "warning": "Без Omen of Light и без попыток апа до +4.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпало +3 Projectile",
+              "tone": "good",
+              "nextStepId": "term-sell-proj",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах (пустой мод)",
+              "tone": "brick",
+              "nextStepId": "term-vendor-pack",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-sell-proj",
+          "kind": "terminal",
+          "title": "Продажа +3 Projectile",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Сразу выставляй как готовую базу с +3 Projectile. Не пробуй апать её до +4 через катализаторы — у Projectile ноль тегов под них.",
+          "costDiv": 0,
+          "costLabel": "Продажа заготовки",
+          "volatility": "evergreen",
+          "warning": "Апгрейд +3 → +4 на Projectile невозможен.",
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-vendor-pack",
+          "kind": "terminal",
+          "title": "Отвал: следующий белый амулет",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Не пытайся спасать неудачный амулет дорогой валютой. Отложи в отвал и бери следующий белый из пачки.",
+          "costDiv": 0,
+          "costLabel": "Минимальный убыток",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "jewel-sapphire-es",
+      "title": "Самоцвет Sapphire на Max ES",
+      "titleEn": "Sapphire Jewel: 20–21% Max ES",
+      "category": "jewels-offhand",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "active",
+      "icon": "./assets/icons/reaver-catalyst.png",
+      "summary": "Поймать 17–18% Max ES и довести его катализатором Refined Carapace Catalyst до 20–21%. Лишний мод при необходимости снимаем через очистку.",
+      "searchTags": [
+        "sapphire",
+        "jewel",
+        "самоцвет",
+        "max es",
+        "energy shield",
+        "refined carapace catalyst",
+        "potent liquid melancholy",
+        "preserved cranium"
+      ],
+      "sources": [
+        "Craft of Exile 2",
+        "poe2db.tw",
+        "poe.ninja"
+      ],
+      "evergreenNote": "Механика округления катализатора постоянная: Refined Carapace Catalyst даёт +20% к числовым свойствам защиты и округляет вниз. По формуле floor(roll * 1.20) ролл 17–18% превращается в 20–21% Max ES.",
+      "leaguePriceNote": "В лиге Conquerors of Wraeclast цены на Sapphire с 20–21% Max ES и на Refined Carapace Catalyst плавают от спроса ES-билдов. Перед закупкой сверяй мгновенные лоты Instant Buyout.",
+      "evLink": null,
+      "startStepId": "buy-sapphire",
+      "steps": [
+        {
+          "id": "buy-sapphire",
+          "kind": "action",
+          "title": "Подбор Sapphire с 17–18% Max ES",
+          "icon": "./assets/icons/reaver-catalyst.png",
+          "instruction": "Ищи или крути редкий Sapphire с открытым полем или годным вторым модом. Главная цель на этом шаге: ролл 17–18% Maximum Energy Shield, потому что меньшие значения после катализатора не дотягивают до заветных 20%.",
+          "costDiv": 0,
+          "costLabel": "Цена базы по рынку",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпал чистый 17–18% Max ES",
+              "tone": "good",
+              "nextStepId": "apply-carapace",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "17–18% Max ES + мешает лишний мод",
+              "tone": "mid",
+              "nextStepId": "cleanse-jewel",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Ролл ниже 17% Max ES",
+              "tone": "brick",
+              "nextStepId": "sell-low-roll",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "cleanse-jewel",
+          "kind": "action",
+          "title": "Очистка лишнего мода",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Если рядом с нужным Max ES сидит мусорный мод, очисти пул через Potent Liquid Melancholy или Preserved Cranium. Не трать дорогие расходники на слабый ролл.",
+          "costDiv": 0,
+          "costLabel": "Расходники очистки по рынку",
+          "volatility": "market",
+          "warning": "Всегда есть риск задеть сам мод Max ES, поэтому запускай ветку только на приличной базе.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Max ES выжил, лишнее убрано",
+              "tone": "good",
+              "nextStepId": "apply-carapace",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Снесло 17–18% Max ES",
+              "tone": "brick",
+              "nextStepId": "sell-bricked",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "apply-carapace",
+          "kind": "action",
+          "title": "Катализатор Refined Carapace Catalyst",
+          "icon": "./assets/icons/flesh-catalyst.png",
+          "instruction": "Накладывай Refined Carapace Catalyst до упора. Для Sapphire работает формула floor(roll * 1.20): 17% даёт 20%, а 18% даёт 21% Max ES.",
+          "costDiv": 0,
+          "costLabel": "Катализатор по рынку",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Итог 20–21% Max ES",
+              "tone": "good",
+              "nextStepId": "sell-profit",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Итог ниже 20% Max ES",
+              "tone": "warn",
+              "nextStepId": "sell-low-roll",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sell-profit",
+          "kind": "terminal",
+          "title": "Готовый Sapphire 20–21% Max ES",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй самоцвет в фильтр от 20% Max ES. Самую большую наценку дают пары с полезным вторым модом на защиту или урон.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "sell-low-roll",
+          "kind": "terminal",
+          "title": "Слив слабого ролла",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Не трать катализаторы на самоцвет ниже 17% Max ES. Сразу продавай как обычный Sapphire и переходи к следующему.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "sell-bricked",
+          "kind": "terminal",
+          "title": "Фиксация потери после очистки",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Мод Max ES слетел. Перевыставляй болванку обратно в рынок или пускай в новую прокрутку с нуля.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "jewel-emerald-attack",
+      "title": "Самоцвет Emerald на атаку",
+      "titleEn": "Emerald Jewel: Attack & Crit Dmg",
+      "category": "jewels-offhand",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "active",
+      "icon": "./assets/icons/greater-exalted-orb.png",
+      "summary": "Быстрая сборка Emerald под атакующие билды: ищем Dmg vs Rare/Unique или Charm вместе с AS, MS или Crit Dmg Bonus.",
+      "searchTags": [
+        "emerald",
+        "jewel",
+        "самоцвет",
+        "attack speed",
+        "movement speed",
+        "crit dmg bonus",
+        "charm",
+        "rare unique"
+      ],
+      "sources": [
+        "poe2db.tw",
+        "Craft of Exile 2",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "В патче 1.0 Crit Chance убран из пула Emerald, поэтому ловить шанс крита бесполезно. Рабочие связки строятся вокруг Crit Dmg Bonus, Attack Speed, Movement Speed, Charm и урона по редким или уникальным врагам.",
+      "leaguePriceNote": "Цена зависит от популярности лучников и дуалистов в текущей мете. Перед покупкой заготовок проверяй минимальную цену по фильтру Instant Buyout.",
+      "evLink": null,
+      "startStepId": "pick-emerald",
+      "steps": [
+        {
+          "id": "pick-emerald",
+          "kind": "action",
+          "title": "Отбор базы Emerald",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "Начинай с чистого Emerald или заготовки с одним сильным модом: Dmg vs Rare/Unique, полезный Charm, Attack Speed, Movement Speed или Crit Dmg Bonus.",
+          "costDiv": 0,
+          "costLabel": "Цена базы по рынку",
+          "volatility": "market",
+          "warning": "Crit Chance убран из пула модов Emerald — не закладывай его в поиск и фильтры.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Есть сильный стартовый мод",
+              "tone": "good",
+              "nextStepId": "roll-second",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Пустая или слабая база",
+              "tone": "warn",
+              "nextStepId": "salvage-emerald",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "roll-second",
+          "kind": "action",
+          "title": "Добор второго рабочего мода",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Добрасывай моды в пару к стартовому: к Dmg vs Rare/Unique или Charm хорошо ложатся Attack Speed, Movement Speed и Crit Dmg Bonus.",
+          "costDiv": 0,
+          "costLabel": "Валюта на ролл по рынку",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Попалась связка с AS / MS / Crit Dmg Bonus",
+              "tone": "good",
+              "nextStepId": "sell-emerald",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпал проходной мод без синергии",
+              "tone": "mid",
+              "nextStepId": "salvage-emerald",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sell-emerald",
+          "kind": "terminal",
+          "title": "Продажа готового Emerald",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Ставь цену по паре реальных модов. Выше всего ценятся роллы, где вместе сошлись Attack Speed, Movement Speed и Crit Dmg Bonus.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "salvage-emerald",
+          "kind": "terminal",
+          "title": "Слив или перекрутка",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Одиночные или несвязанные моды отдавай по полу рынка либо возвращай самоцвет в перекрутку, не сжигая лишнюю валюту.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "jewel-ruby-melee",
+      "title": "Самоцвет Ruby под ближний бой",
+      "titleEn": "Ruby Jewel: Melee, Armour & Regen",
+      "category": "jewels-offhand",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "active",
+      "icon": "./assets/icons/reaver-catalyst.png",
+      "summary": "Бюджетная прокрутка Ruby на спрос воинов и танкующих билдов: собираем Attack, Melee или Ele Dmg с Armour и Life Regen либо Crit Dmg Bonus.",
+      "searchTags": [
+        "ruby",
+        "jewel",
+        "самоцвет",
+        "melee",
+        "attack dmg",
+        "ele dmg",
+        "armour",
+        "life regen",
+        "crit dmg bonus"
+      ],
+      "sources": [
+        "poe2db.tw",
+        "Craft of Exile 2",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "На Ruby стабильно работают три группы: прямой урон Attack/Melee/Ele Dmg, выживаемость через Armour и Life Regen, а также добор Crit Dmg Bonus.",
+      "leaguePriceNote": "Спрос сильно растёт, когда в ладдере много мили-билдов на броне. Проверяй пол рынка на нужную пару модов перед массовой закупкой.",
+      "evLink": null,
+      "startStepId": "pick-ruby",
+      "steps": [
+        {
+          "id": "pick-ruby",
+          "kind": "action",
+          "title": "Стартовый мод на Ruby",
+          "icon": "./assets/icons/reaver-catalyst.png",
+          "instruction": "Берём Ruby и ищем первый сильный мод из списка: Attack Dmg, Melee Dmg, Ele Dmg или Armour.",
+          "costDiv": 0,
+          "costLabel": "Цена базы по рынку",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпал Attack / Melee / Ele Dmg",
+              "tone": "good",
+              "nextStepId": "finish-ruby",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпала Armour или пустой ролл",
+              "tone": "mid",
+              "nextStepId": "finish-ruby",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Непрофильные моды без урона и брони",
+              "tone": "brick",
+              "nextStepId": "salvage-ruby",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "finish-ruby",
+          "kind": "action",
+          "title": "Связка с Armour, Life Regen или Crit Dmg Bonus",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Добираем второй и третий мод. Хороший Ruby сочетает урон с Armour и Life Regen для выживаемости либо с Crit Dmg Bonus для разгона урона.",
+          "costDiv": 0,
+          "costLabel": "Расходники по рынку",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Сошлась пара урона и Armour / Regen / Crit Dmg Bonus",
+              "tone": "good",
+              "nextStepId": "sell-ruby",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпал слабый второй мод",
+              "tone": "warn",
+              "nextStepId": "salvage-ruby",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sell-ruby",
+          "kind": "terminal",
+          "title": "Продажа Ruby",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй самоцвет по точной паре модов. В лигах с сильным мили-спросом такие Ruby уходят стабильно без долгого простоя.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "salvage-ruby",
+          "kind": "terminal",
+          "title": "Возврат в пул или слив",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Слабый самоцвет не держи в продаже дорого: либо скинь по нижней границе, либо верни в перекрутку.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "catalysts-3to1-reforge",
+      "title": "3-к-1 рефордж Refined Catalysts",
+      "titleEn": "3-to-1 Refined Catalyst Reforge (Hypothesis)",
+      "category": "tablets-prep",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "hypothesis",
+      "icon": "./assets/icons/flesh-catalyst.png",
+      "summary": "Экспериментальная гипотеза: 3× Refined Adaptive идут в рефордж в случайный из 12 катализаторов. Почти весь расчётный плюс держится на одном редком Refined Necrotic.",
+      "searchTags": [
+        "catalyst",
+        "катализаторы",
+        "3-to-1",
+        "reforge",
+        "refined adaptive",
+        "refined necrotic",
+        "гипотеза"
+      ],
+      "sources": [
+        "poe2db.tw",
+        "Craft of Exile 2",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "Гипотеза. Серверные веса выпадения GGG для рефорджа 3-к-1 не доказаны. Если выпадение не равномерное, реальный результат окажется намного хуже бумажного расчёта.",
+      "leaguePriceNote": "Около 65% расчётного профита в этой схеме держится на одном редком Refined Necrotic. Если цена Refined Necrotic проседает или Refined Adaptive дорожает, схема сразу уходит в минус.",
+      "evLink": null,
+      "startStepId": "small-test",
+      "steps": [
+        {
+          "id": "small-test",
+          "kind": "action",
+          "title": "Малый ручной тест партии",
+          "icon": "./assets/icons/flesh-catalyst.png",
+          "instruction": "Собери небольшую пробную партию 3× Refined Adaptive и прогони рефордж 3-к-1 в случайный катализатор из 12. Записывай каждый результат вручную.",
+          "costDiv": 0,
+          "costLabel": "Только малый тест",
+          "volatility": "market",
+          "warning": "Гипотеза: серверные веса GGG не доказаны, ~65% расчётного профита держится на 1 редком Refined Necrotic. Не масштабировать без малого ручного теста!",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпал Refined Necrotic",
+              "tone": "good",
+              "nextStepId": "record-necrotic",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпал обычный ходовой катализатор",
+              "tone": "mid",
+              "nextStepId": "record-common",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Идёт серия дешёвых катализаторов",
+              "tone": "brick",
+              "nextStepId": "stop-hypothesis",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "record-necrotic",
+          "kind": "action",
+          "title": "Учёт редкого выпадения",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Одного Refined Necrotic мало, чтобы доказать равные веса. Посчитай итоговый баланс всей тестовой партии после продажи всех результатов.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": "Не увеличивай закупку после одного удачного ролла — дисперсия огромная.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Вся партия вышла в уверенный плюс",
+              "tone": "good",
+              "nextStepId": "keep-small",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Плюс съели промахи",
+              "tone": "warn",
+              "nextStepId": "stop-hypothesis",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "record-common",
+          "kind": "action",
+          "title": "Проверка цены обычных выходов",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Сравни сумму продажи обычных катализаторов с ценой 3× Refined Adaptive. Без поддержки редкого Refined Necrotic схема почти всегда слабее.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": "Гипотеза: веса рефорджа не подтверждены.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Обычные почти окупают вход",
+              "tone": "mid",
+              "nextStepId": "keep-small",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Стабильный недобор",
+              "tone": "brick",
+              "nextStepId": "stop-hypothesis",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "keep-small",
+          "kind": "terminal",
+          "title": "Аккуратно продолжать малым объёмом",
+          "icon": "./assets/icons/flesh-catalyst.png",
+          "instruction": "Фиксируй прибыль и держи небольшой лимит на партию, пока не соберётся длинная выборка по выпадению Refined Necrotic.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": "Не масштабировать без подтверждённых весов GGG.",
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "stop-hypothesis",
+          "kind": "terminal",
+          "title": "Стоп: гипотеза не окупилась",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Закрывай эксперимент и продавай остатки катализаторов. Без доказанного шанса на Refined Necrotic риск неоправдан.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "focus-ilvl35-sanguar",
+      "title": "Фокус ilvl 35 через Sanguar Thread",
+      "titleEn": "Low-ilvl Focus: +1 Spell & MORE Spell Dmg",
+      "category": "jewels-offhand",
+      "budgetTier": "mid",
+      "budgetLabel": "30–70 Div",
+      "status": "active",
+      "icon": "./assets/icons/omen-of-light.png",
+      "summary": "Сборка фокусов ilvl не выше 35 на связке 4× Sanguar Thread + Transcendent Alloy ради +1 Spell Skills и (10–21)% MORE Spell Dmg.",
+      "searchTags": [
+        "focus",
+        "фокус",
+        "ilvl 35",
+        "sanguar thread",
+        "transcendent alloy",
+        "spell skills",
+        "more spell dmg",
+        "cast speed"
+      ],
+      "sources": [
+        "poe2db.tw",
+        "Craft of Exile 2",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "На ilvl 35 шанс +1 Spell Skills составляет 1.30% против 0.65% на ilvl 100. Роллов +2 и +3 на этом уровне предмета не существует. Финиш через Transcendent Alloy конфликтует с обычным Cast Speed.",
+      "leaguePriceNote": "Суммарный расход зависит от цены 4× Sanguar Thread и Transcendent Alloy в текущем срезе лиги. Проверяй Instant Buyout до закупки партии баз.",
+      "evLink": null,
+      "startStepId": "pick-focus-base",
+      "steps": [
+        {
+          "id": "pick-focus-base",
+          "kind": "action",
+          "title": "База фокуса ilvl ≤ 35",
+          "icon": "./assets/icons/omen-of-light.png",
+          "instruction": "Бери фокус строго ilvl не выше 35. На ilvl 35 шанс поймать +1 Spell Skills вдвое выше, чем на ilvl 100: 1.30% против 0.65%. Не жди +2 или +3 — их на этом ilvl нет.",
+          "costDiv": 0,
+          "costLabel": "База по рынку",
+          "volatility": "evergreen",
+          "warning": "На ilvl ≤ 35 не бывает +2 и +3 Spell Skills.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База ilvl ≤ 35 готова",
+              "tone": "good",
+              "nextStepId": "apply-sanguar-threads",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Попалась база выше ilvl 35",
+              "tone": "brick",
+              "nextStepId": "wrong-base-stop",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "apply-sanguar-threads",
+          "kind": "action",
+          "title": "4× Sanguar Thread",
+          "icon": "./assets/icons/preserved-rib.png",
+          "instruction": "Используй 4× Sanguar Thread для подготовки целевой пары модов: +1 Spell Skills и (10–21)% MORE Spell Dmg. Следи, чтобы в пуле не оказался обычный Cast Speed перед финишем.",
+          "costDiv": 0,
+          "costLabel": "4× Sanguar Thread",
+          "volatility": "market",
+          "warning": "Обычный Cast Speed мешает финишу через Transcendent Alloy.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Есть +1 Spell Skills + MORE Spell Dmg без Cast Speed",
+              "tone": "good",
+              "nextStepId": "finish-transcendent",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Прицепился обычный Cast Speed",
+              "tone": "warn",
+              "nextStepId": "sell-focus-mid",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "finish-transcendent",
+          "kind": "action",
+          "title": "Финиш Transcendent Alloy",
+          "icon": "./assets/icons/essence-of-the-breach.png",
+          "instruction": "Закрывай фокус через Transcendent Alloy. Он конфликтует с обычным Cast Speed, поэтому проверяй суффиксы заранее.",
+          "costDiv": 0,
+          "costLabel": "Transcendent Alloy",
+          "volatility": "evergreen",
+          "warning": "Конфликт с обычным Cast Speed: на предмете не должно быть этого мода.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Alloy лёг чисто",
+              "tone": "good",
+              "nextStepId": "sell-focus-profit",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Вышла средняя комбинация",
+              "tone": "mid",
+              "nextStepId": "sell-focus-mid",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sell-focus-profit",
+          "kind": "terminal",
+          "title": "Продажа топового фокуса",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй фокус с фильтром +1 Spell Skills и (10–21)% MORE Spell Dmg. Это редкая ниша для прокачки и раннего эндгейма.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "sell-focus-mid",
+          "kind": "terminal",
+          "title": "Слив промежуточной заготовки",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Если влез обычный Cast Speed или ролл MORE Spell Dmg получился слабым, продай фокус как переходный без лишних вложений.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "wrong-base-stop",
+          "kind": "terminal",
+          "title": "Отмена: неверный ilvl",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Не трать Sanguar Thread на базу выше ilvl 35 — шанс +1 Spell Skills там падает вдвое.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "sceptre-minions-sanguar",
+      "title": "Скипетр миньонов через Sanguar Resin",
+      "titleEn": "Rattling Sceptre: Fractured +3 Minions",
+      "category": "jewels-offhand",
+      "budgetTier": "mid",
+      "budgetLabel": "30–70 Div",
+      "status": "active",
+      "icon": "./assets/icons/preserved-jawbone.png",
+      "summary": "Улучшение Rattling Sceptre через Sanguar Resin (max ilvl 35) с +2 до Fractured +3 Minions и финиш The Runebinder's Alloy под Puppet Master.",
+      "searchTags": [
+        "sceptre",
+        "скипетр",
+        "rattling sceptre",
+        "minions",
+        "sanguar resin",
+        "runebinder alloy",
+        "puppet master",
+        "ilvl 35"
+      ],
+      "sources": [
+        "poe2db.tw",
+        "Craft of Exile 2",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "Sanguar Resin работает до max ilvl 35 — не путай его с Sanguine Iron. Мод +5 Minions отключён, потолок равен +4 на ilvl 78.",
+      "leaguePriceNote": "Спрос держится на миньон-билдах. Сверяй цены на Rattling Sceptre, Sanguar Resin и The Runebinder's Alloy по мгновенным лотам.",
+      "evLink": null,
+      "startStepId": "pick-sceptre",
+      "steps": [
+        {
+          "id": "pick-sceptre",
+          "kind": "action",
+          "title": "Rattling Sceptre с +2 Minions",
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "instruction": "Бери базу Rattling Sceptre строго max ilvl 35 с модом +2 Minions. Перепроверь расходник: нужен именно Sanguar Resin, а не Sanguine Iron.",
+          "costDiv": 0,
+          "costLabel": "База по рынку",
+          "volatility": "evergreen",
+          "warning": "Не путай Sanguar Resin с Sanguine Iron! +5 Minions отключён, потолок +4 на ilvl 78.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База max ilvl 35 и +2 Minions",
+              "tone": "good",
+              "nextStepId": "apply-sanguar-resin",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Нет +2 Minions или ilvl выше 35",
+              "tone": "brick",
+              "nextStepId": "sceptre-abort",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "apply-sanguar-resin",
+          "kind": "action",
+          "title": "Ап до Fractured +3 Minions",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "Применяй Sanguar Resin, чтобы поднять +2 Minions до Fractured +3 Minions.",
+          "costDiv": 0,
+          "costLabel": "Sanguar Resin",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Вышел Fractured +3 Minions",
+              "tone": "good",
+              "nextStepId": "finish-runebinder",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Не попало в +3 Minions",
+              "tone": "warn",
+              "nextStepId": "sceptre-salvage",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "finish-runebinder",
+          "kind": "action",
+          "title": "Финиш The Runebinder's Alloy",
+          "icon": "./assets/icons/essence-of-the-breach.png",
+          "instruction": "Закрывай скипетр через The Runebinder's Alloy ради свойства Puppet Master. Готовый предмет ориентирован на миньон-билды.",
+          "costDiv": 0,
+          "costLabel": "The Runebinder's Alloy",
+          "volatility": "market",
+          "warning": "Помни про потолок: +5 Minions отключён, максимум +4 на ilvl 78.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Успешный финиш с Puppet Master",
+              "tone": "good",
+              "nextStepId": "sceptre-profit",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Слабые сопутствующие моды",
+              "tone": "mid",
+              "nextStepId": "sceptre-salvage",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sceptre-profit",
+          "kind": "terminal",
+          "title": "Продажа готового скипетра",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй Rattling Sceptre с Fractured +3 Minions и Puppet Master. Уходит в миньон-сегменте стабильно.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "sceptre-salvage",
+          "kind": "terminal",
+          "title": "Слив заготовки",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Отдавай неудачную попытку по низу рынка, чтобы быстро вернуть валюту в оборот.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "sceptre-abort",
+          "kind": "terminal",
+          "title": "Стоп: неподходящая база",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Sanguar Resin не даст нужный результат на базе выше ilvl 35 или без +2 Minions. Смени заготовку.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "tablets-precursor-roll",
+      "title": "Ролл Precursor Tablets",
+      "titleEn": "Precursor Tablets Rolling",
+      "category": "tablets-prep",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "active",
+      "icon": "./assets/icons/pale-sovereigns-demand.png",
+      "summary": "Быстрый кэшфлоу на табличках Abyss, Ritual, Breach и Delirium: ловим Rare Monsters 25–35%, Pack Size 5–7% и Rarity 8–12%.",
+      "searchTags": [
+        "tablets",
+        "precursor",
+        "таблички",
+        "abyss",
+        "ritual",
+        "breach",
+        "delirium",
+        "rare monsters",
+        "pack size",
+        "rarity"
+      ],
+      "sources": [
+        "poe2db.tw",
+        "Craft of Exile 2",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "Общего свойства % Quantity на табличках Precursor нет — не ищи его. Главные деньги дают Rare Monsters 25–35%, Pack Size 5–7% и Rarity 8–12%.",
+      "leaguePriceNote": "Хороший способ быстрого оборота с малым банком. Выбирай тип механики Abyss, Ritual, Breach или Delirium по самому живому спросу в лиге.",
+      "evLink": null,
+      "startStepId": "buy-tablets",
+      "steps": [
+        {
+          "id": "buy-tablets",
+          "kind": "action",
+          "title": "Закупка табличек",
+          "icon": "./assets/icons/pale-sovereigns-demand.png",
+          "instruction": "Бери дешёвые Precursor Tablets под одну из популярных механик: Abyss, Ritual, Breach или Delirium.",
+          "costDiv": 0,
+          "costLabel": "Опт по рынку",
+          "volatility": "market",
+          "warning": "Общего % Quantity на табличках нет — не закладывай его в фильтры.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Партия табличек готова",
+              "tone": "good",
+              "nextStepId": "roll-tablet",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Дорогой вход на эту механику",
+              "tone": "warn",
+              "nextStepId": "tablet-hold",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "roll-tablet",
+          "kind": "action",
+          "title": "Прокрутка целевых статов",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Лови высокие роллы: Rare Monsters 25–35%, Pack Size 5–7% и Rarity 8–12%. Как только сошлись два сильных мода, останавливайся.",
+          "costDiv": 0,
+          "costLabel": "Ролл по рынку",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Есть Rare Monsters 25–35% + Pack Size / Rarity",
+              "tone": "good",
+              "nextStepId": "tablet-sell-high",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Один сильный мод на 25–35% или 5–7%",
+              "tone": "mid",
+              "nextStepId": "tablet-sell-mid",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Пустые статы",
+              "tone": "brick",
+              "nextStepId": "tablet-reroll-or-dump",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "tablet-sell-high",
+          "kind": "terminal",
+          "title": "Продажа топовых табличек",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй таблички с Rare Monsters 25–35%, Pack Size 5–7% и Rarity 8–12% с наценкой. Фармеры забирают их пачками.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "tablet-sell-mid",
+          "kind": "terminal",
+          "title": "Быстрый слив средних табличек",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Таблички с одним приличным модом продавай по средней цене, чтобы сразу крутить следующую партию.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "tablet-reroll-or-dump",
+          "kind": "terminal",
+          "title": "Перекрутка или сброс",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Пустые таблички перекручивай или сливай в ноль. Не жди, пока они застрянут в стеке.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        },
+        {
+          "id": "tablet-hold",
+          "kind": "terminal",
+          "title": "Сменить тип таблички",
+          "icon": "./assets/icons/pale-sovereigns-demand.png",
+          "instruction": "Если вход в одну механику перегрет, переключись на другую из четвёрки Abyss, Ritual, Breach или Delirium.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "base-prep-greatswords",
+      "title": "Base-Prepping: Greatswords ilvl 82+",
+      "titleEn": "Base-Prepping: 2H Swords ilvl 82+ (2S/3S)",
+      "category": "tablets-prep",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "active",
+      "icon": "./assets/icons/massive-greathammer.png",
+      "summary": "Подготовка синих заготовок на белых Greatswords ilvl 82+ (2S/3S) через Perfect Transmute и Perfect Aug. Продаём все T1 Phys без Annul и Fracture.",
+      "searchTags": [
+        "base-prep",
+        "greatsword",
+        "sword",
+        "двуручный меч",
+        "ilvl 82",
+        "2s",
+        "3s",
+        "perfect transmute",
+        "perfect aug",
+        "t1 phys"
+      ],
+      "sources": [
+        "Craft of Exile 2",
+        "poe2db.tw",
+        "poe.ninja"
+      ],
+      "evergreenNote": "Схема простая: белая база → Perfect Transmute → при суффиксе (~50%) кидаем Perfect Aug. Мусорный префикс сразу уходит в отвал. Не кидай Annul и Fracture.",
+      "leaguePriceNote": "В лиге Conquerors of Wraeclast высокий спрос на Greatswords 2S/3S от Master at Arms. Веса Two_Hand_Swords в расчётах приняты по аналогии с Two_Hand_Maces.",
+      "evLink": null,
+      "startStepId": "white-sword",
+      "steps": [
+        {
+          "id": "white-sword",
+          "kind": "action",
+          "title": "Белая база Greatsword ilvl 82+",
+          "icon": "./assets/icons/massive-greathammer.png",
+          "instruction": "Бери белые Greatsword, Balanced Longsword, Holy Longsword или Flamberge с ilvl 82+ (2S обычные или 3S Exceptional). На 3S используй только Perfect валюту.",
+          "costDiv": 0,
+          "costLabel": "Perfect Transmute + база",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Кинул Perfect Transmute",
+              "tone": "good",
+              "nextStepId": "check-transmute",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "check-transmute",
+          "kind": "action",
+          "title": "Проверка первого мода",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "Смотри, что упало с Perfect Transmute: нужный T1 Phys (Merciless, Flaring, Dictator's), любой суффикс или мусорный префикс.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "evergreen",
+          "warning": "Не трать Perfect Aug на мусорный префикс!",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпал T1 Phys",
+              "tone": "good",
+              "nextStepId": "sell-t1-phys",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпал суффикс (~50%)",
+              "tone": "mid",
+              "nextStepId": "perfect-aug",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Мусорный префикс",
+              "tone": "brick",
+              "nextStepId": "trash-base",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "perfect-aug",
+          "kind": "action",
+          "title": "Perfect Aug по суффиксу",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "На синем мече с одним суффиксом кидай Perfect Aug — он гарантированно добавит префикс. Продавай все выпавшие T1 Phys, включая Flaring и Dictator's.",
+          "costDiv": 0,
+          "costLabel": "Perfect Aug",
+          "volatility": "market",
+          "warning": "Не кидай Annul и Fracture! Крафтеры спокойно забирают 2-модовый Magic.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Упал T1 Phys (или T2 % Phys)",
+              "tone": "good",
+              "nextStepId": "sell-t1-phys",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах в префикс",
+              "tone": "brick",
+              "nextStepId": "trash-base",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sell-t1-phys",
+          "kind": "terminal",
+          "title": "Продажа заготовки T1 Phys",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй готовую Magic заготовку на рынок. Не рискуй её сжечь через Annul или тратить Fracturing Orb.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "trash-base",
+          "kind": "terminal",
+          "title": "Сразу в отвал",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Отправляй меч в отвал и не перековывай 3 синих меча в 1 на Reforging Bench — обратно белая база не выйдет.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "base-prep-other-bases",
+      "title": "Base-Prepping: прочие ходовые базы",
+      "titleEn": "Base-Prepping: Boots, Bows, Amulets, Wands",
+      "category": "tablets-prep",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "active",
+      "icon": "./assets/icons/sandsworn-sandals.png",
+      "summary": "Подготовка синих заготовок на Boots 2S, Bows/Crossbows 3S, Amulets ilvl 75+ и Wands/Staves под топовые одиночные моды.",
+      "searchTags": [
+        "base-prep",
+        "boots 2s",
+        "bows 3s",
+        "crossbows",
+        "amulets",
+        "wands",
+        "staves",
+        "35 ms",
+        "+2 arrows",
+        "+3 skills",
+        "spirit"
+      ],
+      "sources": [
+        "Craft of Exile 2",
+        "poe2db.tw",
+        "poe.ninja"
+      ],
+      "evergreenNote": "Принцип единый для всех баз: крутим дешёвую Magic заготовку до редкого профильного мода и продаём крафтерам без рискованных Annul.",
+      "leaguePriceNote": "Какие базы уходят быстрее всего, зависит от меты текущей лиги. В 1.0 стабильно востребованы сапоги 35% MS, луки и арбалеты 3S, амулеты ilvl 75+ и жезлы/посохи с +Spell Skills.",
+      "evLink": null,
+      "startStepId": "select-base-type",
+      "steps": [
+        {
+          "id": "select-base-type",
+          "kind": "action",
+          "title": "Выбор типа базы",
+          "icon": "./assets/icons/sandsworn-sandals.png",
+          "instruction": "Отбери бесплатное сырьё с карт или дешёвые белые базы из четвёрки: Boots 2S, Bows/Crossbows 3S, Amulets ilvl 75+ или Wands/Staves.",
+          "costDiv": 0,
+          "costLabel": "Белая база",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Boots 2S (ilvl 82+)",
+              "tone": "good",
+              "nextStepId": "roll-boots-bows",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Bows / Crossbows 3S (ilvl 82+)",
+              "tone": "good",
+              "nextStepId": "roll-boots-bows",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Amulets ilvl 75+ или Wands / Staves",
+              "tone": "mid",
+              "nextStepId": "roll-amulets-wands",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "roll-boots-bows",
+          "kind": "action",
+          "title": "Прокрутка Boots 2S / Bows 3S",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "На Boots 2S лови T1 35% MS. На Bows и Crossbows 3S целься в T1 Phys, +2 Arrows, +5 Proj Skills или +2 Bolts.",
+          "costDiv": 0,
+          "costLabel": "Perfect Transmute / Aug",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Попал в целевой T1 мод",
+              "tone": "good",
+              "nextStepId": "sell-prepped-base",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах",
+              "tone": "brick",
+              "nextStepId": "discard-base",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "roll-amulets-wands",
+          "kind": "action",
+          "title": "Прокрутка Amulets / Wands / Staves",
+          "icon": "./assets/icons/solar-amulet.png",
+          "instruction": "На Amulets ilvl 75+ лови +3 Skills или +47–50 Spirit. На Wands/Staves в 1.0 ищи +Spell Skills в префиксах.",
+          "costDiv": 0,
+          "costLabel": "Transmute / Aug",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Есть +3 Skills / +47–50 Spirit / +Spell Skills",
+              "tone": "good",
+              "nextStepId": "sell-prepped-base",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах",
+              "tone": "brick",
+              "nextStepId": "discard-base",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sell-prepped-base",
+          "kind": "terminal",
+          "title": "Продажа заготовки крафтерам",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй готовую Magic заготовку сразу после попадания в нужный мод. Не докрафчивай её сам, если цель — быстрый оборот.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "discard-base",
+          "kind": "terminal",
+          "title": "Сброс пустой попытки",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Убирай заготовку в отвал и бери следующую белую базу.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "helmet-es-well-of-souls",
+      "title": "Блокировка Max Life на ES-шлемах",
+      "titleEn": "ES Helmet: Max Life Block in Well of Souls",
+      "category": "tablets-prep",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "caution",
+      "icon": "./assets/icons/omen-of-dextral-necromancy.png",
+      "summary": "Вспомогательный приём очистки пула в Well of Souls: блокируем Max Life перед раскрытием ES-шлема. Полная EV-таблица для этого приёма не считалась.",
+      "searchTags": [
+        "helmet",
+        "шлем",
+        "es",
+        "well of souls",
+        "max life",
+        "block",
+        "блокировка"
+      ],
+      "sources": [
+        "poe2db.tw",
+        "Craft of Exile 2",
+        "PoE 2 Field Guide"
+      ],
+      "evergreenNote": "Это вспомогательный приём, а не самостоятельный гарантированный рецепт. Блокировка Max Life убирает лишний префикс перед раскрытием ES-шлема в Well of Souls.",
+      "leaguePriceNote": "Полная EV-таблица для этой техники не считалась. Используй её только когда понимаешь стоимость расходников и цену готового шлема в текущей лиге.",
+      "evLink": null,
+      "startStepId": "prepare-helmet",
+      "steps": [
+        {
+          "id": "prepare-helmet",
+          "kind": "action",
+          "title": "Подготовка ES-шлема",
+          "icon": "./assets/icons/omen-of-dextral-necromancy.png",
+          "instruction": "Возьми ES-шлем, на котором собираешься раскрывать моды в Well of Souls. Убедись, что префиксное место не занято случайным мусором.",
+          "costDiv": 0,
+          "costLabel": "База по рынку",
+          "volatility": "market",
+          "warning": "Вспомогательный приём: полная EV-таблица не считалась.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Шлем готов к блокировке",
+              "tone": "good",
+              "nextStepId": "block-life",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "База слишком слабая",
+              "tone": "warn",
+              "nextStepId": "helmet-skip",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "block-life",
+          "kind": "action",
+          "title": "Блокировка Max Life и раскрытие",
+          "icon": "./assets/icons/preserved-rib.png",
+          "instruction": "Поставь блок на Max Life, чтобы очистить пул префиксов, и только потом делай раскрытие в Well of Souls в сторону ES-модов.",
+          "costDiv": 0,
+          "costLabel": "Расходники Well of Souls",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймал нужный ES-префикс",
+              "tone": "good",
+              "nextStepId": "helmet-keep",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Не попало в ES",
+              "tone": "brick",
+              "nextStepId": "helmet-skip",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "helmet-keep",
+          "kind": "terminal",
+          "title": "Продолжать докрафт или продать",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "После удачного ES-раскрытия доводи суффиксы или выставляй шлем как сильную заготовку.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "helmet-skip",
+          "kind": "terminal",
+          "title": "Остановиться без лишнего расхода",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Без расчёта EV не загоняй попытку в дорогой повтор. Продай заготовку как есть.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "uniques-vaal-flip-socket",
+      "title": "Vaal-флип уников на +1 сокет",
+      "titleEn": "Unique Vaal Flip: +1 Socket",
+      "category": "uniques",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "caution",
+      "icon": "./assets/icons/headhunter.png",
+      "summary": "Покупка дешёвых не-коррапт уников, доводка качества до 20% и Vaal Orb в надежде на +1 сокет.",
+      "searchTags": [
+        "vaal",
+        "флип",
+        "уники",
+        "socket",
+        "svalinn",
+        "the hallowed monarch",
+        "chernobog",
+        "the fallen formation"
+      ],
+      "sources": [
+        "Craft of Exile 2",
+        "poe2db.tw",
+        "poe.ninja"
+      ],
+      "evergreenNote": "Всегда бери не-коррапт базы, доводи качество до 20% и нужные сокеты до Vaal Orb. Не вааль уники, у которых брик ломает ключевой мод вроде The Vertex.",
+      "leaguePriceNote": "Рабочие цели из среза: Svalinn, The Hallowed Monarch, Chernobog's Pillar и The Fallen Formation (для крупного банка). Покупай только через Instant Buyout, чтобы не упереться в фейковые лоты.",
+      "evLink": null,
+      "startStepId": "buy-unique",
+      "steps": [
+        {
+          "id": "buy-unique",
+          "kind": "action",
+          "title": "Покупка не-коррапт уника",
+          "icon": "./assets/icons/headhunter.png",
+          "instruction": "Бери дешёвые не-коррапт версии Svalinn, The Hallowed Monarch, Chernobog's Pillar или The Fallen Formation строго через Instant Buyout.",
+          "costDiv": 0,
+          "costLabel": "Цена базы по рынку",
+          "volatility": "market",
+          "warning": "Чёрный список: не вааль The Vertex и похожие вещи, где брик убивает цену.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База куплена",
+              "tone": "good",
+              "nextStepId": "quality-20",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "quality-20",
+          "kind": "action",
+          "title": "20% качества и сокеты",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "Доведи качество предмета до 20% и поставь максимум обычных сокетов до коррапта. После Vaal Orb исправить это уже не получится.",
+          "costDiv": 0,
+          "costLabel": "Качество и сокеты",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Готово, кидаю Vaal Orb",
+              "tone": "good",
+              "nextStepId": "vaal-result",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "vaal-result",
+          "kind": "action",
+          "title": "Итог Vaal Orb",
+          "icon": "./assets/icons/essence-of-horror.png",
+          "instruction": "Проверяй, какая из трёх веток выпала после Vaal Orb: +1 сокет, ничего не поменялось или брик.",
+          "costDiv": 0,
+          "costLabel": "Vaal Orb",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "+1 сокет (крупный плюс)",
+              "tone": "good",
+              "nextStepId": "vaal-jackpot",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Ничего не поменялось",
+              "tone": "mid",
+              "nextStepId": "vaal-nochange",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Брик",
+              "tone": "brick",
+              "nextStepId": "vaal-brick",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "vaal-jackpot",
+          "kind": "terminal",
+          "title": "Крупный плюс: +1 сокет",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй корраптнутую версию с +1 сокетом по фильтру повышенного числа гнёзд. Это основной источник маржи метода.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "vaal-nochange",
+          "kind": "terminal",
+          "title": "Ничего не поменялось",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Продавай предмет по цене корраптнутого уника без бонуса, чтобы быстро отбить часть входа.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "vaal-brick",
+          "kind": "terminal",
+          "title": "Брик",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Фиксируй убыток и не пытайся спасать испорченный предмет. На дистанции такие промахи должны перекрываться веткой +1 сокет.",
+          "costDiv": 0,
+          "costLabel": "",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "amulet-solar-breach",
+      "title": "Амулет Solar +4 к навыкам через Breach",
+      "titleEn": "Solar Amulet +4 Skills via Essence of the Breach",
+      "category": "amulets",
+      "budgetTier": "high",
+      "budgetLabel": "115–184 Div",
+      "status": "active",
+      "icon": "./assets/icons/solar-amulet.png",
+      "summary": "Фрактура T1 Spirit на Solar Amulet ilvl 75, ролл +3 Melee, Spell или Minion через Chaos, затем Essence of the Breach и 20 катализаторов до 40% качества ради +4 к навыкам.",
+      "searchTags": [
+        "solar amulet",
+        "амулет",
+        "+4",
+        "breach",
+        "spirit",
+        "катализаторы",
+        "reaver",
+        "sibilant",
+        "necrotic",
+        "diztoh",
+        "xthefarmerx"
+      ],
+      "sources": [
+        "Diztoh / XTheFarmerX (YouTube)",
+        "EV v2",
+        "poe.ninja 31.12"
+      ],
+      "evergreenNote": "Связка Essence of the Breach с 20 катализаторами до 40% качества работает на +3 Melee, Spell и Minion. Моды +3 Projectile и Trap этим путём не апаются.",
+      "leaguePriceNote": "На снимке 31.12 точка безубыточности базы Fractured T1 Spirit доходит до 20.41 Div, комфортнее входить до 12–15 Div с банком 115–184 Div. Средний Chaos-спам стоит 17.71 Div (~323 Chaos), а взвешенный финиш Breach с 20 катализаторами — около 2.93 Div (итого валюта круга ~20.67 Div; для Melee/Spell финиш до 5.94 Div).",
+      "evLink": "./crafting.html#ev-calculator",
+      "startStepId": "buy-base",
+      "steps": [
+        {
+          "id": "buy-base",
+          "kind": "action",
+          "title": "Шаг 1. Взять базу Solar Amulet с Fractured T1 Spirit",
+          "icon": "./assets/icons/solar-amulet.png",
+          "instruction": "Бери Solar Amulet ilvl 75+ с готовой фрактурой T1 Spirit. По снимку 31.12 предел цены базы около 20.41 Div, но для запаса по дисперсии лучше искать лот до 12–15 Div.",
+          "costDiv": 15,
+          "costLabel": "до 12–15 Div",
+          "volatility": "market",
+          "warning": "Без банка 115–184 Div в этот рецепт не заходи: серия промахов быстро съедает оборотку.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База взята до 15 Div",
+              "tone": "good",
+              "nextStepId": "roll-plus-three",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Дешевле 20.41 Div нет на рынке",
+              "tone": "brick",
+              "nextStepId": "term-skip-base",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "roll-plus-three",
+          "kind": "action",
+          "title": "Шаг 2. Докрутить +3 к навыкам через Chaos",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Крути амулет сферами Chaos до нужного +3 Melee, +3 Spell или +3 Minion. По данным EV-калькулятора средний прокрут занимает ~323 Chaos (17.71 Div). После попадания смотри, какой именно тип навыка выпал.",
+          "costDiv": 17.71,
+          "costLabel": "~17.7 Div (~323 Chaos)",
+          "volatility": "market",
+          "warning": "Если выпали +3 Projectile или +3 Trap, качество не поднимет их до +4.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпал +3 Melee, Spell или Minion",
+              "tone": "good",
+              "nextStepId": "apply-breach",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Выпал +3 Projectile или Trap",
+              "tone": "warn",
+              "nextStepId": "term-wrong-plus-three",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "apply-breach",
+          "kind": "action",
+          "title": "Шаг 3. Кинуть Essence of the Breach",
+          "icon": "./assets/icons/essence-of-the-breach.png",
+          "instruction": "Примени Essence of the Breach поверх базы с нужным +3. Эссенция переводит амулет в состояние, где редкая вещь принимает до 40% качества. Взвешенный финиш Breach + 20 катализаторов стоит ~2.93 Div (итого валюта круга ~20.67 Div; для Melee/Spell до 5.94 Div).",
+          "costDiv": 2.93,
+          "costLabel": "~2.93 Div (взвешенный финиш)",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Нужный +3 остался на месте",
+              "tone": "good",
+              "nextStepId": "apply-catalysts",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Нужный мод слетел",
+              "tone": "brick",
+              "nextStepId": "term-breach-brick",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "apply-catalysts",
+          "kind": "action",
+          "title": "Шаг 4. Набить 20 катализаторов до 40% качества",
+          "icon": "./assets/icons/reaver-catalyst.png",
+          "instruction": "Залей 20 профильных катализаторов под свой мод: Reaver под Melee, Sibilant под Spell или Necrotic под Minion. На редком амулете каждая штука даёт +2% качества, вместе выходят ровно 40%.",
+          "costDiv": 3,
+          "costLabel": "~3 Div",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Амулет поднялся до +4",
+              "tone": "good",
+              "nextStepId": "term-profit-plus-four",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-profit-plus-four",
+          "kind": "terminal",
+          "title": "Финал: готовый Solar Amulet +4",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "У тебя финальный Solar Amulet с Fractured T1 Spirit и +4 к нужному типу навыков. Выставляй на рынок и забирай профит.",
+          "costDiv": 0,
+          "costLabel": "продажа",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-wrong-plus-three",
+          "kind": "terminal",
+          "title": "Слив или перекид: +3 Projectile / Trap не апается",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Оставь идею с Breach для этого ролла. Если база ликвидная как +3, продай её в рынок; если нет, перекручивай дальше на Melee, Spell или Minion.",
+          "costDiv": 0,
+          "costLabel": "слив / перекид",
+          "volatility": "evergreen",
+          "warning": "Не трать 20 катализаторов на Projectile или Trap.",
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "term-breach-brick",
+          "kind": "terminal",
+          "title": "Промах Breach: нужный +3 слетел",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Essence of the Breach сняла нужный +3 мод. Зафиксируй результат попытки и перекручивай базу с шага Chaos или продавай как заготовку с Fractured T1 Spirit.",
+          "costDiv": 0,
+          "costLabel": "перезапуск",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        },
+        {
+          "id": "term-skip-base",
+          "kind": "terminal",
+          "title": "Стоп до старта: дорогая база",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "По цене выше 20.41 Div круг теряет запас прочности. Пропусти лот и жди адекватную базу Fractured T1 Spirit.",
+          "costDiv": 0,
+          "costLabel": "без входа",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "mace-2h-giant-maul",
+      "title": "2H Булава Giant Maul под Giant's Blood",
+      "titleEn": "2H Giant Maul / Massive Greathammer ilvl 82",
+      "category": "weapons",
+      "budgetTier": "high",
+      "budgetLabel": "45–135+ Div",
+      "status": "active",
+      "icon": "./assets/icons/massive-greathammer.png",
+      "summary": "Сборка двуручной булавы ilvl 82 с потолком до 382 силы под Giant's Blood: T1 %Phys через Annul и Perfect Aug, фрактура с кэшбэк-веткой в Attack Speed, +5 Melee как потолок патча 1.0.1, Life Leech через Greater Exalt и Aftershock.",
+      "searchTags": [
+        "giant maul",
+        "massive greathammer",
+        "2h mace",
+        "булава",
+        "giant's blood",
+        "+5 melee",
+        "aftershock",
+        "abyssal echoes",
+        "jawbone"
+      ],
+      "sources": [
+        "CoE2",
+        "Bases/mace.lua",
+        "@xD1RESTx"
+      ],
+      "evergreenNote": "В патче 1.0.1 потолок на двуручном оружии равен +5 Melee Skills, роллы +6 и +7 не выпадают. Life Leech добирается строго через Greater Exalt и Dextral, а не через Perfect Exalt.",
+      "leaguePriceNote": "Вход и разброс зависят от промаха Fracturing Orb: при попадании в Attack Speed включается кэшбэк-ветка через Battle и Jawbone.",
+      "evLink": null,
+      "startStepId": "prep-phys",
+      "steps": [
+        {
+          "id": "prep-phys",
+          "kind": "action",
+          "title": "Шаг 1. Подготовить 20% Q и T1 %Phys Merciless",
+          "icon": "./assets/icons/massive-greathammer.png",
+          "instruction": "Бери Giant Maul или Massive Greathammer ilvl 82 с требованием не выше 382 Str под Giant's Blood. Подними качество до 20% и крути связку Annul плюс Perfect Aug до T1 %Phys Merciless.",
+          "costDiv": 10,
+          "costLabel": "~10 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Есть T1 %Phys Merciless",
+              "tone": "good",
+              "nextStepId": "fracture-maul",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Чистка сорвалась, нет базы",
+              "tone": "brick",
+              "nextStepId": "term-brick-prep",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "fracture-maul",
+          "kind": "action",
+          "title": "Шаг 2. Кинуть Fracturing Orb",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "Бросай Fracturing Orb, чтобы закрепить T1 %Phys. Если шар промахнулся и зафиксировал Attack Speed, не выбрасывай заготовку: у неё есть отдельная ветка кэшбэка.",
+          "costDiv": 8,
+          "costLabel": "~8 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Фрактура попала в T1 %Phys",
+              "tone": "good",
+              "nextStepId": "abyss-melee",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Фрактура ушла в Attack Speed",
+              "tone": "mid",
+              "nextStepId": "cashback-as",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Фрактура попала в мусор",
+              "tone": "brick",
+              "nextStepId": "term-brick-prep",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "cashback-as",
+          "kind": "terminal",
+          "title": "Кэшбэк-ветка: Battle + Jawbone на фрактуре Attack Speed",
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "instruction": "Переключай заготовку в продажу через Battle и Preserved Jawbone. Такая ветка возвращает большую часть вложений вместо полного списания булавы.",
+          "costDiv": 0,
+          "costLabel": "кэшбэк",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "abyss-melee",
+          "kind": "action",
+          "title": "Шаг 3. Вывести +5 Melee через Abyss",
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "instruction": "Накинь Sinistral Crystallisation и Essence of the Abyss, затем раскрой через Preserved Jawbone и Abyssal Echoes до +5 Melee Skills.",
+          "costDiv": 14,
+          "costLabel": "~14 Div",
+          "volatility": "market",
+          "warning": "Останавливайся на +5 Melee: в патче 1.0.1 выше этого значения роллов нет.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймали +5 Melee Skills",
+              "tone": "good",
+              "nextStepId": "leech-step",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Ушёл ненужный мод, нужен перепрок",
+              "tone": "warn",
+              "nextStepId": "term-brick-prep",
+              "extraCostDiv": 6
+            }
+          ]
+        },
+        {
+          "id": "leech-step",
+          "kind": "action",
+          "title": "Шаг 4. Добрать Life Leech строго через Greater Exalt",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "Включи Dextral и кидай именно Greater Exalt до нужного Life Leech. Perfect Exalt для этого шага не подходит.",
+          "costDiv": 4,
+          "costLabel": "~4 Div",
+          "volatility": "evergreen",
+          "warning": "Не путай Greater Exalt с Perfect Exalt.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Life Leech на месте",
+              "tone": "good",
+              "nextStepId": "aftershock-finish",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "aftershock-finish",
+          "kind": "action",
+          "title": "Шаг 5. Докрутить Aftershock через Omen of the Liege",
+          "icon": "./assets/icons/omen-of-dextral-necromancy.png",
+          "instruction": "Примени Omen of the Liege под финал: на оружии этот омен работает и помогает поймать Aftershock.",
+          "costDiv": 9,
+          "costLabel": "~9 Div",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Aftershock пойман",
+              "tone": "good",
+              "nextStepId": "term-maul-profit",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-maul-profit",
+          "kind": "terminal",
+          "title": "Финал: Giant Maul готов к продаже",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "У тебя 2H булава ilvl 82 с T1 %Phys, +5 Melee Skills, Life Leech и Aftershock под лимит 382 Str для Giant's Blood.",
+          "costDiv": 0,
+          "costLabel": "продажа",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-brick-prep",
+          "kind": "terminal",
+          "title": "Фиксация убытка: база не удалась",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Закрывай попытку и продавай заготовку как сырьё, чтобы не сжигать омены поверх неудачной фрактуры.",
+          "costDiv": 0,
+          "costLabel": "списание",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "sword-2h-1250-pdps",
+      "title": "2H Меч 1250 pDPS +5 Melee",
+      "titleEn": "2H Greatsword 1250 pDPS +5 Melee ilvl 82",
+      "category": "weapons",
+      "budgetTier": "high",
+      "budgetLabel": "45–135 Div",
+      "status": "caution",
+      "icon": "./assets/icons/fracturing-orb.png",
+      "summary": "Тяжёлый крафт Greatsword ilvl 82 от @xD1RESTx: T1 %Phys через Annul и Perfect Aug, фрактура с кэшбэком на Attack Speed, +5 Melee через Chaos, T1 AS через Whittling и Perfect Chaos, затем Abyss. Шаг с 30% Q нужно пропускать.",
+      "searchTags": [
+        "greatsword",
+        "2h sword",
+        "1250 pdps",
+        "меч",
+        "+5 melee",
+        "whittling",
+        "xd1restx",
+        "abyssal echoes"
+      ],
+      "sources": [
+        "@xD1RESTx (YouTube)",
+        "CoE2"
+      ],
+      "evergreenNote": "В этой схеме шаг на 30% качества намеренно пропускают: он не окупает риск портить готовый предмет.",
+      "leaguePriceNote": "Даже кэшбэк-ветка при промахе фрактуры в Attack Speed стоит 45–135 Div на дистанции.",
+      "evLink": null,
+      "startStepId": "sword-phys",
+      "steps": [
+        {
+          "id": "sword-phys",
+          "kind": "action",
+          "title": "Шаг 1. Поймать T1 %Phys на Greatsword ilvl 82",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "Бери Greatsword ilvl 82 и крути связку Annul плюс Perfect Aug до T1 %Phys.",
+          "costDiv": 12,
+          "costLabel": "~12 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймали T1 %Phys",
+              "tone": "good",
+              "nextStepId": "sword-fracture",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Не дотянули базу",
+              "tone": "brick",
+              "nextStepId": "term-sword-brick",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sword-fracture",
+          "kind": "action",
+          "title": "Шаг 2. Бросить Fracturing Orb",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "Проверяй, какой мод закрепил Fracturing Orb. Попадание в Attack Speed уводит меч в кэшбэк-ветку стоимостью 45–135 Div.",
+          "costDiv": 10,
+          "costLabel": "~10 Div",
+          "volatility": "market",
+          "warning": "Шаг 30% Q в этом рецепте пропускаем полностью.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Фрактура в T1 %Phys",
+              "tone": "good",
+              "nextStepId": "sword-chaos-melee",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах в Attack Speed",
+              "tone": "mid",
+              "nextStepId": "term-sword-cashback",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах в мусор",
+              "tone": "brick",
+              "nextStepId": "term-sword-brick",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sword-chaos-melee",
+          "kind": "action",
+          "title": "Шаг 3. Выкрутить +5 Melee через Chaos",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Крути меч сферами Chaos до +5 Melee Skills.",
+          "costDiv": 18,
+          "costLabel": "~18 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпал +5 Melee",
+              "tone": "good",
+              "nextStepId": "sword-whittling-as",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sword-whittling-as",
+          "kind": "action",
+          "title": "Шаг 4. Добить T1 AS через Whittling и Perfect Chaos",
+          "icon": "./assets/icons/omen-of-whittling.png",
+          "instruction": "Используй Omen of Whittling вместе с Perfect Chaos, чтобы аккуратно убрать лишний мод и вывести T1 Attack Speed.",
+          "costDiv": 25,
+          "costLabel": "~25 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "T1 Attack Speed на месте",
+              "tone": "good",
+              "nextStepId": "sword-abyss-finish",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Срезали нужный мод",
+              "tone": "warn",
+              "nextStepId": "term-sword-brick",
+              "extraCostDiv": 10
+            }
+          ]
+        },
+        {
+          "id": "sword-abyss-finish",
+          "kind": "action",
+          "title": "Шаг 5. Докрафт через Abyss без 30% Q",
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "instruction": "Накинь Sinistral Crystallisation и Essence of the Abyss, затем раскрой через Preserved Jawbone и Abyssal Echoes. На этом останавливайся и не гонись за 30% качества.",
+          "costDiv": 20,
+          "costLabel": "~20 Div",
+          "volatility": "evergreen",
+          "warning": "Явный стоп: шаг 30% Q пропускать.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Финальный ролл докрафчен",
+              "tone": "good",
+              "nextStepId": "term-sword-profit",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-sword-profit",
+          "kind": "terminal",
+          "title": "Финал: Greatsword 1250 pDPS +5 Melee",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Меч готов к продаже без лишнего риска на 30% Q. Выставляй на рынок под хай-энд мили-билды.",
+          "costDiv": 0,
+          "costLabel": "продажа",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-sword-cashback",
+          "kind": "terminal",
+          "title": "Кэшбэк-ветка на Attack Speed",
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "instruction": "Дособирай базу через бюджетную ветку и продай: ориентир по вложениям в кэшбэк-маршруте 45–135 Div.",
+          "costDiv": 0,
+          "costLabel": "45–135 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "term-sword-brick",
+          "kind": "terminal",
+          "title": "Слив заготовки",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Не закапывай бюджет в промахнувшийся меч: продавай основу и начинай новый цикл.",
+          "costDiv": 0,
+          "costLabel": "слив",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ring-gold-50-rarity",
+      "title": "Кольцо Gold Ring 50%+ Rarity",
+      "titleEn": "Gold Ring 50%+ Rarity ilvl 75",
+      "category": "rings",
+      "budgetTier": "high",
+      "budgetLabel": "~175 Div (до 314+)",
+      "status": "caution",
+      "icon": "./assets/icons/prismatic-ring.png",
+      "summary": "Хай-энд Gold Ring ilvl 75 от @xD1RESTx: Fractured T1 Flat Phys, Rarity суффикс, All Res через стихийный катализатор, Attack Speed через Swift Alloy, T1 Life через Flesh и финальный Rarity префикс через Ancient Collarbone.",
+      "searchTags": [
+        "gold ring",
+        "rarity",
+        "50% rarity",
+        "кольцо",
+        "all res",
+        "swift alloy",
+        "ancient collarbone",
+        "xd1restx"
+      ],
+      "sources": [
+        "@xD1RESTx (YouTube)",
+        "CoE2"
+      ],
+      "evergreenNote": "Порядок важен: сначала закрываются суффиксы Rarity и All Res, потом Swift Alloy, и только после T1 Life добивается Rarity префикс через Ancient Collarbone.",
+      "leaguePriceNote": "Средний вход держится около 175 Div, но плохие серии легко уходят за 314+ Div.",
+      "evLink": null,
+      "startStepId": "gold-base",
+      "steps": [
+        {
+          "id": "gold-base",
+          "kind": "action",
+          "title": "Шаг 1. Взять Fractured T1 Flat Phys и поймать Rarity",
+          "icon": "./assets/icons/prismatic-ring.png",
+          "instruction": "Бери Gold Ring ilvl 75 с фрактурой T1 Flat Phys и крути сферами Chaos до суффикса Rarity.",
+          "costDiv": 25,
+          "costLabel": "~25 Div",
+          "volatility": "market",
+          "warning": "Закладывай большой запас: средний вход около 175 Div, серии доходят до 314+ Div.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймали Rarity суффикс",
+              "tone": "good",
+              "nextStepId": "gold-allres",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Банк меньше 175 Div",
+              "tone": "brick",
+              "nextStepId": "term-gold-skip",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "gold-allres",
+          "kind": "action",
+          "title": "Шаг 2. Добить All Res",
+          "icon": "./assets/icons/omen-of-catalysing-exaltation.png",
+          "instruction": "Заливай стихийный катализатор, затем включай Dextral, Catalysing Exaltation и Perfect Exalt, чтобы поймать All Res.",
+          "costDiv": 45,
+          "costLabel": "~45 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "All Res встал чисто",
+              "tone": "good",
+              "nextStepId": "gold-as",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Мимо, нужен перезапуск шага",
+              "tone": "warn",
+              "nextStepId": "term-gold-salvage",
+              "extraCostDiv": 15
+            }
+          ]
+        },
+        {
+          "id": "gold-as",
+          "kind": "action",
+          "title": "Шаг 3. Поставить Attack Speed",
+          "icon": "./assets/icons/omen-of-dextral-crystallisation.png",
+          "instruction": "Используй Swift Alloy вместе с Sinistral Crystallisation, чтобы добавить Attack Speed без поломки готовых суффиксов.",
+          "costDiv": 35,
+          "costLabel": "~35 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Attack Speed на месте",
+              "tone": "good",
+              "nextStepId": "gold-life",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "gold-life",
+          "kind": "action",
+          "title": "Шаг 4. Выбить T1 Life",
+          "icon": "./assets/icons/flesh-catalyst.png",
+          "instruction": "Кидай Flesh Catalyst, затем Catalysing Exaltation и Perfect Exalt до T1 Life.",
+          "costDiv": 40,
+          "costLabel": "~40 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "T1 Life пойман",
+              "tone": "good",
+              "nextStepId": "gold-collarbone",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Не попали в T1 Life",
+              "tone": "warn",
+              "nextStepId": "term-gold-salvage",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "gold-collarbone",
+          "kind": "action",
+          "title": "Шаг 5. Докрутить Rarity префикс через Ancient Collarbone",
+          "icon": "./assets/icons/preserved-collarbone.png",
+          "instruction": "Закрывай кольцо через Ancient Collarbone до Rarity префикса, чтобы выйти на итоговые 50%+ Rarity.",
+          "costDiv": 30,
+          "costLabel": "~30 Div",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Rarity префикс прокнул",
+              "tone": "good",
+              "nextStepId": "term-gold-profit",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-gold-profit",
+          "kind": "terminal",
+          "title": "Финал: Gold Ring 50%+ Rarity",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Кольцо собрано целиком: T1 Flat Phys, All Res, AS, T1 Life и двойной Rarity от 50%.",
+          "costDiv": 0,
+          "costLabel": "продажа",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-gold-salvage",
+          "kind": "terminal",
+          "title": "Частичный возврат: продажа без T1 Life",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Если бюджет упёрся в потолок серии, выставляй кольцо как сильную рабочую заготовку и фиксируй часть затрат.",
+          "costDiv": 0,
+          "costLabel": "частичный слив",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        },
+        {
+          "id": "term-gold-skip",
+          "kind": "terminal",
+          "title": "Стоп: недостаточный банк",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "Не заходи в Gold Ring 50%+ Rarity без резерва на неудачную серию до 314+ Div.",
+          "costDiv": 0,
+          "costLabel": "без входа",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ring-mnemonic-manastack",
+      "title": "Mnemonic Ring под манастакеров",
+      "titleEn": "Mnemonic Ring Spell Damage & CDR",
+      "category": "rings",
+      "budgetTier": "mid",
+      "budgetLabel": "40–130 Div",
+      "status": "caution",
+      "icon": "./assets/icons/pale-sovereigns-demand.png",
+      "summary": "Средне-высокий рецепт от @Unstoppablebtw: Mnemonic Ring со Spell Dmg, Blood Vial of Rithva с шансом 1/4 на фрактуру -22..25% резов, затем Essence of the Mind, Catalysing Exaltation и Omen of Kurgal на CDR.",
+      "searchTags": [
+        "mnemonic ring",
+        "манастакер",
+        "spell dmg",
+        "blood vial of rithva",
+        "essence of the mind",
+        "omen of kurgal",
+        "cdr",
+        "unstoppablebtw"
+      ],
+      "sources": [
+        "@Unstoppablebtw (YouTube)",
+        "CoE2"
+      ],
+      "evergreenNote": "Ключевая развилка происходит на Blood Vial of Rithva: шанс поймать фрактуру -22..25% резистов равен 1 из 4.",
+      "leaguePriceNote": "Вход лежит в коридоре 40–130 Div, продажа готового кольца при удачном проке держится около 115–350 Div.",
+      "evLink": null,
+      "startStepId": "mnem-base",
+      "steps": [
+        {
+          "id": "mnem-base",
+          "kind": "action",
+          "title": "Шаг 1. Взять Mnemonic Ring со Spell Dmg",
+          "icon": "./assets/icons/pale-sovereigns-demand.png",
+          "instruction": "Найди Mnemonic Ring со Spell Damage под манастакера и подготовь его под Blood Vial of Rithva.",
+          "costDiv": 15,
+          "costLabel": "~15 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База готова",
+              "tone": "good",
+              "nextStepId": "mnem-rithva",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "mnem-rithva",
+          "kind": "action",
+          "title": "Шаг 2. Применить Blood Vial of Rithva",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "Пробуй поймать фрактуру -22..25% резистов. Базовый шанс успеха составляет 1 из 4.",
+          "costDiv": 25,
+          "costLabel": "~25 Div",
+          "volatility": "evergreen",
+          "warning": "При промахе не докрафчивай кольцо: сразу сливай или перезапускай с новой базы.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймали -22..25% резов",
+              "tone": "good",
+              "nextStepId": "mnem-mind",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промахнулись 3 из 4",
+              "tone": "brick",
+              "nextStepId": "term-mnem-brick",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "mnem-mind",
+          "kind": "action",
+          "title": "Шаг 3. Кинуть Essence of the Mind",
+          "icon": "./assets/icons/essence-of-horror.png",
+          "instruction": "Закрепи профильный стат манастакера через Essence of the Mind.",
+          "costDiv": 12,
+          "costLabel": "~12 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Эссенция встала чисто",
+              "tone": "good",
+              "nextStepId": "mnem-exalt",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "mnem-exalt",
+          "kind": "action",
+          "title": "Шаг 4. Докинуть Catalysing Exaltation",
+          "icon": "./assets/icons/omen-of-catalysing-exaltation.png",
+          "instruction": "Усиль шанс нужного ролла через Catalysing Exaltation перед финальным оменом.",
+          "costDiv": 10,
+          "costLabel": "~10 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Слот заполнен удачно",
+              "tone": "good",
+              "nextStepId": "mnem-kurgal",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "mnem-kurgal",
+          "kind": "action",
+          "title": "Шаг 5. Добить CDR через Omen of Kurgal",
+          "icon": "./assets/icons/omen-of-the-sovereign.png",
+          "instruction": "Закрывай кольцо оменом Omen of Kurgal ради CDR для манастакеров.",
+          "costDiv": 18,
+          "costLabel": "~18 Div",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "CDR на месте",
+              "tone": "good",
+              "nextStepId": "term-mnem-profit",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-mnem-profit",
+          "kind": "terminal",
+          "title": "Финал: Mnemonic Ring под продажу 115–350 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Кольцо собрано целиком. Выставляй в коридоре 115–350 Div в зависимости от качества роллов.",
+          "costDiv": 0,
+          "costLabel": "115–350 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-mnem-brick",
+          "kind": "terminal",
+          "title": "Слив и перезапуск после промаха Rithva",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Продавай неудачную заготовку и заходи в новую попытку на чистой базе.",
+          "costDiv": 0,
+          "costLabel": "слив",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "ring-mom-mana-before-life",
+      "title": "MoM-кольцо Mana before Life",
+      "titleEn": "MoM Ring Mana before Life",
+      "category": "rings",
+      "budgetTier": "mid",
+      "budgetLabel": "~40–80 Div",
+      "status": "active",
+      "icon": "./assets/icons/preserved-collarbone.png",
+      "summary": "Экономичный рецепт от @Unstoppablebtw: на базе Fractured T1 Mana крутится Altered Collarbone строго без Abyssal Echoes до прока Mana before Life. В среднем нужно 10–30 попыток, продажа около 150 Div.",
+      "searchTags": [
+        "mom",
+        "mana before life",
+        "altered collarbone",
+        "fractured t1 mana",
+        "без abyssal echoes",
+        "unstoppablebtw",
+        "кольцо"
+      ],
+      "sources": [
+        "@Unstoppablebtw (YouTube)",
+        "CoE2"
+      ],
+      "evergreenNote": "Altered Collarbone здесь применяют строго без Abyssal Echoes: это резко снижает цену каждой попытки на дистанции.",
+      "leaguePriceNote": "Среднее число попыток составляет 10–30, готовое кольцо продаётся примерно за 150 Div.",
+      "evLink": null,
+      "startStepId": "mom-base",
+      "steps": [
+        {
+          "id": "mom-base",
+          "kind": "action",
+          "title": "Шаг 1. Взять базу Fractured T1 Mana",
+          "icon": "./assets/icons/prismatic-ring.png",
+          "instruction": "Подбери ликвидную базу кольца с Fractured T1 Mana. Остальные моды не критичны, главное чистый слот под Altered Collarbone.",
+          "costDiv": 10,
+          "costLabel": "~10 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База готова",
+              "tone": "good",
+              "nextStepId": "mom-collarbone",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "mom-collarbone",
+          "kind": "action",
+          "title": "Шаг 2. Крутить Altered Collarbone строго без Abyssal Echoes",
+          "icon": "./assets/icons/preserved-collarbone.png",
+          "instruction": "Используй Altered Collarbone без Abyssal Echoes ради экономии на каждой попытке. Цель — поймать Mana before Life.",
+          "costDiv": 15,
+          "costLabel": "~10–30 попыток",
+          "volatility": "evergreen",
+          "warning": "Не добавляй Abyssal Echoes: это сжигает маржу на серии попыток.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Выпал Mana before Life",
+              "tone": "good",
+              "nextStepId": "mom-check-finish",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах, фиксируем и начинаем новую серию",
+              "tone": "mid",
+              "nextStepId": "term-mom-pause",
+              "extraCostDiv": 2
+            },
+            {
+              "label": "Бюджет серии кончился",
+              "tone": "warn",
+              "nextStepId": "term-mom-pause",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "mom-check-finish",
+          "kind": "action",
+          "title": "Шаг 3. Проверить финальный вид и оценить рынок",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Сверь итоговые статы кольца с рыночными лотами Fractured T1 Mana плюс Mana before Life.",
+          "costDiv": 0,
+          "costLabel": "оценка",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Готово к продаже",
+              "tone": "good",
+              "nextStepId": "term-mom-profit",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-mom-profit",
+          "kind": "terminal",
+          "title": "Финал: MoM-кольцо под продажу ~150 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Выставляй готовое кольцо в районе 150 Div.",
+          "costDiv": 0,
+          "costLabel": "~150 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-mom-pause",
+          "kind": "terminal",
+          "title": "Пауза серии: сохранить базу",
+          "icon": "./assets/icons/omen-of-light.png",
+          "instruction": "Если лимит на попытки вышел, остановись и сохрани Fractured T1 Mana до следующего пополнения банка.",
+          "costDiv": 0,
+          "costLabel": "стоп-кран",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    }
+  ]
+}

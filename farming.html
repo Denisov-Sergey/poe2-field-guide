@@ -29,6 +29,7 @@
 
       <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
         <a class="nav-link" href="./index.html">Главная</a>
+        <a class="nav-link" href="./navigator.html">Библиотека рецептов</a>
         <a class="nav-link" href="./crafting.html">Крафт 1.0.1</a>
         <a class="nav-link is-active" href="./farming.html">Фарм и Атлас</a>
         <a class="nav-link" href="./uniques.html">152 Уника</a>
@@ -67,8 +68,12 @@
       <section aria-label="Сравнение стратегий фарма">
         <div class="section-head" style="margin-top:0;">
           <h2>Сравнение стратегий фарма в 1.0</h2>
-          <span class="section-sub">Ориентиры сообщества по див/час &middot; живые цены сверять на poe.ninja</span>
+          <span class="section-sub">Ориентиры сообщества при максимальной оптимизации &middot; живые цены сверять на poe.ninja</span>
         </div>
+
+        <p style="font-size:13px;color:var(--ink-muted);margin:0 0 10px;">
+          <em>Важно:</em> оценки <code>Div/ч</code> ниже — <strong>ориентиры сообщества при максимальной оптимизации</strong> билда, Атласа, табличек и скорости трейда, а не гарантированный замер.
+        </p>
 
         <div class="table-scroll">
           <table class="data-table">
@@ -360,6 +365,155 @@
         <div id="master-panel-container"></div>
       </section>
 
+      <!-- Section 3.5: Craft-Based Farming Strategy (Tier 30-100+ Div) -->
+      <section class="section-block" id="craft-farming" aria-label="Стратегия фарма на основе крафтов (тир 30–100+ Div)">
+        <div class="section-head">
+          <h2>Стратегия фарма на основе крафтов (тир 30–100+ Div)</h2>
+          <span class="section-sub">Связка карт T15/79+ &rarr; конвейер 2S Перчаток и 4B Сапог &middot; срез 31.12.2026</span>
+        </div>
+
+        <div class="paper-card-strong" style="margin-bottom:14px;">
+          <div class="block-kicker">1. Основной цикл: T15/79+ (вкл. 8-mod) &rarr; Омены / Кости / 2S-базы &rarr; Конвейер</div>
+          <p style="font-size:13.5px;margin-bottom:10px;">
+            Цель связки — добывать на картах ликвидное сырьё для мгновенного кэша (<em>Omen of Light 22.95d</em>, <em>Whittling</em>, <em>Fracturing Orb 3.62d</em>, сырые Divine) и одновременно кормить собственный конвейер <strong>2S Перчаток</strong> и <strong>4B Сапог</strong> (<code>2S</code> базы, <em>Dextral Crystallisation 0.32d</em>, <em>Dextral/Sinistral Necromancy 0.28d</em>, <em>Preserved Rib 0.011d</em>).
+          </p>
+
+          <div class="priority-grid">
+            <div class="callout callout-emerald" style="margin:0;">
+              <div class="callout-title">Мастер Атласа под задачу</div>
+              <ul class="mod-list">
+                <li><strong>Хильда (Hilda):</strong> база на омены/кости — <em>Ancient Inscriptions</em> (<code>+8%</code> эффекта табличек за каждый разный тип: <code>+24%</code> на 3, <code>+32%</code> на 4 в городах).</li>
+                <li><strong>Дориани (Doryani):</strong> синергия с 8-mod картами (<em>Evolutionary Pressure</em>), терраформинг в города (<em>Remnants of Greatness</em>), авто-<em>Irradiated</em> (<em>Disengaged Safeties</em>) или до 6 порталов (<em>Stitch the Flesh</em>).</li>
+                <li><strong>Джадо (Jado):</strong> фарм своих <code>2S/3S</code> баз (<em>Keen Appraisal</em> +50% Exceptional) и осквернённых карт (<em>Unexpected Missions</em>).</li>
+              </ul>
+            </div>
+
+            <div class="callout callout-gold" style="margin:0;">
+              <div class="callout-title">3–4 таблички (без % Quantity!)</div>
+              <ul class="mod-list">
+                <li><strong>Префиксы:</strong> <code>Rare Monsters 25–35%</code>, <code>Pack Size 5–7%</code>, <code>Rarity 8–12%</code> (общего <code>% Quantity</code> на табличках в 1.0 нет).</li>
+                <li><strong>3 слота (обычные биомы):</strong> <em>Ritual</em> (<strong>Freedom of Faith</strong> + суммарно <strong>&ge;56% скидки отсрочки</strong> = 0 дани на зонах 79+) + <em>Abyss</em> (<code>4 add. Abysses</code> / <code>Desecrated Currency</code>) + <em>Irradiated</em> (+1 lvl монстров).</li>
+                <li><strong>4 слота (города):</strong> добавляем <em>Delirium</em> (под Хильдой пиковые <code>+32%</code> эффекта табличек).</li>
+              </ul>
+            </div>
+
+            <div class="callout" style="margin:0;">
+              <div class="callout-title">Альтернативный контур: Breach + Strongholds</div>
+              <ul class="mod-list">
+                <li><strong>Breach:</strong> ровный поток катализаторов (<em>Reaver 0.33d</em>, <em>Sibilant 0.15d</em>, <em>Flesh 0.105d</em>) и редкий дроп <em>Refined Necrotic (2.99d)</em>.</li>
+                <li><strong>Strongholds / Castles:</strong> <em>Forgemarks</em> и <em>Bloodvials</em> (<em>Eldra</em> под сапоги 35% MS; <em>Rithva</em> — сырьё под хай-энд кольца).</li>
+                <li>Отличная ротация для смены темпа без пересборки базового крафт-конвейера.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capital Allocation in % -->
+        <div class="paper-card" style="margin-bottom:14px;">
+          <div class="block-kicker">2. Универсальная раскладка капитала (тир 30–100 Div)</div>
+          <div class="priority-grid" style="margin-top:8px;">
+            <div class="entry-box">
+              <strong>~15% &mdash; Топливо для карт</strong>
+              Пул 20–30 карт T15/79+ (отсев опасных модов по regex) + 2–3 комплекта Rare табличек (<em>Ritual</em> + <em>Abyss</em> + <em>Irradiated</em> + <em>Freedom of Faith</em>).
+            </div>
+            <div class="entry-box" style="border-color:var(--emerald-border);background:var(--emerald-bg);">
+              <strong>~65% &mdash; Конвейер крафта</strong>
+              Ядро: <strong>2S Перчатки</strong> (круг 2.97d, в плюсе даже на обвале) + <strong>4B Сапоги</strong> (докрафт готовых префиксов строго <code>&le; 10–12d</code>) + оппортунистические ниши Дня 20+ (<em>Sapphire ES</em>, базы <code>ilvl 82</code>).
+            </div>
+            <div class="entry-box" style="border-color:var(--gold-border);background:var(--gold-bg);">
+              <strong>~20% &mdash; Ликвидный резерв</strong>
+              Строго в <code>Divine + Chaos</code> (не сливать в крафт). Нужен для выкупа дешёвых заготовок сапог и перезакупа карт при просадке продаж.
+            </div>
+          </div>
+          <p style="font-size:13px;color:var(--ink-muted);margin:10px 0 0;">
+            <strong>Порог перехода на хай-энд крафты (Solar Amulet ilvl 75 с 20 катализаторами и др.):</strong> от <strong>150+ Div</strong> (рекомендуемый банк для Solar Amulet — <code>115–184 Div</code>; до 100–150 Div риск просадки слишком велик).
+          </p>
+        </div>
+
+        <!-- Drop Decision Matrix -->
+        <div class="paper-card" style="margin-bottom:14px;">
+          <div class="block-kicker">3. Матрица: Выбил на карте &rarr; Оставить в крафт vs Продать сырьём (31.12.2026)</div>
+          <p style="font-size:13px;color:var(--ink-muted);margin:0 0 10px;">
+            Правило тира 30–100 Div: оставляй в крафт только сырьё, которое прокрутится за 24 часа; дорогие хай-энд расходники сразу переводи в <code>Div</code>.
+          </p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Группа дропа</th>
+                  <th>Оставить в крафт (сразу в дело)</th>
+                  <th>Продать сырьём (не морозить капитал)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Exceptional базы 2S/3S</strong><br /><span style="font-size:12px;color:var(--ink-muted);">ilvl 80–82+</span></td>
+                  <td><code>2S Massive/Vaal/Titan Mitts</code> (в конвейер перчаток); <code>3S Greatswords</code> / <code>2S Boots ilvl 82+</code> (прокрутить <em>Perfect Transmute/Aug</em> на T1).</td>
+                  <td>Прочие <code>2S/3S</code> базы (луки, арбалеты, жезлы) — продавать чистыми или как <em>Magic T1</em> заготовки.</td>
+                </tr>
+                <tr>
+                  <td><strong>Кости Бездны</strong></td>
+                  <td><code>Preserved Rib (0.011d)</code> (перчатки/сапоги), <code>Preserved Cranium</code> (если крутишь самоцветы).</td>
+                  <td><strong>Ancient Rib</strong>, <strong>Altered / Ancient Collarbone</strong> — сливать сразу (на конвейере хватает <em>Preserved Rib</em>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Фиолетовые омены</strong></td>
+                  <td><code>Dextral Crystallisation (0.32d)</code>, <code>Dextral / Sinistral Necromancy (0.28d)</code> — базовое топливо.</td>
+                  <td><strong>Omen of Light (22.95d)</strong>, <strong>Whittling</strong>, <strong>Abyssal Echoes</strong>, <code>Catalysing Exaltation (0.13d)</code> — сразу в Div!</td>
+                </tr>
+                <tr>
+                  <td><strong>Эссенции</strong></td>
+                  <td><strong>Essence of Horror (1.24d)</strong> — ключевое топливо перчаток и сапог (экономит спред биржи).</td>
+                  <td><code>Essence of the Breach (0.148d)</code> (до 150+ Div амулеты не крафтим), лишние <code>Essence of the Abyss (0.039d)</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Катализаторы</strong></td>
+                  <td><code>Refined Carapace</code> (только если апаешь <em>Sapphire</em> 17–18% ES в 20–21% ES).</td>
+                  <td><strong>Refined Necrotic (2.99d)</strong>, <strong>Reaver (0.33d)</strong>, <strong>Sibilant (0.15d)</strong>, <strong>Flesh (0.105d)</strong>, <code>Necrotic (0.038d)</code> — всё сразу в Div.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bloodvials</strong></td>
+                  <td><code>Bloodvial of Eldra</code> — только под бюджетные сапоги 35% MS (заменяет суффикс на <em>Bloodmarked</em> &rarr; Reforge в 1 из 3, не фрактурит).</td>
+                  <td><code>Blood Vial of Rithva</code> и лишние <code>Eldra</code> — продавать сырьём.</td>
+                </tr>
+                <tr>
+                  <td><strong>Fracturing / Forgemarks / Emotions</strong></td>
+                  <td>Ничего (вне базового конвейера тира 30–100 Div).</td>
+                  <td><strong>Fracturing Orb (3.62d)</strong>, <strong>Forgemarks</strong>, дорогие <strong>Liquid Emotions</strong> — мгновенная продажа в Div.</td>
+                </tr>
+                <tr>
+                  <td><strong>Уники</strong></td>
+                  <td>Дешёвые ликвидные уники под Vaal-флип (<em>Svalinn</em>, <em>The Hallowed Monarch</em> — сокеты добить ДО Vaal).</td>
+                  <td>Дорогие дропы (<em>Headhunter 298d</em>, <em>Pale Sovereign's Demand 39d</em> и т.д.) — сразу на трейд; чёрный список Vaal не ваалить.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Operational Loop & Stop Rules -->
+        <div class="entry-split">
+          <div class="paper-card">
+            <div class="block-kicker">4. Операционный цикл сессии</div>
+            <ol style="margin:6px 0 0 18px;padding:0;font-size:13.5px;display:grid;gap:6px;">
+              <li><strong>Батч 20–30 карт (45–60 мин):</strong> отсей опасные моды по regex, бегай пачку подряд (не выходи с карты ради мелочи), в Ритуале откладывай за 0 дани все фиолетовые омены, <code>Div</code>, <em>Fracturing Orb</em> и <em>Horror</em>.</li>
+              <li><strong>Конвейер в убежище (15–20 мин):</strong> разбери лут по матрице (лишнее сразу в Div), прокрути <strong>3–5 пар 2S перчаток</strong> и <strong>1–2 заготовки 4B сапог</strong> (<code>&le; 10 Div</code>, перед продажей вставь <em>Farrul's Rune of the Chase</em> под фильтр 40% MS).</li>
+              <li><strong>Слив середняков (5 мин):</strong> чекай цены через <em>Instant Buyout Only + Collapse Listings by Account</em>. Середняков выставляй на <strong>5–10% ниже пола рынка</strong> (не ушло за 24ч &rarr; ещё -10..15%); топы держи по рынку.</li>
+            </ol>
+          </div>
+
+          <div class="callout callout-crimson" style="margin:0;">
+            <div class="callout-title">5. Стоп-правила и анти-ловушки тира 30–100 Div</div>
+            <ul class="mod-list" style="margin-top:6px;">
+              <li><strong>Лимит неликвида:</strong> если более ~50% банка зависло в непроданных лотах или резерв упал ниже ~15% — <strong>СТОП крафта</strong>, бегай карты и распродавай склад.</li>
+              <li><strong>Потолок 4B сапог:</strong> заготовка дороже <strong>12 Div</strong> — не брать (BE база 12.63d).</li>
+              <li><strong>Перчатки 3/3 суффикса:</strong> стоп перед <em>Dextral Necromancy</em> (шанс 1/3 снести <em>Horror 1.24d</em>).</li>
+              <li><strong>Запреты патча 1.0.1.1:</strong> никаких <em>Liege/Sovereign</em> на броне; не жечь <em>Omen of Light (22.95d)</em> на конвейере; не заходить в <em>Solar Amulet</em> (20 катализаторов) до <strong>150+ Div</strong>; не делать основой кольца (<code>50.8%</code> брик) и не масштабировать 3-к-1 <em>Refined Catalysts</em> без ручного теста.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <!-- Section 4: Hideout Farming (3 Working Methods) -->
       <section class="section-block" aria-label="Hideout Farming">
         <div class="section-head">
@@ -402,9 +556,9 @@
               Себестоимость <strong>~4.5–6.5 Div</strong>, рынок <strong>12–18 Div</strong> (общие базы) и <strong>25–45 Div</strong> (<em>Fortress Sabatons</em>).
             </p>
             <ul class="mod-list" style="margin-top:8px;">
-              <li>Купи <code>2S ilvl 82+</code> с <em>Fractured Immune to Chill</em> (либо зафрактурь через <em>Bloodvial of Eldra</em>).</li>
+              <li>Купи <code>2S ilvl 82+</code> с <em>Fractured Immune to Chill</em>, либо примени <strong>Bloodvial of Eldra</strong>: он <strong>не фрактурит</strong> имеющийся мод, а <strong>заменяет выбранный суффикс</strong> на <code>Bloodmarked by Eldra</code>, который через <code>Reforge</code> превращается в 1 из 3 Bloodmarked-суффиксов (<code>Immune to Chill</code> / <code>Cannot be Frozen</code> / <code>Decompose</code>).</li>
               <li>Крути <code>35% MS</code> через 6-mod <em>Chaos / Greater Chaos</em> (~1.8–2.6 Div).</li>
-              <li>Добери <code>Life 100–139</code> через <em>Ancient Rib + Sinistral Necromancy</em> (66% шанс; <em>Omen of Light</em> не жги!).</li>
+              <li>Добери базовый префикс (<code>Life 100–139</code> / <code>ES</code> / <code>MS</code>) через <em>Ancient Rib + Sinistral Necromancy</em> из 3 вариантов (у ботинок 0 эксклюзивных Desecrated-префиксов; <em>Omen of Light 22.95d</em> не жги!).</li>
               <li>Вставь <em>Farrul's Rune of the Chase</em> (+5% MS) &rarr; попадают в фильтр <strong>40% MS</strong>!</li>
             </ul>
           </div>
