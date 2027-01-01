@@ -42,9 +42,20 @@ function normalizeQuery(value) {
 function matchesSearch(item, normalizedQuery) {
   if (!normalizedQuery) return true;
   const haystack = normalizeQuery(
-    `${item?.name ?? ""} ${item?.categoryLabel ?? ""} ${item?.category ?? ""} ${item?.baseItemTypeId ?? ""}`
+    `${item?.name ?? ""} ${item?.nameRu ?? ""} ${item?.categoryLabel ?? ""} ${item?.category ?? ""} ${item?.baseItemTypeId ?? ""}`
   );
   return haystack.includes(normalizedQuery);
+}
+
+/**
+ * Return clean Russian subtitle for an item, or "" if empty/missing or equal to EN name.
+ */
+export function getRuSubtitle(name, nameRu) {
+  const ru = String(nameRu ?? "").trim();
+  if (!ru) return "";
+  const en = String(name ?? "").trim();
+  if (en && ru.toLowerCase() === en.toLowerCase()) return "";
+  return ru;
 }
 
 /**
@@ -1612,5 +1623,154 @@ export function estimateOrderFillWindow(qty, unitsPerHour, shareRange = [0.08, 0
     maxMinutes,
     windowLabel,
     presets
+  };
+}
+
+function rateToPricePerUnit(rate, format) {
+  const r = Number(rate);
+  if (!Number.isFinite(r) || r <= 0) return NaN;
+  return format === "cur-per-item" ? 1 / r : r;
+}
+
+/**
+ * Resolve exact PoE 2 Currency Exchange Alt Ratio format for a given pricePerUnit and side:
+ * - Buy ("buy"): I WANT Item | I HAVE Currency -> 0 < p < 1 flips to "cur-per-item" (X : 1), else "item-per-cur" (1 : X).
+ * - Sell ("sell"): I WANT Currency | I HAVE Item -> p >= 1 flips to "item-per-cur" (X : 1), else "cur-per-item" (1 : X).
+ */
+export function resolveGameRatioFormat(pricePerUnit, side = "buy") {
+  const p = Number(pricePerUnit);
+  if (side === "sell") {
+    return Number.isFinite(p) && p >= 1 ? "item-per-cur" : "cur-per-item";
+  }
+  return Number.isFinite(p) && p > 0 && p < 1 ? "cur-per-item" : "item-per-cur";
+}
+
+/**
+ * Format a live mirror string matching the exact PoE 2 Alt Ratio column orientation.
+ */
+export function formatGameAltMirror(rateVal, format, side, currencyLabel) {
+  const r = formatRateInput(rateVal);
+  if (!r) return "";
+  const cur = String(currencyLabel || "").trim() || "вал";
+
+  if (side === "sell") {
+    if (format === "item-per-cur") {
+      return `${r} : 1 (${r} ${cur} за 1 шт)`;
+    }
+    return `1 : ${r} (1 ${cur} за ${r} шт)`;
+  }
+
+  if (format === "cur-per-item") {
+    return `${r} : 1 (${r} шт за 1 ${cur})`;
+  }
+  return `1 : ${r} (1 шт за ${r} ${cur})`;
+}
+
+/**
+ * Detect when the user likely typed an Alt Ratio value (> 1.05) into the inverted format
+ * by comparing deviation from VWAP in current vs opposite format.
+ */
+export function detectInvertedRatioHint(inputRate, currentFormat, vwapPricePerUnit, side, currencyLabel) {
+  const r = Number(inputRate);
+  const vwap = Number(vwapPricePerUnit);
+  if (!Number.isFinite(r) || r <= 1.05 || !Number.isFinite(vwap) || vwap <= 0) {
+    return { inverted: false };
+  }
+
+  const otherFormat = currentFormat === "item-per-cur" ? "cur-per-item" : "item-per-cur";
+  const pCurrent = rateToPricePerUnit(r, currentFormat);
+  const pOther = rateToPricePerUnit(r, otherFormat);
+  if (!Number.isFinite(pCurrent) || pCurrent <= 0 || !Number.isFinite(pOther) || pOther <= 0) {
+    return { inverted: false };
+  }
+
+  const devCurrent = Math.max(pCurrent / vwap, vwap / pCurrent);
+  const devOther = Math.max(pOther / vwap, vwap / pOther);
+
+  if (devCurrent >= 2.5 && devOther <= 1.8 && devCurrent >= devOther * 2) {
+    return {
+      inverted: true,
+      suggestedFormat: otherFormat,
+      suggestedMirror: formatGameAltMirror(r, otherFormat, side, currencyLabel),
+      currentPricePerUnit: pCurrent,
+      suggestedPricePerUnit: pOther
+    };
+  }
+
+  return { inverted: false };
+}
+
+/**
+ * Compute per-leg hourly & per-minute item turnovers, currency volumes, and bottleneck leg.
+ */
+export function computeLegTurnovers(item) {
+  const empty = {
+    buyUnitsPerHour: 0,
+    buyUnitsPerMin: 0,
+    buyCurrencyVol: 0,
+    buyCurrency: "",
+    sellUnitsPerHour: 0,
+    sellUnitsPerMin: 0,
+    sellCurrencyVol: 0,
+    sellCurrency: "",
+    bottleneckLeg: null
+  };
+  if (!item || typeof item !== "object") return empty;
+
+  let buyUnitsPerHour = 0;
+  let buyCurrencyVol = 0;
+  let buyCurrency = "";
+  let sellUnitsPerHour = 0;
+  let sellCurrencyVol = 0;
+  let sellCurrency = "";
+
+  if (Number.isFinite(item.buyVolPerHour) && Number.isFinite(item.sellVolPerHour)) {
+    const buyVol = Number(item.buyVolPerHour);
+    const buyPrice = Number(item.buyVwap);
+    const sellVol = Number(item.sellVolPerHour);
+    const sellPrice = Number(item.sellVwap);
+
+    buyCurrencyVol = buyVol > 0 ? buyVol : 0;
+    buyCurrency = String(item.buyCurrency || "");
+    buyUnitsPerHour = buyVol > 0 && buyPrice > 0 ? buyVol / buyPrice : 0;
+
+    sellCurrencyVol = sellVol > 0 ? sellVol : 0;
+    sellCurrency = String(item.sellCurrency || "");
+    sellUnitsPerHour = sellVol > 0 && sellPrice > 0 ? sellVol / sellPrice : 0;
+  } else {
+    const exVol = Number(item.exVolPerHour);
+    const exPrice = Number(item.exVwap);
+    const divVol = Number(item.divVolPerHour);
+    const divPrice = Number(item.divVwap);
+
+    buyCurrencyVol = exVol > 0 ? exVol : 0;
+    buyCurrency = exVol > 0 ? "Ex" : "";
+    buyUnitsPerHour = exVol > 0 && exPrice > 0 ? exVol / exPrice : 0;
+
+    sellCurrencyVol = divVol > 0 ? divVol : 0;
+    sellCurrency = divVol > 0 ? "Div" : "";
+    sellUnitsPerHour = divVol > 0 && divPrice > 0 ? divVol / divPrice : 0;
+  }
+
+  if (!Number.isFinite(buyUnitsPerHour) || buyUnitsPerHour < 0) buyUnitsPerHour = 0;
+  if (!Number.isFinite(sellUnitsPerHour) || sellUnitsPerHour < 0) sellUnitsPerHour = 0;
+
+  const buyUnitsPerMin = buyUnitsPerHour > 0 ? buyUnitsPerHour / 60 : 0;
+  const sellUnitsPerMin = sellUnitsPerHour > 0 ? sellUnitsPerHour / 60 : 0;
+  const bottleneckLeg =
+    buyUnitsPerHour > 0 && sellUnitsPerHour > 0
+      ? (buyUnitsPerHour <= sellUnitsPerHour ? "buy" : "sell")
+      : null;
+
+  return {
+    buyUnitsPerHour,
+    buyUnitsPerMin,
+    buyCurrencyVol,
+    buyCurrency,
+    sellUnitsPerHour,
+    sellUnitsPerMin,
+    sellCurrencyVol,
+    sellCurrency,
+    bottleneckLeg
   };
 }

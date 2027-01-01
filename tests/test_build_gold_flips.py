@@ -434,6 +434,31 @@ class TestValidationAndCLI(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(self.output_path.read_text(encoding="utf-8"), sentinel)
 
+    def test_name_ru_populated_and_validated(self) -> None:
+        markets = make_base_markets()
+        markets.append(make_market(GCP_ID, EX_ID, 20000, 60000))
+        markets.append(make_market(GCP_ID, DIV_ID, 20000, 300))
+        ru_map = {GCP_ID: "Призма камнереза"}
+        payload = build_gold_flips.build_payload(
+            markets=markets,
+            catalog=make_sample_catalog(),
+            hour_ts=1798790400,
+            generated_at_utc="2027-01-01T10:05:00Z",
+            fallback_used=False,
+            ru_names=ru_map,
+        )
+        self.assertEqual(payload["flips"][0]["nameRu"], "Призма камнереза")
+        self.assertEqual(payload["liquidExPairs"][0]["nameRu"], "Призма камнереза")
+        self.assertEqual(build_gold_flips.validate_payload(payload), [])
+
+        bad = json.loads(json.dumps(payload))
+        bad["flips"][0]["nameRu"] = 123
+        errors = build_gold_flips.validate_payload(bad)
+        self.assertTrue(any("nameRu" in e for e in errors), errors)
+
+        missing_path = self.root / "nonexistent-ru-names.json"
+        self.assertEqual(build_gold_flips.load_ru_names(missing_path), {})
+
 
 if __name__ == "__main__":
     unittest.main()

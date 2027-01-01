@@ -30,7 +30,12 @@ import {
   computeActualProfitFromRevenue,
   normalizePersistedBank,
   computeTurnoverPerMinute,
-  estimateOrderFillWindow
+  estimateOrderFillWindow,
+  resolveGameRatioFormat,
+  formatGameAltMirror,
+  detectInvertedRatioHint,
+  getRuSubtitle,
+  computeLegTurnovers
 } from "./flips-engine.js";
 
 const DATA_URL = "./data/gold-flips.json";
@@ -126,6 +131,7 @@ const state = {
   closingOrderId: null,
   calc: {
     name: "",
+    nameRu: "",
     iconUrl: FALLBACK_ICON_URL,
     route: "ex-to-div", // "chaos-to-div" | "div-to-chaos" | "ex-to-div" | "div-to-ex" | "in-pair"
     buyCurrency: "Ex",
@@ -137,6 +143,7 @@ const state = {
     unitsPerDiv: 70,
     narrowUnitsPerHour: 0,
     narrowDivPerHour: 0,
+    legTurnovers: null,
     mode: "cross", // "cross" | "inpair"
     wallMode: "front", // "front" | "in-wall"
     sellOverridePair: null, // explicit integer { want, have } when user clicks an alt pair
@@ -241,6 +248,31 @@ function makeRouteIconsSpan(buyCur, sellCur, cls = "flips-route-icons") {
   span.appendChild(arrow);
   span.appendChild(makeImg(currencyIconUrl(sellCur), sellCur));
   return span;
+}
+
+function makeRuSubEl(name, nameRu) {
+  const ru = getRuSubtitle(name, nameRu);
+  if (!ru) return null;
+  const el = document.createElement("div");
+  el.className = "flips-ru-sub";
+  el.textContent = ru;
+  return el;
+}
+
+function lookupKnownRuName(typedName) {
+  const q = String(typedName ?? "").trim().toLowerCase();
+  if (!q || !state.data) return "";
+  const pools = [
+    ...(Array.isArray(state.data.flips) ? state.data.flips : []),
+    ...(Array.isArray(state.data.liquidExPairs) ? state.data.liquidExPairs : [])
+  ];
+  for (const item of pools) {
+    if (!item) continue;
+    if (String(item.name ?? "").trim().toLowerCase() === q) {
+      return getRuSubtitle(item.name, item.nameRu);
+    }
+  }
+  return "";
 }
 
 function makeOrderRouteBadge(buyCur, sellCur) {
@@ -467,6 +499,9 @@ function renderAdvisor() {
     nameEl.title = item.name;
     titleWrap.appendChild(nameEl);
 
+    const ruEl = makeRuSubEl(item.name, item.nameRu);
+    if (ruEl) titleWrap.appendChild(ruEl);
+
     const roleRow = document.createElement("div");
     roleRow.className = "flips-slot-role";
     roleRow.appendChild(makeRouteIconsSpan(item.buyCurrency, item.sellCurrency));
@@ -615,6 +650,16 @@ function renderCurrencyPrep(prep, slotsCount) {
 
     itemEl.appendChild(itemHead);
 
+    if (action.conversionItem) {
+      const convRu = getRuSubtitle(action.conversionItem.name, action.conversionItem.nameRu);
+      if (convRu) {
+        const convRuEl = document.createElement("div");
+        convRuEl.className = "flips-ru-sub";
+        convRuEl.textContent = `${action.conversionItem.name} — ${convRu}`;
+        itemEl.appendChild(convRuEl);
+      }
+    }
+
     const pMain = document.createElement("div");
     pMain.className = "flips-prep-line";
     const mainTag = document.createElement("span");
@@ -716,6 +761,7 @@ function loadItemIntoCalculator(item, isInPairTab, presetUnits = null) {
 
   const iconUrl = safeIconUrl(item.iconUrl);
   const narrowUph = narrowUnitsPerHour(item);
+  const legTurnovers = computeLegTurnovers(item);
 
   if (isInPairTab) {
     const exVwap = Number(item.exVwap) || 0;
@@ -726,6 +772,7 @@ function loadItemIntoCalculator(item, isInPairTab, presetUnits = null) {
     state.calc = {
       ...state.calc,
       name: item.name || item.baseItemTypeId,
+      nameRu: getRuSubtitle(item.name || item.baseItemTypeId, item.nameRu),
       iconUrl,
       route: "in-pair",
       buyCurrency: "Ex",
@@ -737,10 +784,11 @@ function loadItemIntoCalculator(item, isInPairTab, presetUnits = null) {
       unitsPerDiv: Number(item.unitsPerDiv) || 0,
       narrowUnitsPerHour: narrowUph,
       narrowDivPerHour: Number(item.divVolPerHour) || 0,
+      legTurnovers,
       mode: "inpair",
       sellOverridePair: null,
-      buyFmt: "item-per-cur",
-      sellFmt: "item-per-cur"
+      buyFmt: resolveGameRatioFormat(exVwap, "buy"),
+      sellFmt: resolveGameRatioFormat(suggestedSellEx, "sell")
     };
   } else {
     const buyCur = item.buyCurrency || "Ex";
@@ -754,6 +802,7 @@ function loadItemIntoCalculator(item, isInPairTab, presetUnits = null) {
     state.calc = {
       ...state.calc,
       name: item.name || item.baseItemTypeId,
+      nameRu: getRuSubtitle(item.name || item.baseItemTypeId, item.nameRu),
       iconUrl,
       route,
       buyCurrency: buyCur,
@@ -765,10 +814,11 @@ function loadItemIntoCalculator(item, isInPairTab, presetUnits = null) {
       unitsPerDiv: Number(item.unitsPerDiv) || 0,
       narrowUnitsPerHour: narrowUph,
       narrowDivPerHour: Number(item.minLegDivEquiv) || 0,
+      legTurnovers,
       mode: route === "in-pair" ? "inpair" : "cross",
       sellOverridePair: null,
-      buyFmt: buyCur === "Div" ? "cur-per-item" : "item-per-cur",
-      sellFmt: sellCur === "Div" ? "cur-per-item" : "item-per-cur"
+      buyFmt: resolveGameRatioFormat(buyVwap, "buy"),
+      sellFmt: resolveGameRatioFormat(sellVwap, "sell")
     };
   }
 
@@ -839,34 +889,41 @@ function updateWallModeButtonsUI() {
   els.wallCardInwall?.classList.toggle("is-active", mode === "in-wall");
 }
 
+function shortRatioTag(format, side) {
+  if (side === "sell") {
+    return format === "item-per-cur" ? "X : 1" : "1 : X";
+  }
+  return format === "cur-per-item" ? "X : 1" : "1 : X";
+}
+
 function updateFormatButtonsUI() {
   const c = state.calc;
   const buyCur = c.buyCurrency;
   const sellCur = c.sellCurrency;
 
   if (els.buyFmtItemPerCur) {
-    els.buyFmtItemPerCur.textContent = `1 шт : X ${buyCur}`;
+    els.buyFmtItemPerCur.textContent = `1 : X (1 шт = X ${buyCur})`;
     els.buyFmtItemPerCur.classList.toggle("is-active", c.buyFmt === "item-per-cur");
   }
   if (els.buyFmtCurPerItem) {
-    els.buyFmtCurPerItem.textContent = `1 ${buyCur} : X шт`;
+    els.buyFmtCurPerItem.textContent = `X : 1 (X шт = 1 ${buyCur})`;
     els.buyFmtCurPerItem.classList.toggle("is-active", c.buyFmt === "cur-per-item");
   }
   if (els.calcBuyPriceLabel) {
-    const fmtTag = c.buyFmt === "cur-per-item" ? `1 ${buyCur} : X шт` : `1 шт : X ${buyCur}`;
+    const fmtTag = shortRatioTag(c.buyFmt, "buy");
     els.calcBuyPriceLabel.textContent = `Плотная стенка покупки (Competing · ${fmtTag})`;
   }
 
   if (els.sellFmtCurPerItem) {
-    els.sellFmtCurPerItem.textContent = `1 ${sellCur} : X шт`;
+    els.sellFmtCurPerItem.textContent = `1 : X (1 ${sellCur} = X шт)`;
     els.sellFmtCurPerItem.classList.toggle("is-active", c.sellFmt === "cur-per-item");
   }
   if (els.sellFmtItemPerCur) {
-    els.sellFmtItemPerCur.textContent = `1 шт : X ${sellCur}`;
+    els.sellFmtItemPerCur.textContent = `X : 1 (X ${sellCur} = 1 шт)`;
     els.sellFmtItemPerCur.classList.toggle("is-active", c.sellFmt === "item-per-cur");
   }
   if (els.calcSellPriceLabel) {
-    const fmtTag = c.sellFmt === "cur-per-item" ? `1 ${sellCur} : X шт` : `1 шт : X ${sellCur}`;
+    const fmtTag = shortRatioTag(c.sellFmt, "sell");
     els.calcSellPriceLabel.textContent = `Плотная стенка продажи (Competing · ${fmtTag})`;
   }
 
@@ -877,6 +934,104 @@ function updateFormatButtonsUI() {
   document.querySelectorAll(".flips-calc-route-btn").forEach((btn) => {
     btn.classList.toggle("is-active", btn.getAttribute("data-calc-route") === c.route);
   });
+}
+
+function updateVwapHintsUI() {
+  const c = state.calc;
+  const activeSellCurrency = c.mode === "inpair" ? c.buyCurrency : c.sellCurrency;
+
+  if (els.calcBuyHint) {
+    const vwapBuyRate = c.buyVwap > 0
+      ? (c.buyFmt === "cur-per-item" ? 1 / c.buyVwap : c.buyVwap)
+      : 0;
+    const vwapBuyDisp = vwapBuyRate > 0
+      ? formatGameAltMirror(vwapBuyRate, c.buyFmt, "buy", c.buyCurrency)
+      : "—";
+    els.calcBuyHint.textContent = `Стенка из Competing (Alt) · VWAP: ${vwapBuyDisp}`;
+  }
+  if (els.calcSellHint) {
+    const refVal = c.mode === "inpair" ? c.buyVwap : c.sellVwap;
+    const vwapSellRate = refVal > 0
+      ? (c.sellFmt === "cur-per-item" ? 1 / refVal : refVal)
+      : 0;
+    const vwapSellDisp = vwapSellRate > 0
+      ? formatGameAltMirror(vwapSellRate, c.sellFmt, "sell", activeSellCurrency)
+      : "—";
+    els.calcSellHint.textContent = `Стенка из Competing (Alt) · VWAP: ${vwapSellDisp}`;
+  }
+}
+
+function renderInvertHintBanner(container, side, rateVal, hint) {
+  if (!container) return;
+  container.textContent = "";
+  if (!hint || !hint.inverted) {
+    container.hidden = true;
+    return;
+  }
+
+  container.hidden = false;
+  const rateText = formatRateInput(rateVal);
+  const targetShort = shortRatioTag(hint.suggestedFormat, side);
+
+  const msg = document.createElement("span");
+  msg.className = "flips-invert-hint-text";
+  msg.textContent = `Похоже на перевёрнутый формат: для ${rateText} ближе к рынку «${targetShort}» → ${hint.suggestedMirror}`;
+  container.appendChild(msg);
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "flips-invert-hint-btn";
+  btn.textContent = `Переключить на «${targetShort}» (оставить ${rateText})`;
+  btn.addEventListener("click", () => {
+    if (side === "buy") {
+      state.calc.buyFmt = hint.suggestedFormat;
+      state.calc.sellOverridePair = null;
+      updateFormatButtonsUI();
+      updateVwapHintsUI();
+      syncBudgetFromUnits();
+      recalculateAndRenderKPIs();
+    } else {
+      state.calc.sellFmt = hint.suggestedFormat;
+      state.calc.sellOverridePair = null;
+      updateFormatButtonsUI();
+      updateVwapHintsUI();
+      recalculateAndRenderKPIs();
+    }
+  });
+  container.appendChild(btn);
+}
+
+function renderAltMirrorsAndInvertHints(buyWallRate, sellWallRate) {
+  const c = state.calc;
+
+  if (els.calcBuyMirror) {
+    const buyMirror = formatGameAltMirror(buyWallRate, c.buyFmt, "buy", c.buyCurrency);
+    if (buyMirror) {
+      els.calcBuyMirror.hidden = false;
+      els.calcBuyMirror.textContent = `Как в игре (Alt): ${buyMirror}`;
+    } else {
+      els.calcBuyMirror.hidden = true;
+      els.calcBuyMirror.textContent = "";
+    }
+  }
+
+  if (els.calcSellMirror) {
+    const sellMirror = formatGameAltMirror(sellWallRate, c.sellFmt, "sell", c.sellCurrency);
+    if (sellMirror) {
+      els.calcSellMirror.hidden = false;
+      els.calcSellMirror.textContent = `Как в игре (Alt): ${sellMirror}`;
+    } else {
+      els.calcSellMirror.hidden = true;
+      els.calcSellMirror.textContent = "";
+    }
+  }
+
+  const buyHint = detectInvertedRatioHint(buyWallRate, c.buyFmt, c.buyVwap, "buy", c.buyCurrency);
+  renderInvertHintBanner(els.calcBuyInvertHint, "buy", buyWallRate, buyHint);
+
+  const sellRefVwap = c.mode === "inpair" ? c.buyVwap : c.sellVwap;
+  const sellHint = detectInvertedRatioHint(sellWallRate, c.sellFmt, sellRefVwap, "sell", c.sellCurrency);
+  renderInvertHintBanner(els.calcSellInvertHint, "sell", sellWallRate, sellHint);
 }
 
 function syncCalculatorUI(resetInputs = false, presetUnits = null) {
@@ -893,6 +1048,11 @@ function syncCalculatorUI(resetInputs = false, presetUnits = null) {
   }
   if (els.calcName && els.calcName.value !== c.name) {
     els.calcName.value = c.name || "";
+  }
+  if (els.calcNameRu) {
+    const ruSub = getRuSubtitle(c.name, c.nameRu);
+    els.calcNameRu.textContent = ruSub;
+    els.calcNameRu.hidden = !ruSub;
   }
   if (els.calcCopyBtn) els.calcCopyBtn.hidden = !c.name;
 
@@ -921,20 +1081,7 @@ function syncCalculatorUI(resetInputs = false, presetUnits = null) {
     }
   }
 
-  // Hints with VWAP in current format
-  if (els.calcBuyHint) {
-    const vwapBuyDisp = c.buyVwap > 0
-      ? (c.buyFmt === "cur-per-item" ? `1 ${c.buyCurrency} : ${formatRateInput(1 / c.buyVwap)} шт` : `${formatRateInput(c.buyVwap)} ${c.buyCurrency}/шт`)
-      : "—";
-    els.calcBuyHint.textContent = `Введи стенку из Competing (Alt) · VWAP: ${vwapBuyDisp}`;
-  }
-  if (els.calcSellHint) {
-    const refVal = c.mode === "inpair" ? c.buyVwap : c.sellVwap;
-    const vwapSellDisp = refVal > 0
-      ? (c.sellFmt === "cur-per-item" ? `1 ${activeSellCurrency} : ${formatRateInput(1 / refVal)} шт` : `${formatRateInput(refVal)} ${activeSellCurrency}/шт`)
-      : "—";
-    els.calcSellHint.textContent = `Введи стенку из Competing (Alt) · VWAP: ${vwapSellDisp}`;
-  }
+  updateVwapHintsUI();
 
   recalculateAndRenderKPIs();
 }
@@ -965,6 +1112,8 @@ function recalculateAndRenderKPIs() {
   const sellWallRate = Number(els.calcSellPrice?.value);
   const unitsInput = Math.floor(Number(els.calcUnits?.value) || 0);
 
+  renderAltMirrorsAndInvertHints(buyWallRate, sellWallRate);
+
   // Market turnover (per hour + per minute), fill window, & share
   const upmInfo = computeTurnoverPerMinute(c.narrowUnitsPerHour);
   const fillInfo = estimateOrderFillWindow(unitsInput, c.narrowUnitsPerHour);
@@ -990,6 +1139,78 @@ function recalculateAndRenderKPIs() {
     } else {
       els.calcMarketFill.hidden = true;
       els.calcMarketFill.textContent = "";
+    }
+  }
+  if (els.calcMarketLegs) {
+    els.calcMarketLegs.textContent = "";
+    const leg = c.legTurnovers;
+    const hasBuy = leg && leg.buyUnitsPerHour > 0;
+    const hasSell = leg && leg.sellUnitsPerHour > 0;
+
+    if (c.mode === "inpair" && hasBuy && (!leg.buyCurrency || leg.buyCurrency === c.buyCurrency)) {
+      els.calcMarketLegs.hidden = false;
+      const row = document.createElement("div");
+      row.className = "flips-market-leg-row";
+      const lbl = document.createElement("strong");
+      lbl.textContent = `Оборот пары (${c.buyCurrency}):`;
+      row.appendChild(lbl);
+      const buyUpmLabel = computeTurnoverPerMinute(leg.buyUnitsPerHour).label;
+      row.appendChild(
+        document.createTextNode(
+          ` ${fmtVol(leg.buyUnitsPerHour)} шт. предмета/ч (${buyUpmLabel}) · ${fmtVol(leg.buyCurrencyVol)} ${c.buyCurrency}/ч (покупка и продажа делят один стакан)`
+        )
+      );
+      els.calcMarketLegs.appendChild(row);
+    } else if (
+      c.mode !== "inpair" &&
+      (hasBuy || hasSell) &&
+      (!leg.buyCurrency || leg.buyCurrency === c.buyCurrency) &&
+      (!leg.sellCurrency || leg.sellCurrency === c.sellCurrency)
+    ) {
+      els.calcMarketLegs.hidden = false;
+      const appendLegRow = (labelText, unitsPerHour, curVol, curCode, isBottleneck) => {
+        const row = document.createElement("div");
+        row.className = `flips-market-leg-row${isBottleneck ? " is-bottleneck" : ""}`;
+        const lbl = document.createElement("strong");
+        lbl.textContent = labelText;
+        row.appendChild(lbl);
+        const upmLbl = computeTurnoverPerMinute(unitsPerHour).label;
+        row.appendChild(
+          document.createTextNode(
+            ` ${fmtVol(unitsPerHour)} шт. предмета/ч (${upmLbl}) · ${fmtVol(curVol)} ${curCode}/ч`
+          )
+        );
+        if (isBottleneck) {
+          const tag = document.createElement("span");
+          tag.className = "flips-leg-bottleneck";
+          tag.textContent = "Узкое место";
+          row.appendChild(tag);
+        }
+        els.calcMarketLegs.appendChild(row);
+      };
+
+      if (hasBuy) {
+        const buyCur = leg.buyCurrency || c.buyCurrency;
+        appendLegRow(
+          `Покупка (за ${buyCur}):`,
+          leg.buyUnitsPerHour,
+          leg.buyCurrencyVol,
+          buyCur,
+          leg.bottleneckLeg === "buy"
+        );
+      }
+      if (hasSell) {
+        const sellCur = leg.sellCurrency || c.sellCurrency;
+        appendLegRow(
+          `Продажа (за ${sellCur}):`,
+          leg.sellUnitsPerHour,
+          leg.sellCurrencyVol,
+          sellCur,
+          leg.bottleneckLeg === "sell"
+        );
+      }
+    } else {
+      els.calcMarketLegs.hidden = true;
     }
   }
   if (els.calcQtyPresets) {
@@ -1313,6 +1534,7 @@ function addCurrentPlanToOrders() {
   const newOrder = {
     id: `ord-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     name,
+    nameRu: getRuSubtitle(name, c.nameRu),
     iconUrl: safeIconUrl(c.iconUrl),
     buyCurrency: c.buyCurrency,
     sellCurrency: c.sellCurrency,
@@ -1379,11 +1601,19 @@ function renderOrders() {
     slot.appendChild(makeImg(ord.iconUrl, ord.name));
     top.appendChild(slot);
 
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "flips-order-title-wrap";
+
     const title = document.createElement("div");
     title.className = "flips-order-title";
     title.textContent = ord.name;
     title.title = ord.name;
-    top.appendChild(title);
+    titleWrap.appendChild(title);
+
+    const ordRuEl = makeRuSubEl(ord.name, ord.nameRu);
+    if (ordRuEl) titleWrap.appendChild(ordRuEl);
+
+    top.appendChild(titleWrap);
 
     top.appendChild(makeOrderRouteBadge(ord.buyCurrency, ord.sellCurrency));
 
@@ -1658,6 +1888,9 @@ function createIconCell(item, isInPair) {
   });
   nameRow.appendChild(copyBtn);
   textWrap.appendChild(nameRow);
+
+  const itemRuEl = makeRuSubEl(item.name || item.baseItemTypeId, item.nameRu);
+  if (itemRuEl) textWrap.appendChild(itemRuEl);
 
   // Route currency icons mini-strip
   const buyCur = isInPair ? "Ex" : (item.buyCurrency || "Ex");
@@ -2079,6 +2312,11 @@ function bindEvents() {
   // Editable item name in calculator header
   els.calcName?.addEventListener("input", () => {
     state.calc.name = els.calcName.value.trim();
+    state.calc.nameRu = lookupKnownRuName(state.calc.name);
+    if (els.calcNameRu) {
+      els.calcNameRu.textContent = state.calc.nameRu;
+      els.calcNameRu.hidden = !state.calc.nameRu;
+    }
     if (els.calcCopyBtn) els.calcCopyBtn.hidden = !state.calc.name;
   });
 
@@ -2242,11 +2480,13 @@ function cacheElements() {
   els.calculator = $("flips-calculator");
   els.calcIcon = $("calc-item-icon");
   els.calcName = $("calc-item-name");
+  els.calcNameRu = $("calc-item-name-ru");
   els.calcCopyBtn = $("calc-copy-btn");
   els.calcMeta = $("calc-item-meta");
   els.calcMarketTurnover = $("calc-market-turnover");
   els.calcMarketUpm = $("calc-market-upm");
   els.calcMarketFill = $("calc-market-fill");
+  els.calcMarketLegs = $("calc-market-legs");
   els.calcQtyPresets = $("calc-qty-presets");
   els.calcMarketShareBadge = $("calc-market-share-badge");
 
@@ -2271,6 +2511,8 @@ function cacheElements() {
   els.calcBuyPrice = $("calc-buy-price");
   els.calcBuyBumpBtn = $("calc-buy-bump-btn");
   els.calcBuyHint = $("calc-buy-hint");
+  els.calcBuyMirror = $("calc-buy-mirror");
+  els.calcBuyInvertHint = $("calc-buy-invert-hint");
   els.calcUnits = $("calc-units");
   els.calcBudget = $("calc-budget");
   els.calcBudgetUnit = $("calc-budget-unit");
@@ -2278,6 +2520,8 @@ function cacheElements() {
   els.calcBreakevenText = $("calc-breakeven-text");
   els.calcSellPrice = $("calc-sell-price");
   els.calcSellHint = $("calc-sell-hint");
+  els.calcSellMirror = $("calc-sell-mirror");
+  els.calcSellInvertHint = $("calc-sell-invert-hint");
   els.calcSellWholeText = $("calc-sell-whole-text");
   els.calcSellAltPairs = $("calc-sell-alt-pairs");
 

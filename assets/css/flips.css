@@ -132,6 +132,21 @@
   gap: 5px;
 }
 
+/* Russian item subtitle under English name */
+.flips-ru-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  line-height: 1.25;
+  margin-top: 2px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.flips-ru-sub[hidden] {
+  display: none;
+}
+
 /* Shared Section Headers */
 .flips-section-head {
   display: flex;
@@ -970,10 +985,8 @@
 /* Turnover & Market Share Bar */
 .flips-market-bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 10px;
+  flex-direction: column;
+  gap: 6px;
   padding: 7px 11px;
   border-radius: 8px;
   background: rgba(255, 253, 247, 0.85);
@@ -984,6 +997,15 @@
   min-width: 0;
 }
 
+.flips-market-bar-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
 .flips-market-bar-left {
   display: flex;
   flex-wrap: wrap;
@@ -991,6 +1013,59 @@
   gap: 4px 10px;
   min-width: 0;
   flex: 1 1 220px;
+}
+
+.flips-market-legs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-ink);
+  min-width: 0;
+}
+
+.flips-market-legs[hidden] {
+  display: none;
+}
+
+.flips-market-leg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(246, 237, 217, 0.52);
+  border: 1px solid rgba(92, 65, 42, 0.24);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.3;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.flips-market-leg-row strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.flips-market-leg-row.is-bottleneck {
+  background: rgba(212, 163, 79, 0.16);
+  border-color: rgba(125, 76, 8, 0.45);
+}
+
+.flips-leg-bottleneck {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #23170f;
+  color: #f6e4bc;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .flips-market-upm {
@@ -1073,11 +1148,14 @@
 
 .flips-fmt-toggle {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 3px;
   padding: 2px;
   border-radius: 7px;
   background: rgba(92, 65, 42, 0.14);
   border: 1px solid var(--border-ink);
+  max-width: 100%;
+  min-width: 0;
 }
 
 .flips-fmt-btn {
@@ -1092,10 +1170,20 @@
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .flips-fmt-btn:hover {
   background: rgba(255, 250, 238, 0.7);
+  color: var(--ink);
+}
+
+.flips-fmt-btn:focus-visible {
+  outline: 2px solid #7d4c08;
+  outline-offset: 1px;
 }
 
 .flips-fmt-btn.is-active {
@@ -1138,6 +1226,91 @@
   font-size: 11px;
   color: var(--ink-muted);
   margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+/* Live PoE 2 Alt Ratio Mirror */
+.flips-alt-mirror {
+  margin-top: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(212, 163, 79, 0.16);
+  border: 1px solid rgba(125, 76, 8, 0.36);
+  color: #23170f;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.flips-alt-mirror[hidden] {
+  display: none;
+}
+
+/* Inverted Ratio Warning Banner */
+.flips-invert-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-top: 6px;
+  margin-bottom: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(217, 155, 22, 0.18);
+  border: 1.5px solid #b07616;
+  color: #3a2305;
+  font-size: 12px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.flips-invert-hint[hidden] {
+  display: none;
+}
+
+.flips-invert-hint-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.flips-invert-hint-btn {
+  appearance: none;
+  border: 1px solid #7d4c08;
+  border-radius: 6px;
+  background: #23170f;
+  color: #f6e4bc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  min-height: 30px;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.flips-invert-hint-btn:hover {
+  background: #3a2517;
+  border-color: var(--brass-bright);
+  color: #fff8e8;
+}
+
+.flips-invert-hint-btn:active {
+  transform: translateY(1px);
+}
+
+.flips-invert-hint-btn:focus-visible {
+  outline: 2px solid #7d4c08;
+  outline-offset: 2px;
 }
 
 .flips-whole-pair-col {
@@ -1377,9 +1550,12 @@
   gap: 8px;
 }
 
-.flips-order-title {
+.flips-order-title-wrap {
   flex: 1;
   min-width: 0;
+}
+
+.flips-order-title {
   font-weight: 700;
   font-size: 13px;
   color: var(--ink);
@@ -1929,9 +2105,20 @@
   .flips-pair-pill,
   .flips-alt-pair-btn,
   .flips-qty-preset-btn,
-  .flips-market-bar-left {
+  .flips-market-bar-left,
+  .flips-alt-mirror,
+  .flips-invert-hint {
     overflow-wrap: anywhere;
     max-width: 100%;
+  }
+  .flips-fmt-toggle {
+    width: 100%;
+  }
+  .flips-fmt-btn {
+    flex: 1 1 140px;
+  }
+  .flips-invert-hint-btn {
+    width: 100%;
   }
 }
 

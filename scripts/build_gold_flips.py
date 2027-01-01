@@ -30,6 +30,7 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_PATH = PROJECT_ROOT / "data" / "gold-flips.json"
 DEFAULT_CATALOG_PATH = PROJECT_ROOT / "data" / "exchange-catalog.json"
+DEFAULT_RU_NAMES_PATH = PROJECT_ROOT / "data" / "exchange-ru-names.json"
 
 SCHEMA_VERSION = "1.0"
 LEAGUE_NAME = "Conquerors of Wraeclast"
@@ -315,6 +316,24 @@ def _format_utc_iso(ts: int) -> str:
     return dt.datetime.fromtimestamp(ts, tz=dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def load_ru_names(ru_names_path: Path | None = None) -> dict[str, str]:
+    """Load local static Russian item name dictionary (no network calls)."""
+    path = ru_names_path or DEFAULT_RU_NAMES_PATH
+    if not path.is_file():
+        return {}
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            return {}
+        return {
+            str(k): str(v).strip()
+            for k, v in loaded.items()
+            if isinstance(k, str) and isinstance(v, str)
+        }
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def build_payload(
     markets: list[dict[str, Any]],
     catalog: dict[str, dict[str, str]],
@@ -322,8 +341,10 @@ def build_payload(
     generated_at_utc: str | None = None,
     fallback_used: bool = False,
     league: str = LEAGUE_NAME,
+    ru_names: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Compute base rates, triangle spreads, flip routes, and liquidExPairs strictly via VWAP."""
+    ru_map = ru_names if isinstance(ru_names, dict) else {}
     league_markets = [
         m for m in markets if isinstance(m, dict) and m.get("league") == league
     ]
@@ -414,6 +435,7 @@ def build_payload(
         cat_entry = catalog.get(item_id)
         known_in_catalog = isinstance(cat_entry, dict) and _is_non_empty_str(cat_entry.get("name"))
         name = cat_entry["name"].strip() if known_in_catalog else item_id.rsplit("/", 1)[-1]
+        name_ru = ru_map.get(item_id, "")
         category = normalize_category(cat_entry.get("category") if known_in_catalog else None)
         category_label = CATEGORY_LABELS[category]
         icon_url = sanitize_icon_url(cat_entry.get("iconUrl") if known_in_catalog else "")
@@ -447,6 +469,7 @@ def build_payload(
                     "route": "ex-to-div",
                     "baseItemTypeId": item_id,
                     "name": name,
+                    "nameRu": name_ru,
                     "category": category,
                     "categoryLabel": category_label,
                     "iconUrl": icon_url,
@@ -474,6 +497,7 @@ def build_payload(
                     "route": "div-to-ex",
                     "baseItemTypeId": item_id,
                     "name": name,
+                    "nameRu": name_ru,
                     "category": category,
                     "categoryLabel": category_label,
                     "iconUrl": icon_url,
@@ -508,6 +532,7 @@ def build_payload(
                     "route": "chaos-to-div",
                     "baseItemTypeId": item_id,
                     "name": name,
+                    "nameRu": name_ru,
                     "category": category,
                     "categoryLabel": category_label,
                     "iconUrl": icon_url,
@@ -535,6 +560,7 @@ def build_payload(
                     "route": "div-to-chaos",
                     "baseItemTypeId": item_id,
                     "name": name,
+                    "nameRu": name_ru,
                     "category": category,
                     "categoryLabel": category_label,
                     "iconUrl": icon_url,
@@ -569,6 +595,7 @@ def build_payload(
             liquid_ex_candidates.append({
                 "baseItemTypeId": item_id,
                 "name": name,
+                "nameRu": name_ru,
                 "category": category,
                 "categoryLabel": category_label,
                 "iconUrl": icon_url,
@@ -716,6 +743,8 @@ def validate_payload(payload: Any) -> list[str]:
             for sf in ("baseItemTypeId", "name", "categoryLabel", "buyCurrency", "sellCurrency"):
                 if not _is_non_empty_str(fl.get(sf)):
                     errors.append(f"{ctx}.{sf}: must be a non-empty string")
+            if "nameRu" in fl and not isinstance(fl.get("nameRu"), str):
+                errors.append(f"{ctx}.nameRu: must be a string")
             if fl.get("category") not in VALID_CATEGORY_IDS:
                 errors.append(f"{ctx}.category: invalid {fl.get('category')!r}")
             icon_url = fl.get("iconUrl")
@@ -755,6 +784,8 @@ def validate_payload(payload: Any) -> list[str]:
             for sf in ("baseItemTypeId", "name", "categoryLabel"):
                 if not _is_non_empty_str(lp.get(sf)):
                     errors.append(f"{ctx}.{sf}: must be a non-empty string")
+            if "nameRu" in lp and not isinstance(lp.get("nameRu"), str):
+                errors.append(f"{ctx}.nameRu: must be a string")
             if lp.get("category") not in VALID_CATEGORY_IDS:
                 errors.append(f"{ctx}.category: invalid {lp.get('category')!r}")
             icon_url = lp.get("iconUrl")
@@ -786,16 +817,19 @@ def run_fetch(
     output_path: Path,
     catalog_path: Path,
     best_effort: bool = False,
+    ru_names_path: Path | None = None,
 ) -> int:
     """Fetch fresh data, validate, and atomically write gold-flips.json."""
     try:
         hour_ts, ggg_data = fetch_ggg_snapshot()
         catalog, fallback_used = load_or_fetch_catalog(catalog_path)
+        ru_names = load_ru_names(ru_names_path)
         payload = build_payload(
             markets=ggg_data["markets"],
             catalog=catalog,
             hour_ts=hour_ts,
             fallback_used=fallback_used,
+            ru_names=ru_names,
         )
         errors = validate_payload(payload)
         if errors:
@@ -881,10 +915,16 @@ def main(argv: list[str] | None = None) -> int:
         default=DEFAULT_CATALOG_PATH,
         help="Path to exchange-catalog.json cache (default: data/exchange-catalog.json).",
     )
+    parser.add_argument(
+        "--ru-names",
+        type=Path,
+        default=DEFAULT_RU_NAMES_PATH,
+        help="Path to local exchange-ru-names.json cache (default: data/exchange-ru-names.json).",
+    )
     args = parser.parse_args(argv)
 
     if args.fetch:
-        return run_fetch(args.output, args.catalog, best_effort=args.best_effort)
+        return run_fetch(args.output, args.catalog, best_effort=args.best_effort, ru_names_path=args.ru_names)
     return run_check(args.output)
 
 

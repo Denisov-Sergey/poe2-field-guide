@@ -349,6 +349,7 @@
                   />
                   <button id="calc-copy-btn" class="flips-copy-btn" type="button" title="Скопировать EN-название для поиска в игре" hidden>Копировать EN</button>
                 </div>
+                <div id="calc-item-name-ru" class="flips-ru-sub" hidden></div>
                 <div class="flips-calc-item-sub" id="calc-item-meta">
                   Кликни по слоту/таблице или впиши любой свой лот вручную и выбери маршрут ниже.
                 </div>
@@ -366,12 +367,15 @@
 
           <!-- Turnover & Market Share Bar -->
           <div class="flips-market-bar" id="calc-market-bar">
-            <div class="flips-market-bar-left num">
-              <span id="calc-market-turnover">Рынок: — шт/ч (— Div/ч)</span>
-              <span class="flips-market-upm" id="calc-market-upm" hidden>Оборот: — шт/мин</span>
-              <span class="flips-market-fill" id="calc-market-fill" hidden></span>
+            <div class="flips-market-bar-top">
+              <div class="flips-market-bar-left num">
+                <span id="calc-market-turnover">Рынок: — шт/ч (— Div/ч)</span>
+                <span class="flips-market-upm" id="calc-market-upm" hidden>Оборот: — шт/мин</span>
+                <span class="flips-market-fill" id="calc-market-fill" hidden></span>
+              </div>
+              <span class="badge num" id="calc-market-share-badge">Твоя партия: —% часа</span>
             </div>
-            <span class="badge num" id="calc-market-share-badge">Твоя партия: —% часа</span>
+            <div class="flips-market-legs num" id="calc-market-legs" hidden></div>
           </div>
 
           <!-- Dense Wall Position Switch (Front vs In-Wall) -->
@@ -388,8 +392,8 @@
             <div class="flips-step-head">
               <strong>Шаг 1 &middot; Покупка (<span id="calc-step1-cur-label">Ex</span> &rarr; предмет)</strong>
               <div class="flips-fmt-toggle" role="group" aria-label="Формат цены покупки">
-                <button id="buy-fmt-item-per-cur" class="flips-fmt-btn is-active" type="button" data-buy-fmt="item-per-cur">1 шт : X Ex</button>
-                <button id="buy-fmt-cur-per-item" class="flips-fmt-btn" type="button" data-buy-fmt="cur-per-item">1 Ex : X шт</button>
+                <button id="buy-fmt-item-per-cur" class="flips-fmt-btn is-active" type="button" data-buy-fmt="item-per-cur">1 : X (1 шт = X Ex)</button>
+                <button id="buy-fmt-cur-per-item" class="flips-fmt-btn" type="button" data-buy-fmt="cur-per-item">X : 1 (X шт = 1 Ex)</button>
               </div>
             </div>
 
@@ -401,6 +405,7 @@
                   <button id="calc-buy-bump-btn" class="btn btn-sm flips-bump-btn" type="button" title="Сдвинуть стенку покупки на +1%">+1%</button>
                 </div>
                 <div class="flips-field-hint num" id="calc-buy-hint">Введи цену плотной стенки из Competing &middot; VWAP: —</div>
+                <div class="flips-alt-mirror num" id="calc-buy-mirror" hidden></div>
               </div>
 
               <div>
@@ -417,6 +422,8 @@
                 <div class="flips-field-hint">Связано со штуками</div>
               </div>
             </div>
+
+            <div class="flips-invert-hint" id="calc-buy-invert-hint" role="alert" hidden></div>
 
             <div class="flips-qty-presets" id="calc-qty-presets" hidden></div>
 
@@ -437,8 +444,8 @@
             <div class="flips-step-head">
               <strong>Шаг 2 &middot; Продажа (предмет &rarr; <span id="calc-step2-cur-label">Div</span>)</strong>
               <div class="flips-fmt-toggle" role="group" aria-label="Формат цены продажи">
-                <button id="sell-fmt-cur-per-item" class="flips-fmt-btn is-active" type="button" data-sell-fmt="cur-per-item">1 Div : X шт</button>
-                <button id="sell-fmt-item-per-cur" class="flips-fmt-btn" type="button" data-sell-fmt="item-per-cur">1 шт : X Div</button>
+                <button id="sell-fmt-cur-per-item" class="flips-fmt-btn is-active" type="button" data-sell-fmt="cur-per-item">1 : X (1 Div = X шт)</button>
+                <button id="sell-fmt-item-per-cur" class="flips-fmt-btn" type="button" data-sell-fmt="item-per-cur">X : 1 (X Div = 1 шт)</button>
               </div>
             </div>
 
@@ -447,6 +454,7 @@
                 <label class="field-label" for="calc-sell-price" id="calc-sell-price-label">Плотная стенка продажи (Competing)</label>
                 <input id="calc-sell-price" class="field-input num" type="number" min="0" step="any" value="70" />
                 <div class="flips-field-hint num" id="calc-sell-hint">Введи цену плотной стенки из Competing &middot; VWAP: —</div>
+                <div class="flips-alt-mirror num" id="calc-sell-mirror" hidden></div>
               </div>
 
               <div class="flips-whole-pair-col">
@@ -457,6 +465,8 @@
                 <div class="flips-alt-pairs" id="calc-sell-alt-pairs"></div>
               </div>
             </div>
+
+            <div class="flips-invert-hint" id="calc-sell-invert-hint" role="alert" hidden></div>
           </div>
 
           <!-- Side-by-Side Comparison: Front vs In-Wall -->
@@ -619,12 +629,12 @@
         <!-- Filters -->
         <div class="flips-filters">
           <div>
-            <label class="field-label" for="flips-search">Поиск по названию (EN / категория)</label>
+            <label class="field-label" for="flips-search">Поиск по названию (EN / RU / категория)</label>
             <input
               id="flips-search"
               class="field-input"
               type="search"
-              placeholder="Например: Gemcutter, Omen, Essence, Catalyst..."
+              placeholder="Например: Omen, Адаптивный катализатор, Освящения, Rune..."
               autocomplete="off"
             />
           </div>

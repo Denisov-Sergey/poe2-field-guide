@@ -34,7 +34,12 @@ import {
   normalizePersistedBank,
   computeTurnoverPerMinute,
   estimateOrderFillWindow,
-  formatUtcHour
+  formatUtcHour,
+  resolveGameRatioFormat,
+  formatGameAltMirror,
+  detectInvertedRatioHint,
+  getRuSubtitle,
+  computeLegTurnovers
 } from "../assets/js/flips-engine.js";
 
 const RATES = {
@@ -1383,4 +1388,215 @@ test("formatUtcHour formats ISO UTC timestamp as DD.MM.YYYY · HH:MM UTC", () =>
   assert.equal(formatUtcHour("2026-12-31T08:05:00Z"), "31.12.2026 · 08:05 UTC");
   assert.equal(formatUtcHour(""), "");
   assert.equal(formatUtcHour("invalid-date"), "");
+});
+
+// =========================================================================
+// TDD: PoE 2 in-game Alt Ratio format auto-resolution, mirror & inversion guard
+// =========================================================================
+
+test("resolveGameRatioFormat matches PoE 2 Currency Exchange Ratio orientation for buy and sell", () => {
+  // Buy side (I WANT: Item | I HAVE: Currency)
+  assert.equal(resolveGameRatioFormat(12, "buy"), "item-per-cur");     // Omen of Sanctification: 1 : 12
+  assert.equal(resolveGameRatioFormat(1, "buy"), "item-per-cur");      // 1 : 1
+  assert.equal(resolveGameRatioFormat(0.53, "buy"), "cur-per-item");   // Adaptive Catalyst: 1.90 : 1
+  assert.equal(resolveGameRatioFormat(0.025, "buy"), "cur-per-item");  // 40 : 1
+  assert.equal(resolveGameRatioFormat(0, "buy"), "item-per-cur");
+  assert.equal(resolveGameRatioFormat(-5, "buy"), "item-per-cur");
+  assert.equal(resolveGameRatioFormat(NaN, "buy"), "item-per-cur");
+
+  // Sell side (I WANT: Currency | I HAVE: Item)
+  assert.equal(resolveGameRatioFormat(0.042, "sell"), "cur-per-item"); // Adaptive Catalyst: 1 : 23.69
+  assert.equal(resolveGameRatioFormat(0.8, "sell"), "cur-per-item");   // Sanctification: 1 : 1.25
+  assert.equal(resolveGameRatioFormat(1.83, "sell"), "item-per-cur");  // Perfect Iron Rune: 1.83 : 1
+  assert.equal(resolveGameRatioFormat(10.5, "sell"), "item-per-cur");  // An Audience: 10.5 : 1
+  assert.equal(resolveGameRatioFormat(1, "sell"), "item-per-cur");     // 1 : 1
+  assert.equal(resolveGameRatioFormat(0, "sell"), "cur-per-item");
+  assert.equal(resolveGameRatioFormat(NaN, "sell"), "cur-per-item");
+});
+
+test("formatGameAltMirror mirrors the exact PoE 2 Alt Ratio column for all 4 combinations", () => {
+  assert.equal(
+    formatGameAltMirror(12, "item-per-cur", "buy", "Chaos"),
+    "1 : 12 (1 шт за 12 Chaos)"
+  );
+  assert.equal(
+    formatGameAltMirror(1.9, "cur-per-item", "buy", "Chaos"),
+    "1.9 : 1 (1.9 шт за 1 Chaos)"
+  );
+  assert.equal(
+    formatGameAltMirror(23.69, "cur-per-item", "sell", "Div"),
+    "1 : 23.69 (1 Div за 23.69 шт)"
+  );
+  assert.equal(
+    formatGameAltMirror(1.83, "item-per-cur", "sell", "Div"),
+    "1.83 : 1 (1.83 Div за 1 шт)"
+  );
+  assert.equal(formatGameAltMirror(0, "item-per-cur", "buy", "Chaos"), "");
+  assert.equal(formatGameAltMirror(-3, "cur-per-item", "sell", "Div"), "");
+  assert.equal(formatGameAltMirror(NaN, "cur-per-item", "sell", "Div"), "");
+});
+
+test("detectInvertedRatioHint catches live Adaptive Catalyst buy inversion and verifies +29%+ profit after switching", () => {
+  const rates = { exPerDiv: 335, chaosPerDiv: 18.8, exPerChaos: 17.8 };
+
+  // User types 1.90 into wrong buy format ("item-per-cur") when VWAP is 0.53 Chaos
+  const inverted = detectInvertedRatioHint(1.9, "item-per-cur", 0.53, "buy", "Chaos");
+  assert.equal(inverted.inverted, true);
+  assert.equal(inverted.suggestedFormat, "cur-per-item");
+  assert.equal(inverted.suggestedMirror, "1.9 : 1 (1.9 шт за 1 Chaos)");
+  assert.ok(Math.abs(inverted.currentPricePerUnit - 1.9) < 1e-6);
+  assert.ok(Math.abs(inverted.suggestedPricePerUnit - (1 / 1.9)) < 1e-6);
+
+  // After switching format to "cur-per-item" (keeping 1.90 in the input): hint disappears
+  const fixed = detectInvertedRatioHint(1.9, "cur-per-item", 0.53, "buy", "Chaos");
+  assert.equal(fixed.inverted, false);
+
+  // Trade plan with fixed format (Adaptive Catalyst: buy 1.90:1 Chaos, sell 1:23.69 Div, 240 units)
+  const plan = calculateAltTradePlan({
+    units: 240,
+    buyWallRate: 1.9,
+    buyFmt: "cur-per-item",
+    sellWallRate: 23.69,
+    sellFmt: "cur-per-item",
+    buyCurrency: "Chaos",
+    sellCurrency: "Div",
+    mode: "front",
+    stepPct: 1.5,
+    rates
+  });
+  assert.equal(plan.valid, true);
+  assert.ok(plan.profitDiv > 0, `Expected positive profitDiv, got ${plan.profitDiv}`);
+  assert.ok(plan.roiPct >= 29, `Expected ROI >= 29%, got ${plan.roiPct}`);
+});
+
+test("detectInvertedRatioHint catches sell-side inversion and avoids false positives", () => {
+  // Perfect Iron Rune: sell VWAP 1.83 Div, entered 1.83 in wrong "cur-per-item" format
+  const sellInv = detectInvertedRatioHint(1.83, "cur-per-item", 1.83, "sell", "Div");
+  assert.equal(sellInv.inverted, true);
+  assert.equal(sellInv.suggestedFormat, "item-per-cur");
+  assert.equal(sellInv.suggestedMirror, "1.83 : 1 (1.83 Div за 1 шт)");
+
+  // Correct format -> not inverted
+  assert.equal(detectInvertedRatioHint(1.83, "item-per-cur", 1.83, "sell", "Div").inverted, false);
+
+  // inputRate <= 1.05 -> never triggers
+  assert.equal(detectInvertedRatioHint(1.0, "item-per-cur", 0.2, "buy", "Chaos").inverted, false);
+  assert.equal(detectInvertedRatioHint(0.53, "item-per-cur", 0.53, "buy", "Chaos").inverted, false);
+
+  // Normal market move close to VWAP -> not inverted
+  assert.equal(detectInvertedRatioHint(12.5, "item-per-cur", 12, "buy", "Chaos").inverted, false);
+
+  // Outlier far from VWAP in BOTH formats -> not inverted
+  assert.equal(detectInvertedRatioHint(50, "item-per-cur", 10, "buy", "Chaos").inverted, false);
+
+  // Missing / zero VWAP -> not inverted
+  assert.equal(detectInvertedRatioHint(1.9, "item-per-cur", 0, "buy", "Chaos").inverted, false);
+  assert.equal(detectInvertedRatioHint(1.9, "item-per-cur", NaN, "buy", "Chaos").inverted, false);
+});
+
+// =========================================================================
+// TDD: Russian item names (nameRu) — subtitle helper, Cyrillic search, orders
+// =========================================================================
+
+test("getRuSubtitle returns clean RU subtitle and hides empty or duplicate-of-EN values", () => {
+  assert.equal(getRuSubtitle("Adaptive Catalyst", "Адаптивный катализатор"), "Адаптивный катализатор");
+  assert.equal(getRuSubtitle("Omen of Sanctification", "  Предзнаменование освящения  "), "Предзнаменование освящения");
+  assert.equal(getRuSubtitle("Adaptive Catalyst", ""), "");
+  assert.equal(getRuSubtitle("Adaptive Catalyst", null), "");
+  assert.equal(getRuSubtitle("Adaptive Catalyst", "Adaptive Catalyst"), "");
+  assert.equal(getRuSubtitle("Adaptive Catalyst", "adaptive catalyst"), "");
+});
+
+test("filterFlips and filterLiquidPairs match item.nameRu case-insensitively with ё/е folding", () => {
+  const ruFlips = [
+    {
+      ...FIXTURE_FLIPS[0],
+      id: "chaos-to-div:adaptive-catalyst",
+      route: "chaos-to-div",
+      baseItemTypeId: "adaptive-catalyst",
+      name: "Adaptive Catalyst",
+      nameRu: "Адаптивный катализатор"
+    },
+    {
+      ...FIXTURE_FLIPS[1],
+      id: "chaos-to-div:omen-of-sanctification",
+      route: "chaos-to-div",
+      baseItemTypeId: "omen-of-sanctification",
+      name: "Omen of Sanctification",
+      nameRu: "Предзнаменование освящения"
+    },
+    {
+      ...FIXTURE_FLIPS[2],
+      id: "chaos-to-div:uncut-skill-gem-20",
+      route: "chaos-to-div",
+      baseItemTypeId: "uncut-skill-gem-20",
+      name: "Uncut Skill Gem (Level 20)",
+      nameRu: "Неогранённый камень умений (Ур. 20)"
+    }
+  ];
+
+  assert.equal(filterFlips(ruFlips, { search: "Адаптивный катализатор" }).length, 1);
+  assert.equal(filterFlips(ruFlips, { search: "адаптивный" })[0].baseItemTypeId, "adaptive-catalyst");
+  assert.equal(filterFlips(ruFlips, { search: "освящения" })[0].baseItemTypeId, "omen-of-sanctification");
+  assert.equal(filterFlips(ruFlips, { search: "ОСВЯЩЕНИЯ" })[0].baseItemTypeId, "omen-of-sanctification");
+  assert.equal(filterFlips(ruFlips, { search: "Sanctification" })[0].baseItemTypeId, "omen-of-sanctification");
+  assert.equal(filterFlips(ruFlips, { search: "неограненный" })[0].baseItemTypeId, "uncut-skill-gem-20");
+
+  const ruPairs = [
+    {
+      ...FIXTURE_LIQUID_PAIRS[0],
+      name: "Omen of Sanctification",
+      nameRu: "Предзнаменование освящения"
+    }
+  ];
+  assert.equal(filterLiquidPairs(ruPairs, { search: "освящения" }).length, 1);
+  assert.equal(filterLiquidPairs(ruPairs, { search: "Адаптивный" }).length, 0);
+});
+
+test("addOrderToState preserves nameRu field on stored orders", () => {
+  const res = addOrderToState([], {
+    id: "ord-ru-1",
+    name: "Adaptive Catalyst",
+    nameRu: "Адаптивный катализатор",
+    status: "buying"
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.orders[0].name, "Adaptive Catalyst");
+  assert.equal(res.orders[0].nameRu, "Адаптивный катализатор");
+});
+
+test("computeLegTurnovers calculates both legs in item units & currencies and identifies bottleneckLeg", () => {
+  // Gemcutter's Prism: buy 59007 / 3.0781 = 19169.94/h, sell 278 / 0.01431 = 19426.97/h -> bottleneckLeg = "buy"
+  const gemLegs = computeLegTurnovers(FIXTURE_FLIPS[0]);
+  assert.equal(gemLegs.buyCurrency, "Ex");
+  assert.equal(gemLegs.sellCurrency, "Div");
+  assert.equal(gemLegs.buyCurrencyVol, 59007);
+  assert.equal(gemLegs.sellCurrencyVol, 278);
+  assert.ok(Math.abs(gemLegs.buyUnitsPerHour - 59007 / 3.0781) < 1e-2);
+  assert.ok(Math.abs(gemLegs.buyUnitsPerMin - (59007 / 3.0781) / 60) < 1e-3);
+  assert.ok(Math.abs(gemLegs.sellUnitsPerHour - 278 / 0.01431) < 1e-2);
+  assert.ok(Math.abs(gemLegs.sellUnitsPerMin - (278 / 0.01431) / 60) < 1e-3);
+  assert.equal(gemLegs.bottleneckLeg, "buy");
+
+  // Essence of Horror: buy 8500 / 20 = 425/h, sell 410 / 1.24 = 330.645/h -> bottleneckLeg = "sell"
+  const horrorLegs = computeLegTurnovers(FIXTURE_FLIPS[2]);
+  assert.equal(horrorLegs.buyCurrency, "Chaos");
+  assert.equal(horrorLegs.sellCurrency, "Div");
+  assert.ok(Math.abs(horrorLegs.buyUnitsPerHour - 425) < 1e-6);
+  assert.ok(Math.abs(horrorLegs.sellUnitsPerHour - 410 / 1.24) < 1e-2);
+  assert.equal(horrorLegs.bottleneckLeg, "sell");
+
+  // Liquid Ex pair shape
+  const pairLegs = computeLegTurnovers(FIXTURE_LIQUID_PAIRS[0]);
+  assert.equal(pairLegs.buyCurrency, "Ex");
+  assert.equal(pairLegs.sellCurrency, "Div");
+  assert.equal(pairLegs.buyCurrencyVol, 59007);
+  assert.equal(pairLegs.sellCurrencyVol, 278);
+  assert.equal(pairLegs.bottleneckLeg, "buy");
+
+  // Null / invalid guard
+  const empty = computeLegTurnovers(null);
+  assert.equal(empty.buyUnitsPerHour, 0);
+  assert.equal(empty.sellUnitsPerHour, 0);
+  assert.equal(empty.bottleneckLeg, null);
 });
