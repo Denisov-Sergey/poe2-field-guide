@@ -247,8 +247,8 @@
 
     ctxEl.style.display = "block";
     ctxEl.innerHTML =
-      "<strong>Контекст калькулятора:</strong> для вкладки «" + tabLabel +
-      "» нет фиксированного пресета (там хай-энд / нишевой крафт без единой формулы круга). " +
+      "Для вкладки «" + tabLabel +
+      "» нет готового расчёта — там сложный или нишевой крафт без общей формулы. " +
       "Сейчас ниже открыт расчёт для <strong>«" + recipeName +
       "»</strong> — ты можешь переключить рецепт вручную в списке выше.";
   }
@@ -364,7 +364,7 @@
     }
 
     if (bankrollEl) bankrollEl.textContent = "~" + snap.recBank + " Div";
-    if (plossEl) plossEl.textContent = "риск минуса за 10: " + snap.pLoss10.toFixed(1) + "%";
+    if (plossEl) plossEl.textContent = "шанс уйти в минус за 10 попыток: " + snap.pLoss10.toFixed(1) + "%";
 
     // Render stacked outcome bar & legend
     const barEl = document.getElementById("ev-outcome-bar");

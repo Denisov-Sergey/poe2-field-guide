@@ -195,7 +195,7 @@
           "rarity": "rare",
           "name": "Brimstone Circle",
           "base": "Prismatic Ring",
-          "badge": "Тир A · Боевое",
+          "badge": "Тир A · На урон",
           "priceHint": "16–45 Div",
           "mods": [
             {
@@ -539,7 +539,7 @@
             {
               "tone": "good",
               "label": "Тир S",
-              "text": "Кольцо с 50%+ Rarity и живыми боевыми статами продаётся до 400d."
+              "text": "Кольцо с 50%+ Rarity и рабочими статами продаётся до 400d."
             },
             {
               "tone": "mid",

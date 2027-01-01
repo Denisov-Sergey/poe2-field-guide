@@ -90,7 +90,7 @@
         },
         {
           "key": "top",
-          "label": "Джекпот (BiS)",
+          "label": "Топ-ролл (BiS)",
           "kind": "top",
           "prob": 0.00874,
           "basePrice": 110.0
@@ -198,7 +198,7 @@
         },
         {
           "key": "top",
-          "label": "Джекпот (T1–T2 + Chaos)",
+          "label": "Топ-ролл (T1–T2 + Chaos)",
           "kind": "top",
           "prob": 0.01586,
           "basePrice": 45.0

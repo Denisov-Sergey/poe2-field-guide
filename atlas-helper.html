@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PoE 2 1.0 — Реальные деревья Атласа (интерактивный гайд)</title>
+  <title>PoE 2 1.0 — Деревья Атласа 1.0 (интерактивный гайд)</title>
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="PoE 2 1.0 — Реальные деревья Атласа (Atlas Helper)" />
+  <meta property="og:title" content="PoE 2 1.0 — Деревья Атласа 1.0 (Atlas Helper)" />
   <meta property="og:description" content="Интерактивная карта 4 деревьев Атласа PoE 2 1.0 (Ритуал, Глобальный, Делириум, Бездна) и панель Мастеров 4×3." />
   <meta property="og:image" content="https://denisov-sergey.github.io/poe2-field-guide/assets/art/header-vignette.jpg" />
   <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
@@ -132,7 +132,7 @@
     <header class="surface-card rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Path of Exile 2 (1.0) — Реальные деревья Атласа</h1>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">Path of Exile 2 (1.0) — Деревья Атласа 1.0</h1>
           <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full tier-badge-1">100% данные из игры 1.0</span>
         </div>
         <p class="text-xs text-muted mt-1">
@@ -141,7 +141,7 @@
       </div>
       <!-- Main navigation tabs -->
       <nav class="flex flex-wrap gap-1.5" role="tablist" aria-label="Разделы гайда">
-        <button type="button" class="btn-base btn-active" data-main-tab="trees" role="tab" aria-selected="true">1. Реальные деревья 1.0</button>
+        <button type="button" class="btn-base btn-active" data-main-tab="trees" role="tab" aria-selected="true">1. Деревья 1.0</button>
         <button type="button" class="btn-base" data-main-tab="guide" role="tab" aria-selected="false">2. Подробный гайд по шагам</button>
         <button type="button" class="btn-base" data-main-tab="tablets" role="tab" aria-selected="false">3. Таблички и калькулятор зоны</button>
         <button type="button" class="btn-base" data-main-tab="sources" role="tab" aria-selected="false">4. На основе чего выводы</button>
@@ -357,7 +357,7 @@
               <span class="text-xs font-bold px-2 py-0.5 rounded tier-badge-3">Шаг 4</span>
               <h3 class="text-sm font-bold">Делириум и Бездна — мультипликаторы лута в городах</h3>
             </div>
-            <p class="text-xs text-muted">Обе ветки идеально накладываются на City-карты с табличками:</p>
+            <p class="text-xs text-muted">Обе ветки хорошо подходят под городские карты (City) с табличками:</p>
             <ul class="text-xs space-y-1.5 list-disc list-inside">
               <li><b>Делириум:</b> сразу берите <b>Get out of my head!</b>, <b>These demons are all your own...</b>, <b>I know your childhood fears...</b> (+25% Liquid Emotions) и <b>Is this about me... or you?</b> (Simulacrum Splinters в картах 75+). Дальше — <b>The mirrors... the mirrors!</b> и <b>Recurring Nightmares</b>.</li>
               <li><b>Бездна (Abyss):</b> <b>From Below</b> (+1 яма) + <b>Sprawling Rupture</b> (+25% монстров) + <b>Unholy Influence</b> (+100% Abyssal-модов) + <b>Close to the Surface</b> (моды Waystone работают в Abyssal Depths). Во 2-й очереди связка <b>Balance of Power</b> + <b>Strange Aversions</b> (таргетинг Ulaman на Currency Chests!).</li>
@@ -501,7 +501,7 @@
               <li><b>Уточнение по 1.0:</b> <code>Ominous Portents</code> действительно удалён из дерева Ритуала в 1.0, а Мастера Атласа (Хильда, Дориани, Джадо — 3×12 талантов) вынесены в отдельную 4×3 панель (см. вкладку 6).</li>
               <li><b>Заменены на проверенные 1.0-узлы:</b> в Ритуале упор на <code>Tempting Offers</code>, <code>Magnanimous Offerings</code>, <code>Patient Devotion</code>, <code>Invigorated Sacrifices</code>, <code>Mysterious Rites</code>; в Глобальном Атласе — <code>Environment of the Exceptional</code>, <code>Divine Power</code>, <code>Patriarch's Power</code>, <code>Matriarch's Power</code>, <code>Civil Turmoil</code>.</li>
               <li><b>Добавлена точная русская локализация клиента</b> прямо из <code>data_ru.json</code> с кнопками копирования RU и EN названий для поиска в игре.</li>
-              <li><b>Проверена 100% связность:</b> каждый приоритетный нод найден по точному <code>nameEn</code> и имеет проверенный BFS-путь от корня своего дерева.</li>
+              <li><b>Все нужные ноды связаны со стартом:</b> каждый приоритетный нод найден по точному <code>nameEn</code> и имеет проверенный BFS-путь от корня своего дерева.</li>
             </ul>
           </div>
         </div>
@@ -533,7 +533,7 @@
 
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" class="btn-base btn-active" data-uniques-tier="all">Все цены</button>
-              <button type="button" class="btn-base" data-uniques-tier="jackpot" style="border-color: #eab308; color: #facc15;">Джекпоты 10+ Div (18)</button>
+              <button type="button" class="btn-base" data-uniques-tier="jackpot" style="border-color: #eab308; color: #facc15;">Топовые дропы 10+ Div (18)</button>
               <button type="button" class="btn-base" data-uniques-tier="mid">Средние 3–10 Div (23)</button>
               <button type="button" class="btn-base" data-uniques-tier="good">Хорошие 1–3 Div (58)</button>
               <button type="button" class="btn-base" data-uniques-tier="bread">Хлеб 10–25c / 0.4–1 Div (53)</button>
@@ -1288,7 +1288,7 @@
         reasonText.textContent = `Проходной узел на кратчайшем BFS-пути к нодам ${TIER_LABELS[node.pathTier]}.`;
       } else if (node.isStart) {
         reasonBox.classList.remove("hidden");
-        reasonText.textContent = "Точка входа в дерево. Отсюда автоматически рассчитаны кратчайшие связные пути ко всем приоритетным нодам.";
+        reasonText.textContent = "Стартовый узел. От него показан короткий путь к нужным нодам.";
       } else {
         reasonBox.classList.add("hidden");
       }

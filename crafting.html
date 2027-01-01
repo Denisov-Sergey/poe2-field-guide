@@ -7,7 +7,7 @@
   <meta name="description" content="7 направлений крафта Path of Exile 2 (1.0.1): перчатки Massive Mitts, ботинки Sandsworn Sandals, кольца Flesh x5, амулеты +4 Breach, 2H булава, хай-энд мета, ниши Дня 20+ (Самоцветы, Фокусы ilvl <= 35, Скипетры, Таблички) + EV-калькулятор." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Крафт 1.0.1 и живой EV-калькулятор — PoE 2 Field Guide" />
-  <meta property="og:description" content="Визуальные цепочки сфер, альтернативные базы, цели префиксов/суффиксов, деревья решений при фейле и интерактивный EV-калькулятор." />
+  <meta property="og:description" content="Визуальные цепочки сфер, альтернативные базы, цели префиксов/суффиксов, что делать при неудачном ролле и интерактивный EV-калькулятор." />
   <meta property="og:image" content="https://denisov-sergey.github.io/poe2-field-guide/assets/art/header-vignette.jpg" />
   <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
   <link rel="stylesheet" href="./assets/css/style.css" />
@@ -21,7 +21,7 @@
         </span>
         <span>
           <span class="brand-title">PoE 2 Field Guide</span>
-          <span class="brand-sub">Полевой дневник Wraeclast</span>
+          <span class="brand-sub">Справочник по PoE 2</span>
         </span>
       </a>
 
@@ -38,13 +38,7 @@
       </nav>
 
       <div class="header-controls">
-        <div class="league-select-wrap">
-          <label for="league-select">Лига:</label>
-          <select id="league-select" class="league-select" aria-label="Выбор лиги">
-            <option value="1.0" selected>1.0 Conquerors of Wraeclast</option>
-            <option value="future" disabled>1.1+ (архитектура готова)</option>
-          </select>
-        </div>
+        <span class="badge badge-gold" title="Патч 1.0.1 Conquerors of Wraeclast">1.0.1</span>
       </div>
     </div>
   </header>
@@ -54,7 +48,7 @@
       <header class="page-header">
         <div>
           <span class="wax-seal">1.0.1 &middot; FACT-CHECKED 31.12</span>
-          <h1>Крафт 1.0.1 — Боевые рецепты, Ниши Дня 20+ и EV-калькулятор</h1>
+          <h1>Крафт 1.0.1 — Рабочие рецепты, Ниши Дня 20+ и EV-калькулятор</h1>
           <p>
             Все 7 направлений проверены по <strong>beta.craftofexile.com (1.0.1.1)</strong>, live <em>poe2db.tw</em>,
             весам <em>PoB2 ModItem.lua / ModJewel.lua / ModVeiled.lua / Bases/mace.lua</em> и свежим ценам <code>poe.ninja (31.12.2026)</code>.
@@ -252,7 +246,7 @@
                 <div class="mod-col">
                   <div class="mod-col-head">Префиксы (урон и выживаемость)</div>
                   <ul class="mod-list">
-                    <li><strong>Джекпот:</strong> T1–T2 <code>+max Life (120–159)</code> + T1–T2 <code>Flat Phys</code> (или T1 <code>Flat Light/Cold</code>) + <code>%Armour/ES</code>.</li>
+                    <li><strong>Топ-прок:</strong> T1–T2 <code>+max Life (120–159)</code> + T1–T2 <code>Flat Phys</code> (или T1 <code>Flat Light/Cold</code>) + <code>%Armour/ES</code>.</li>
                     <li><strong>Рабочая альтернатива:</strong> 1 хороший <code>Life</code> + 1 любой флэт урона (Fire/Cold/Light) или <code>Mana Leech</code>.</li>
                     <li><strong>На слив:</strong> хотя бы <code>Life 80+</code> или один флэт + защита — в связке с <em>Horror + Chaos-гибрид</em> уходит за 4–7 Div.</li>
                   </ul>
@@ -261,7 +255,7 @@
                   <div class="mod-col-head">Суффиксы (главная цена вещи)</div>
                   <ul class="mod-list">
                     <li><strong>База конвейера:</strong> <code>+60% Socketed Effect</code> (<em>Horror</em>) + любой гибридный <code>Ele+Chaos Res</code> через <em>Dextral Necro + Preserved Rib</em> (до 82.1% в чистом 3/8 пуле, ~50–58% при примеси базовых модов).</li>
-                    <li><strong>Джекпот 3-й суффикс:</strong> <code>+2 Melee Skills</code> (0.585% на Greater Exalt) или <code>T1–T2 Attack Speed (12–16%)</code> (2.34%).</li>
+                    <li><strong>Топ-прок 3-й суффикс:</strong> <code>+2 Melee Skills</code> (0.585% на Greater Exalt) или <code>T1–T2 Attack Speed (12–16%)</code> (2.34%).</li>
                     <li><strong>Альтернатива:</strong> <code>T1–T2 Crit Damage / Accuracy / All Res / Attributes</code> (продаётся за 12–28 Div).</li>
                   </ul>
                 </div>
@@ -270,7 +264,7 @@
 
             <!-- Block 4: Decision Tree if Failed -->
             <div class="recipe-block recipe-block-full">
-              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <h3>4. Что делать, если НЕ прокнуло</h3>
               <div class="decision-grid">
                 <div class="decision-card is-stop">
                   <div class="decision-title">СТОП ДО Horror: префиксы вышли совсем пустыми</div>
@@ -282,7 +276,7 @@
                 </div>
                 <div class="decision-card is-salvage">
                   <div class="decision-title">3-й суффикс вышел мусором (67.6% попыток)</div>
-                  <strong>Сливай середняка за 4–7 Div!</strong> Именно эти середняки с <em>Horror + Chaos-гибридом</em> приносят <strong>63.7% всей выручки</strong> конвейера и окупают круги до джекпота.
+                  <strong>Сливай середняка за 4–7 Div!</strong> Именно эти середняки с <em>Horror + Chaos-гибридом</em> приносят <strong>63.7% всей выручки</strong> конвейера и окупают круги до редкого топ-ролла.
                 </div>
                 <div class="decision-card is-stop">
                   <div class="decision-title">СТОП: НИКОГДА не жги Omen of Light (22.95d) на конвейере</div>
@@ -428,7 +422,7 @@
             </div>
 
             <div class="recipe-block recipe-block-full">
-              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <h3>4. Что делать, если НЕ прокнуло</h3>
               <div class="decision-grid">
                 <div class="decision-card is-stop">
                   <div class="decision-title">СТОП на покупке базы: дороже 12 Div не брать!</div>
@@ -480,9 +474,9 @@
           </div>
 
           <div class="callout callout-crimson" style="margin-bottom:14px;">
-            <div class="callout-title">Предупреждение о высокой дисперсии: 50.8% бриков и зависимость от джекпота!</div>
+            <div class="callout-title">Предупреждение о высокой дисперсии: 50.8% бриков и зависимость от редкого топ-ролла!</div>
             <p style="font-size:13.5px;">
-              В этом рецепте <strong>50.8% попыток — полный брик (0d)</strong>, а <strong>без редкого 1.6% джекпота EV становится отрицательным (<code>-0.20d</code> за круг)</strong>.
+              В этом рецепте <strong>50.8% попыток — полный брик (0d)</strong>, а <strong>без редкого 1.6% топ-ролла EV становится отрицательным (<code>-0.20d</code> за круг)</strong>.
               При <code>P(loss@10) = 46.5%</code> почти каждая вторая короткая серия из 10 колец уходит в минус — не делай этот рецепт основой небольшого банкролла.
             </p>
           </div>
@@ -582,7 +576,7 @@
                 <div class="mod-col">
                   <div class="mod-col-head">Префиксы (флэты + Life)</div>
                   <ul class="mod-list">
-                    <li><strong>Джекпот:</strong> 2&times; T1–T2 <code>Flat Phys / Light / Cold</code> + T1–T2 <code>+max Life (100–139)</code>.</li>
+                    <li><strong>Топ-прок:</strong> 2&times; T1–T2 <code>Flat Phys / Light / Cold</code> + T1–T2 <code>+max Life (100–139)</code>.</li>
                     <li><strong>Альтернатива:</strong> <code>T1 Life</code> + 1 сильный флэт + <code>%Rarity</code> (на Gold Ring) или <code>Mana / Evasion</code>.</li>
                     <li><strong>Середняк:</strong> 1 флэт + Life или 2 флэта без Life (при хороших суффиксах уходит за ~3 Div).</li>
                   </ul>
@@ -591,14 +585,14 @@
                   <div class="mod-col-head">Суффиксы (резисты + Chaos)</div>
                   <ul class="mod-list">
                     <li><strong>Well of Souls с Sovereign:</strong> 1 слот Ulaman (~25% на <code>Lightning+Chaos Res</code>) + 2 общих слота = <strong>54.7%</strong> на любой Chaos-гибрид (против 51.6% без омена).</li>
-                    <li><strong>Джекпот:</strong> <code>Ele+Chaos Res</code> + 2&times; T1–T2 <code>Ele Res / All Res / Attributes / Cast Speed</code> (16–45+ Div).</li>
+                    <li><strong>Топ-прок:</strong> <code>Ele+Chaos Res</code> + 2&times; T1–T2 <code>Ele Res / All Res / Attributes / Cast Speed</code> (16–45+ Div).</li>
                   </ul>
                 </div>
               </div>
             </div>
 
             <div class="recipe-block recipe-block-full">
-              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <h3>4. Что делать, если НЕ прокнуло</h3>
               <div class="decision-grid">
                 <div class="decision-card is-stop">
                   <div class="decision-title">КРИТИЧЕСКИЙ СТОП: забыл Omen of Sinistral Exaltation!</div>
@@ -614,7 +608,7 @@
                 </div>
                 <div class="decision-card is-stop">
                   <div class="decision-title">Полный брик (50.8% попыток)</div>
-                  Не сжигай <em>Chaos / Annul / Whittling</em> в попытке «отбить» 2.50 Div. Фиксируй убыток и бери следующую базу — без 1.6% джекпота EV отрицательный (<code>-0.20d</code>), рецепт окупается только на длинной серии.
+                  Не сжигай <em>Chaos / Annul / Whittling</em> в попытке «отбить» 2.50 Div. Фиксируй убыток и бери следующую базу — без 1.6% топ-ролла EV отрицательный (<code>-0.20d</code>), рецепт окупается только на длинной серии.
                 </div>
               </div>
             </div>
@@ -713,7 +707,7 @@
             <div class="recipe-block">
               <h3>2. С чего начать + 2 лайфхака от @Unstoppablebtw</h3>
               <p style="font-size:13.5px;">
-                <strong>Почему ilvl 75 лучше ilvl 82:</strong> база <strong>ilvl 75</strong> математически чище (<code>40P / 68S</code> против <code>43P / 77S</code>) — шанс <code>+3 Skills</code> выше на <strong>25–48%</strong>, а <code>Spirit</code> — на 20%.
+                <strong>Почему ilvl 75 лучше ilvl 82:</strong> на базе <strong>ilvl 75</strong> меньше лишних модов (<code>40P / 68S</code> против <code>43P / 77S</code>) — шанс <code>+3 Skills</code> выше на <strong>25–48%</strong>, а <code>Spirit</code> — на 20%.
               </p>
               <div class="entry-split">
                 <div class="entry-box" style="border-color:var(--emerald-border);background:var(--emerald-bg);">
@@ -733,7 +727,7 @@
                 <div class="mod-col">
                   <div class="mod-col-head">Суффиксы (+3 &rarr; +4 строго по тегам, 20&times; кат.!)</div>
                   <ul class="mod-list">
-                    <li><strong>+4 Джекпот (40%):</strong> <code>+3 Melee</code> &rarr; <em>20&times; Reaver (6.52d)</em>; <code>+3 Spell</code> &rarr; <em>20&times; Sibilant (3.08d)</em> (48–72+ Div).</li>
+                    <li><strong>+4 Топ-прок (40%):</strong> <code>+3 Melee</code> &rarr; <em>20&times; Reaver (6.52d)</em>; <code>+3 Spell</code> &rarr; <em>20&times; Sibilant (3.08d)</em> (48–72+ Div).</li>
                     <li><strong>+4 Minion (20%):</strong> тег <code>minion</code> &rarr; <em>20&times; Necrotic (0.75d)</em> в <code>+4</code> (~38 Div).</li>
                     <li><strong>+3 Projectile (20%):</strong> нет тегов &rarr; <strong>остаётся +3</strong> (~36 Div, не трать Reaver!).</li>
                     <li><strong>+3 Trap (20%):</strong> нет тегов &rarr; продаём сырым (~16 Div).</li>
@@ -751,7 +745,7 @@
             </div>
 
             <div class="recipe-block recipe-block-full">
-              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <h3>4. Что делать, если НЕ прокнуло</h3>
               <div class="decision-grid">
                 <div class="decision-card is-stop">
                   <div class="decision-title">СТОП: НЕ используй Greater Chaos Orb!</div>
@@ -848,7 +842,7 @@
           </div>
 
           <div class="callout callout-gold" style="margin-bottom:14px;">
-            <div class="callout-title">3 золотых приёма от @xD1RESTx (работают и на 2H Булаве, и на 2H Мече!)</div>
+            <div class="callout-title">3 рабочих приёма от @xD1RESTx (работают и на 2H Булаве, и на 2H Мече!)</div>
             <ol style="margin:6px 0 0 18px;padding:0;font-size:13.5px;display:grid;gap:6px;">
               <li><strong>Ловля <code>T1 %Phys (170–179%)</code> на дешёвой синей базе <code>ilvl 82</code>:</strong> крути связку <em>Orb of Annulment (0.469d)</em> + <strong>Perfect Orb of Augmentation</strong> — в среднем <strong>~30 циклов</strong> вместо сжигания сотен Chaos!</li>
               <li><strong>Кэшбэк при промахе <code>Fracturing Orb (3.62d)</code> (3 из 4):</strong> если вместо <code>%Phys</code> зафрактурило <code>Attack Speed</code> — не выкидывай базу! Докинь <strong>Perfect Essence of Battle (<code>+3 Attack</code>) + Jawbone</strong> &rarr; продажа за <strong>45–135 Div</strong> окупает базу и попытки.</li>
@@ -901,7 +895,7 @@
             </div>
 
             <div class="recipe-block recipe-block-full">
-              <h3>4. Что делать, если НЕ прокнуло (дерево решений)</h3>
+              <h3>4. Что делать, если НЕ прокнуло</h3>
               <div class="decision-grid">
                 <div class="decision-card is-stop">
                   <div class="decision-title">СТОП: НЕ используй Perfect Exalt для Life Leech!</div>
@@ -993,7 +987,7 @@
               </div>
 
               <div class="callout callout-emerald" style="margin-top:12px;">
-                <div class="callout-title">Боевой 5-шаговый чеклист сборки Giant Maul (ilvl 82, 20% Q — БЕЗ 30%!)</div>
+                <div class="callout-title">Пошаговый чеклист сборки Giant Maul (ilvl 82, 20% Q — БЕЗ 30%!)</div>
                 <ol style="margin:6px 0 0 18px;padding:0;font-size:13.5px;display:grid;gap:5px;">
                   <li><strong>База:</strong> купи белую/синюю <code>Giant Maul ilvl 82</code> и подними качество до <strong>20% Q</strong> (пропусти охоту за 30% Q — экономишь сотни Div).</li>
                   <li><strong>Фрактура <code>T1 %Phys</code>:</strong> на синей базе крути <em>Annul (0.469d) + Perfect Aug</em> до <code>Merciless (170–179% Phys)</code> &rarr; <strong>Fracturing Orb (3.62d)</strong> (если зафрактурило <code>AS</code> — кэшбэк через <em>Perfect Essence of Battle + Jawbone</em>).</li>
@@ -1459,7 +1453,7 @@
           </div>
 
           <div>
-            <div class="block-kicker" style="margin-bottom:4px;">Распределение исходов круга (Брик / Середняк / Хорошие / Джекпот)</div>
+            <div class="block-kicker" style="margin-bottom:4px;">Распределение исходов круга (Брик / Середняк / Хорошие / Топ-прок)</div>
             <div id="ev-outcome-bar" class="outcome-bar" aria-label="Полоса вероятностей исходов"></div>
             <div id="ev-outcome-legend" class="outcome-legend"></div>
           </div>
@@ -1509,9 +1503,9 @@
       </section>
 
       <!-- ================= 5 DEADLY TRAPS OF 1.0.1 ================= -->
-      <section class="section-block" aria-label="5 смертельных ловушек патча 1.0.1">
+      <section class="section-block" aria-label="5 частых ошибок в патче 1.0.1">
         <div class="section-head">
-          <h2>5 смертельных ловушек патча 1.0.1</h2>
+          <h2>5 частых ошибок в патче 1.0.1</h2>
           <span class="section-sub">Проверено по live poe2db.tw + PoB2 Lua + poe.ninja (31.12.2026)</span>
         </div>
 

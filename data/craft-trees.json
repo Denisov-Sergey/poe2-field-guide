@@ -625,7 +625,7 @@
       "budgetLabel": "2.5 Div за круг",
       "status": "caution",
       "icon": "./assets/icons/prismatic-ring.png",
-      "summary": "Высокодисперсионный крафт колец через Flesh Catalyst и Omen of the Sovereign. Половина попыток уходит в брик, но редкий джекпот окупает серию.",
+      "summary": "Рискованный крафт колец через Flesh Catalyst и Omen of the Sovereign: половина попыток уходит в брик, но редкий топ-ролл окупает серию.",
       "searchTags": [
         "rings",
         "кольца",
@@ -705,7 +705,7 @@
           "outcomeTone": "neutral",
           "choices": [
             {
-              "label": "Джекпот (1.6%)",
+              "label": "Топ-ролл (1.6%)",
               "tone": "good",
               "nextStepId": "term-jackpot-ring",
               "extraCostDiv": 0
@@ -727,7 +727,7 @@
         {
           "id": "term-jackpot-ring",
           "kind": "terminal",
-          "title": "Джекпот: до 45 Div",
+          "title": "Топ-ролл: до 45 Div",
           "icon": "./assets/icons/divine.png",
           "instruction": "Редкий исход с вероятностью около 1.6%. Именно он вытягивает серию в плюс. Продавай без спешки после проверки аналогов на трейде.",
           "costDiv": 0,

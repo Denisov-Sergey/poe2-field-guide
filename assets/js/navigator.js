@@ -539,7 +539,7 @@ function renderModsBlockHtml(dossier) {
       ? `
         <div class="trap-banner">
           <div class="trap-head">
-            <span class="trap-title">Убрано в 1.0.1 и частые ловушки</span>
+            <span class="trap-title">Убрано в 1.0.1 и частые ошибки</span>
             <span class="badge badge-crimson num">${filteredTraps.length}</span>
           </div>
           <ul class="trap-list">
@@ -889,7 +889,7 @@ function renderDossierDetail() {
           <span class="section-num">2</span>
           <span>Что именно ловить и что ценится</span>
         </h3>
-        <span class="section-hint">EN первым для торговли + перевод RU и кнопка копирования</span>
+        <span class="section-hint">Сначала английское название для торговли, рядом перевод и копирование</span>
       </div>
       <div id="dos-mods-container">${renderModsBlockHtml(dossier)}</div>
     </section>
@@ -1120,7 +1120,7 @@ function renderCheatsheet() {
         ${
           hotBases.length > 0
             ? `
-            <h3>Горячие базы лиги (подбирать и чекать в первую очередь)</h3>
+            <h3>Востребованные базы лиги (проверять в первую очередь)</h3>
             <div class="cs-hotbases-grid">
               ${hotBases
                 .map(

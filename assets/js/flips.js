@@ -430,7 +430,7 @@ function renderAdvisor() {
     els.advisorSlotsGrid.textContent = "";
     const empty = document.createElement("div");
     empty.className = "flips-empty-card";
-    empty.textContent = "Нет данных снимка GGG CDN для построения стратегии.";
+    empty.textContent = "Нет данных GGG CDN, чтобы собрать список слотов.";
     els.advisorSlotsGrid.appendChild(empty);
     return;
   }
@@ -1646,7 +1646,7 @@ function renderOrders() {
     const l3 = document.createElement("div");
     const planSign = ord.plannedProfitDiv >= 0 ? "+" : "";
     l3.textContent = ord.status === "closed"
-      ? `Закрыто: фактический профит ${ord.actualProfitDiv >= 0 ? "+" : ""}${fmtNum(ord.actualProfitDiv, 2)} Div`
+      ? `Закрыто: фактическая прибыль ${ord.actualProfitDiv >= 0 ? "+" : ""}${fmtNum(ord.actualProfitDiv, 2)} Div`
       : `Цель: ${ord.targetText} (${planSign}${fmtNum(ord.plannedProfitDiv, 2)} Div)`;
     lines.appendChild(l3);
 

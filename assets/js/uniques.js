@@ -6,7 +6,7 @@
   let activeTier = "all";
 
   const TIER_LABELS = {
-    jackpot: { text: "Джекпот 10+ Div", cls: "badge-gold" },
+    jackpot: { text: "Топ 10+ Div", cls: "badge-gold" },
     mid: { text: "3–10 Div", cls: "badge-emerald" },
     good: { text: "1–3 Div", cls: "" },
     bread: { text: "0.4–1 Div", cls: "" }

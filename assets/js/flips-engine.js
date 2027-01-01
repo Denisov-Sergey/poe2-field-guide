@@ -471,7 +471,7 @@ export function computeMarketShare(units, narrowUnitsPerHr) {
   if (sharePct <= 20) {
     return { sharePct, tier: "medium", label: "средняя скорость" };
   }
-  return { sharePct, tier: "slow", label: "риск застрять — уменьши партию" };
+  return { sharePct, tier: "slow", label: "уйдёт медленно — лучше уменьшить партию" };
 }
 
 /**
@@ -696,7 +696,7 @@ export function computeCurrencyPrep(bank = {}, slots = [], flips = [], rates = {
         const estOutputAmount = (divToSpend + estBonusDiv) * chaosPerDiv;
         const overlapsWithGrid = slotBaseIds.has(lot.baseItemTypeId || lot.id);
         const overlapNote = overlapsWithGrid
-          ? "Сначала прогони Шаг 0, затем на оставшиеся Div запускай регулярные слоты ниже."
+          ? "Сначала сделай Шаг 0, потом на оставшиеся Div ставь обычные слоты ниже."
           : "";
 
         actions.push({
@@ -711,7 +711,7 @@ export function computeCurrencyPrep(bank = {}, slots = [], flips = [], rates = {
           spreadPct,
           overlapsWithGrid,
           overlapNote,
-          profitText: `Прогони ~${divToSpend.toFixed(1)} Div через ${lot.name} (Div → Chaos, конс. +${spreadPct.toFixed(1)}%) → получишь ~${Math.round(estOutputAmount)} Chaos (+${estBonusDiv.toFixed(1)} Div сверху).`,
+          profitText: `Обменяй ~${divToSpend.toFixed(1)} Div через ${lot.name} (Div → Chaos, конс. +${spreadPct.toFixed(1)}%) → получишь ~${Math.round(estOutputAmount)} Chaos (+${estBonusDiv.toFixed(1)} Div сверху).`,
           fastText: `Или прямой обмен ${budgetDiv.toFixed(1)} Div → ${Math.round(budgetDiv * chaosPerDiv)} Chaos на бирже (0% профита, но старт за 1 минуту).`
         });
       } else {
@@ -770,7 +770,7 @@ export function computeCurrencyPrep(bank = {}, slots = [], flips = [], rates = {
         const estOutputAmount = (divToSpend + estBonusDiv) * exPerDiv;
         const overlapsWithGrid = slotBaseIds.has(lot.baseItemTypeId || lot.id);
         const overlapNote = overlapsWithGrid
-          ? "Сначала прогони Шаг 0, затем на оставшиеся Div запускай регулярные слоты ниже."
+          ? "Сначала сделай Шаг 0, потом на оставшиеся Div ставь обычные слоты ниже."
           : "";
 
         actions.push({
@@ -785,7 +785,7 @@ export function computeCurrencyPrep(bank = {}, slots = [], flips = [], rates = {
           spreadPct,
           overlapsWithGrid,
           overlapNote,
-          profitText: `Прогони ~${divToSpend.toFixed(1)} Div через ${lot.name} (Div → Ex, конс. +${spreadPct.toFixed(1)}%) → получишь ~${Math.round(estOutputAmount)} Ex (+${estBonusDiv.toFixed(1)} Div сверху). Учти расход голды на получение Ex.`,
+          profitText: `Обменяй ~${divToSpend.toFixed(1)} Div через ${lot.name} (Div → Ex, конс. +${spreadPct.toFixed(1)}%) → получишь ~${Math.round(estOutputAmount)} Ex (+${estBonusDiv.toFixed(1)} Div сверху). Учти расход голды на получение Ex.`,
           fastText: `Или прямой обмен ${budgetDiv.toFixed(1)} Div → ${Math.round(budgetDiv * exPerDiv)} Ex на бирже (0% профита, расход голды на получение Ex).`
         });
       } else {
@@ -813,7 +813,7 @@ export function computeCurrencyPrep(bank = {}, slots = [], flips = [], rates = {
   if (deficitDiv > DEFICIT_THRESHOLD_DIV) {
     const text =
       haveDiv <= 0
-        ? "На руках 0 Div — сначала запусти слоты Chaos → Div на свои Хаосы; первые Div придут через 20–40 минут, после чего включи обратку Div → Chaos."
+        ? "На руках 0 Div — сначала запусти слоты Chaos → Div на свои Хаосы; первые Div придут через 20–40 минут, после чего открой обратный обмен Div → Chaos."
         : `На руках ${haveDiv.toFixed(1)} Div, а на все слоты нужно ~${needDiv.toFixed(1)} Div (не хватает ~${deficitDiv.toFixed(1)} Div) — сначала запусти слоты Chaos → Div, первые Div придут через 20–40 минут и закроют обратку Div → Chaos.`;
     actions.push({
       currency: "Div",
@@ -1018,19 +1018,19 @@ export function buildBankStrategy({
   };
 
   if (strategy === "save-gold") {
-    pushUnique(chaosToDiv, 4, slotBudgetChaos, "Ядро Chaos → Div");
-    pushUnique(sortedDivToChaos, 2, slotBudgetDiv, "Обратка Div → Chaos");
+    pushUnique(chaosToDiv, 4, slotBudgetChaos, "Основа Chaos → Div");
+    pushUnique(sortedDivToChaos, 2, slotBudgetDiv, "Обратный обмен Div → Chaos");
   } else if (strategy === "max-div") {
-    pushUnique(chaosToDiv, 2, slotBudgetChaos, "Ядро Chaos → Div");
-    pushUnique(sortedDivToChaos, 1, slotBudgetDiv, "Обратка Div → Chaos");
-    pushUnique(divToEx, 1, slotBudgetDiv, "Подпитка Div → Ex");
-    pushUnique(exToDiv, 3, slotBudgetDiv, "Разгон Ex → Div");
+    pushUnique(chaosToDiv, 2, slotBudgetChaos, "Основа Chaos → Div");
+    pushUnique(sortedDivToChaos, 1, slotBudgetDiv, "Обратный обмен Div → Chaos");
+    pushUnique(divToEx, 1, slotBudgetDiv, "Пополнение Ex (Div → Ex)");
+    pushUnique(exToDiv, 3, slotBudgetDiv, "Доп. обмен Ex → Div");
   } else {
     // balance
-    pushUnique(chaosToDiv, 3, slotBudgetChaos, "Ядро Chaos → Div");
-    pushUnique(sortedDivToChaos, 1, slotBudgetDiv, "Обратка Div → Chaos");
-    pushUnique(divToEx, 1, slotBudgetDiv, "Подпитка Div → Ex");
-    pushUnique(exToDiv, 2, slotBudgetDiv, "Малоголдовый Ex → Div");
+    pushUnique(chaosToDiv, 3, slotBudgetChaos, "Основа Chaos → Div");
+    pushUnique(sortedDivToChaos, 1, slotBudgetDiv, "Обратный обмен Div → Chaos");
+    pushUnique(divToEx, 1, slotBudgetDiv, "Пополнение Ex (Div → Ex)");
+    pushUnique(exToDiv, 2, slotBudgetDiv, "Экономный Ex → Div");
   }
 
   // Contour comparison (evaluated on comparable per-slot budget)
@@ -1047,7 +1047,7 @@ export function buildBankStrategy({
     verdict = {
       winner: "chaos",
       headline: "Работаем через Chaos ↔ Div",
-      detail: "В текущем снимке нет ликвидных Ex → Div связок — держи весь оборот в Chaos-контуре."
+      detail: "В текущем снимке нет ликвидных Ex → Div связок — держи весь оборот в паре Chaos ↔ Div."
     };
   } else {
     const limitPerDiv = summary.goldLimitPerDiv;
@@ -1068,20 +1068,20 @@ export function buildBankStrategy({
     if (exGoldCompetitive && exBetterYield) {
       verdict = {
         winner: "ex",
-        headline: `При ставке ${exGoldRate} голды/Ex выгоднее крутить Ex на полную!`,
-        detail: `Ex-контур даёт ~+${exContour.topDivPerHour.toFixed(1)} Div/ч (~${exGoldK ?? "—"}k голды/+1 Div) против Chaos ~+${chaosContour.topDivPerHour.toFixed(1)} Div/ч (~${chaosGoldK ?? "—"}k голды/+1 Div).`
+        headline: `При ставке ${exGoldRate} голды/Ex выгоднее делать упор на Ex`,
+        detail: `Обмен через Ex даёт ~+${exContour.topDivPerHour.toFixed(1)} Div/ч (~${exGoldK ?? "—"}k голды/+1 Div) против Chaos ~+${chaosContour.topDivPerHour.toFixed(1)} Div/ч (~${chaosGoldK ?? "—"}k голды/+1 Div).`
       };
     } else if (exMuchMoreGoldHeavy) {
       verdict = {
         winner: "chaos",
-        headline: `При ставке ${exGoldRate} голды/Ex выгоднее ядро на Chaos + лимит голды на Ex`,
-        detail: `Ex-контур сжигает ~${exGoldK ?? "—"}k голды/+1 Div против Chaos ~${chaosGoldK ?? "—"}k/+1 Div. Держи основу в Chaos ↔ Div.`
+        headline: `При ставке ${exGoldRate} голды/Ex выгоднее основа на Chaos и лимит голды на Ex`,
+        detail: `Обмен через Ex тратит ~${exGoldK ?? "—"}k голды/+1 Div против Chaos ~${chaosGoldK ?? "—"}k/+1 Div. Держи основу в Chaos ↔ Div.`
       };
     } else {
       verdict = {
         winner: "hybrid",
-        headline: `При ставке ${exGoldRate} голды/Ex оптимален гибрид Chaos + малоголдовый Ex`,
-        detail: `Chaos (~${chaosGoldK ?? "—"}k голды/+1 Div) и Ex (~${exGoldK ?? "—"}k голды/+1 Div) сопоставимы — комбинируй оба контура.`
+        headline: `При ставке ${exGoldRate} голды/Ex лучше совместить Chaos и экономный Ex`,
+        detail: `Chaos (~${chaosGoldK ?? "—"}k голды/+1 Div) и Ex (~${exGoldK ?? "—"}k голды/+1 Div) сопоставимы — используй обе пары.`
       };
     }
   }
@@ -1404,7 +1404,7 @@ export function compareWallStrategies(params = {}) {
   if (front.roiPct >= 8) {
     decision = {
       tone: "good",
-      text: "Ставь ПЕРЕД стенкой — зазор отличный, улетишь первым!"
+      text: "Ставь перед стенкой — хороший запас, ордер уйдёт первым"
     };
   } else if (front.roiPct >= 4) {
     decision = {
@@ -1414,12 +1414,12 @@ export function compareWallStrategies(params = {}) {
   } else if (inWall.roiPct >= 8) {
     decision = {
       tone: "wall",
-      text: "Перед стенкой тесно (<4%) — либо вставай В стенку и жди очередь, либо бери соседний лот"
+      text: "Перед стенкой мало запаса (<4%) — либо ставь в стенку и жди очередь, либо бери соседний лот"
     };
   } else {
     decision = {
       tone: "bad",
-      text: "Спред выжжен (<4% даже в стенке) — пропускай этот лот!"
+      text: "Спреда почти нет (<4% даже в стенке) — лучше пропустить этот лот"
     };
   }
 
