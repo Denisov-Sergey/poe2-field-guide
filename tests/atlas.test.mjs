@@ -9,6 +9,9 @@ import {
   findShortestPath,
   removeNodeKeepingConnected,
   getBuildProgressState,
+  normalizeBuildStages,
+  getBuildStageForStep,
+  applyBuildUpToStep,
   searchTreeNodes,
   normalizePersistedAtlasState
 } from "../assets/js/atlas-engine.js";
@@ -243,4 +246,118 @@ test("normalizePersistedAtlasState keeps valid nodes/choices, ensures startId, a
     assert.deepEqual(emptyNorm.allocatedByTree[tree.id], [tree.startId]);
   }
   assert.deepEqual(emptyNorm.choicesByNode, {});
+});
+
+test("normalizeBuildStages uses valid explicit build.stages and falls back cleanly when omitted", () => {
+  const explicitBuild = {
+    id: "explicit-3",
+    order: Array.from({ length: 36 }, (_, i) => `n${i + 1}`),
+    stages: [
+      { id: 1, label: "Этап 1 · Старт", shortLabel: "1-я очередь", fromStep: 1, uptoStep: 12, why: "Базовый темп" },
+      { id: 2, label: "Этап 2 · Разгон", shortLabel: "2-я очередь", fromStep: 13, uptoStep: 24, why: "Редкость и паки" },
+      { id: 3, label: "Этап 3 · Докачка до 100%", shortLabel: "Докачка", fromStep: 25, uptoStep: 36, why: "Остаток дерева" }
+    ]
+  };
+  const explicitStages = normalizeBuildStages(explicitBuild);
+  assert.equal(explicitStages.length, 3);
+  assert.deepEqual(explicitStages[0], {
+    id: 1,
+    label: "Этап 1 · Старт",
+    shortLabel: "1-я очередь",
+    fromStep: 1,
+    uptoStep: 12,
+    why: "Базовый темп"
+  });
+  assert.equal(explicitStages[2].uptoStep, 36);
+
+  // Fallback when stages omitted (order length > 3 -> 3 stages covering 1..order.length)
+  const fallbackBuild = {
+    id: "fallback-10",
+    order: Array.from({ length: 10 }, (_, i) => `n${i + 1}`)
+  };
+  const fbStages = normalizeBuildStages(fallbackBuild);
+  assert.equal(fbStages.length, 3);
+  assert.equal(fbStages[0].id, 1);
+  assert.equal(fbStages[0].fromStep, 1);
+  assert.equal(fbStages[1].id, 2);
+  assert.equal(fbStages[1].fromStep, fbStages[0].uptoStep + 1);
+  assert.equal(fbStages[2].id, 3);
+  assert.equal(fbStages[2].fromStep, fbStages[1].uptoStep + 1);
+  assert.equal(fbStages[2].uptoStep, 10);
+
+  // Short build (order.length <= 3 -> 1 stage)
+  const shortStages = normalizeBuildStages({ order: ["a", "b", "c"] });
+  assert.equal(shortStages.length, 1);
+  assert.equal(shortStages[0].id, 1);
+  assert.equal(shortStages[0].fromStep, 1);
+  assert.equal(shortStages[0].uptoStep, 3);
+
+  // Empty build
+  assert.deepEqual(normalizeBuildStages({ order: [] }), []);
+});
+
+test("getBuildStageForStep maps step numbers across all 3 stage boundaries and guards out-of-range", () => {
+  const build = {
+    id: "stage-bounds",
+    order: Array.from({ length: 36 }, (_, i) => `n${i + 1}`),
+    stages: [
+      { id: 1, label: "Этап 1 · Старт", shortLabel: "1-я очередь", fromStep: 1, uptoStep: 12, why: "Старт" },
+      { id: 2, label: "Этап 2 · Разгон", shortLabel: "2-я очередь", fromStep: 13, uptoStep: 24, why: "Разгон" },
+      { id: 3, label: "Этап 3 · Докачка до 100%", shortLabel: "Докачка", fromStep: 25, uptoStep: 36, why: "Докачка" }
+    ]
+  };
+
+  assert.equal(getBuildStageForStep(build, 1)?.id, 1);
+  assert.equal(getBuildStageForStep(build, 12)?.id, 1);
+  assert.equal(getBuildStageForStep(build, 13)?.id, 2);
+  assert.equal(getBuildStageForStep(build, 24)?.id, 2);
+  assert.equal(getBuildStageForStep(build, 25)?.id, 3);
+  assert.equal(getBuildStageForStep(build, 36)?.id, 3);
+
+  assert.equal(getBuildStageForStep(build, 0), null);
+  assert.equal(getBuildStageForStep(build, -3), null);
+  assert.equal(getBuildStageForStep(build, 37), null);
+  assert.equal(getBuildStageForStep(build, NaN), null);
+});
+
+test("applyBuildUpToStep applies partial stage or full 100% build and filters choices to allocated nodes only", () => {
+  const abyss = getTree("abyss");
+  const multiNodes = abyss.nodes.filter((n) => n.isMultiChoice);
+  assert.ok(multiNodes.length >= 2, "abyss must have at least 2 multi-choice nodes");
+
+  // Build a deterministic order containing all non-start nodes, putting first multi-node early and second late
+  const firstMulti = multiNodes[0];
+  const lastMulti = multiNodes[multiNodes.length - 1];
+  const middleNodes = abyss.nodes
+    .filter((n) => n.id !== abyss.startId && n.id !== firstMulti.id && n.id !== lastMulti.id)
+    .map((n) => n.id);
+  const fullOrder = [firstMulti.id, ...middleNodes, lastMulti.id];
+
+  const sampleBuild = {
+    id: "abyss-full-test",
+    tree: "abyss",
+    order: fullOrder,
+    choices: {
+      [firstMulti.id]: 1,
+      [lastMulti.id]: 2
+    }
+  };
+
+  // Partial application (Stage 1: first 5 steps -> includes firstMulti, excludes lastMulti)
+  const stage1 = applyBuildUpToStep(abyss, sampleBuild, 5);
+  assert.ok(stage1.allocated instanceof Set);
+  assert.ok(stage1.allocated.has(abyss.startId), "startId always included");
+  assert.ok(stage1.allocated.has(firstMulti.id), "early multi-choice node included");
+  assert.ok(!stage1.allocated.has(lastMulti.id), "late multi-choice node excluded in Stage 1");
+  assert.equal(stage1.allocated.size, 6); // startId + 5 nodes
+  assert.deepEqual(stage1.choices, { [firstMulti.id]: 1 });
+
+  // Full 100% application -> includes all nodes and both choices
+  const full = applyBuildUpToStep(abyss, sampleBuild, fullOrder.length);
+  assert.equal(full.allocated.size, abyss.nodes.length);
+  assert.ok(full.allocated.has(lastMulti.id));
+  assert.deepEqual(full.choices, {
+    [firstMulti.id]: 1,
+    [lastMulti.id]: 2
+  });
 });

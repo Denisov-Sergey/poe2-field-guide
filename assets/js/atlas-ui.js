@@ -4,6 +4,9 @@ import {
   findShortestPath,
   removeNodeKeepingConnected,
   getBuildProgressState,
+  normalizeBuildStages,
+  getBuildStageForStep,
+  applyBuildUpToStep,
   searchTreeNodes,
   normalizePersistedAtlasState
 } from "./atlas-engine.js";
@@ -12,10 +15,10 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const MASTERS_STORAGE_KEY = "poe2_fg_masters_v1";
 
 const NODE_VISUAL = {
-  keystone: { iconR: 46, frameSize: 114, badgeOffset: 44 },
-  notable: { iconR: 35, frameSize: 86, badgeOffset: 34 },
-  start: { iconR: 36, frameSize: 98, badgeOffset: 38 },
-  small: { iconR: 22, frameSize: 54, badgeOffset: 24 }
+  keystone: { iconR: 46, frameSize: 114, badgeOffset: 44, stepOffset: 63 },
+  notable: { iconR: 35, frameSize: 86, badgeOffset: 34, stepOffset: 53 },
+  start: { iconR: 36, frameSize: 98, badgeOffset: 38, stepOffset: 57 },
+  small: { iconR: 22, frameSize: 54, badgeOffset: 24, stepOffset: 42 }
 };
 
 const KIND_LABELS_RU = {
@@ -141,6 +144,7 @@ const state = {
   choicesByNode: {}, // { [nodeId]: 1..N }
   activeBuildId: null,
   buildStepCount: 0,
+  buildOutlineMode: "stages", // "stages" | "all"
   // Viewport state in SVG coordinate units
   viewBox: { x: 0, y: 0, w: 2000, h: 1600 },
   baseViewBox: { x: 0, y: 0, w: 2000, h: 1600 },
@@ -208,6 +212,28 @@ function persistMastersState() {
 }
 
 /* ---------- Viewport / Pan / Zoom ---------- */
+let cameraAnimFrameId = null;
+
+function cancelCameraAnimation() {
+  if (cameraAnimFrameId != null) {
+    window.cancelAnimationFrame(cameraAnimFrameId);
+    cameraAnimFrameId = null;
+  }
+}
+
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches);
+}
+
+function scrollInspectorToTop() {
+  const inspectorEl = document.getElementById("atlas-inspector");
+  if (!inspectorEl || inspectorEl.scrollTop <= 0) return;
+  inspectorEl.scrollTo({
+    top: 0,
+    behavior: prefersReducedMotion() ? "auto" : "smooth"
+  });
+}
+
 function applyViewBox() {
   const svg = document.getElementById("atlas-svg");
   if (!svg) return;
@@ -223,11 +249,13 @@ function applyViewBox() {
 
 function fitTreeToView(tree) {
   if (!tree?.bounds) return;
+  cancelCameraAnimation();
   const pad = 170;
+  const topPadExtra = 140;
   const minX = tree.bounds.minX - pad;
-  const minY = tree.bounds.minY - pad;
+  const minY = tree.bounds.minY - pad - topPadExtra;
   const w = Math.max(400, tree.bounds.maxX - tree.bounds.minX + pad * 2);
-  const h = Math.max(400, tree.bounds.maxY - tree.bounds.minY + pad * 2);
+  const h = Math.max(400, tree.bounds.maxY - tree.bounds.minY + pad * 2 + topPadExtra);
 
   state.baseViewBox = { x: minX, y: minY, w, h };
   state.viewBox = { x: minX, y: minY, w, h };
@@ -235,6 +263,7 @@ function fitTreeToView(tree) {
 }
 
 function zoomAtClientPoint(factor, clientX, clientY) {
+  cancelCameraAnimation();
   const svg = document.getElementById("atlas-svg");
   if (!svg) return;
   const rect = svg.getBoundingClientRect();
@@ -261,17 +290,56 @@ function centerOnNode(nodeId) {
   const node = nodesMap.get(nodeId);
   if (!node) return;
 
+  cancelCameraAnimation();
+
   // Ensure reasonable zoom when centering from a zoomed-out global tree
+  let targetW = state.viewBox.w;
+  let targetH = state.viewBox.h;
   const targetMaxW = Math.min(state.baseViewBox.w, 1650);
-  if (state.viewBox.w > targetMaxW) {
-    const ratio = targetMaxW / state.viewBox.w;
-    state.viewBox.w = targetMaxW;
-    state.viewBox.h *= ratio;
+  if (targetW > targetMaxW) {
+    const ratio = targetMaxW / targetW;
+    targetW = targetMaxW;
+    targetH *= ratio;
   }
 
-  state.viewBox.x = node.x - state.viewBox.w / 2;
-  state.viewBox.y = node.y - state.viewBox.h / 2;
-  applyViewBox();
+  const targetX = node.x - targetW / 2;
+  const targetY = node.y - targetH / 2;
+
+  if (prefersReducedMotion()) {
+    state.viewBox.x = targetX;
+    state.viewBox.y = targetY;
+    state.viewBox.w = targetW;
+    state.viewBox.h = targetH;
+    applyViewBox();
+    return;
+  }
+
+  const startX = state.viewBox.x;
+  const startY = state.viewBox.y;
+  const startW = state.viewBox.w;
+  const startH = state.viewBox.h;
+  const durationMs = 220;
+  const startTime = performance.now();
+
+  const tick = (now) => {
+    const elapsed = now - startTime;
+    const t = Math.min(1, elapsed / durationMs);
+    const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+
+    state.viewBox.x = startX + (targetX - startX) * eased;
+    state.viewBox.y = startY + (targetY - startY) * eased;
+    state.viewBox.w = startW + (targetW - startW) * eased;
+    state.viewBox.h = startH + (targetH - startH) * eased;
+    applyViewBox();
+
+    if (t < 1) {
+      cameraAnimFrameId = window.requestAnimationFrame(tick);
+    } else {
+      cameraAnimFrameId = null;
+    }
+  };
+
+  cameraAnimFrameId = window.requestAnimationFrame(tick);
 }
 
 function setupCanvasInteractions() {
@@ -299,6 +367,7 @@ function setupCanvasInteractions() {
 
   wrap.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
+    cancelCameraAnimation();
     dragging = true;
     moved = false;
     startClientX = e.clientX;
@@ -342,6 +411,7 @@ function setupCanvasInteractions() {
     "touchstart",
     (e) => {
       if (e.touches.length === 2) {
+        cancelCameraAnimation();
         dragging = false;
         pinchStartDist = Math.hypot(
           e.touches[0].clientX - e.touches[1].clientX,
@@ -459,18 +529,117 @@ function switchTab(tabId) {
   renderAllTreeUI();
 }
 
+const DIFFICULTY_LABELS_RU = {
+  easy: "Комфортная",
+  medium: "Средняя",
+  hard: "Высокая"
+};
+
+function getBuildDifficultyInfo(build) {
+  const rawLevel =
+    typeof build?.difficultyLevel === "string" ? build.difficultyLevel.trim().toLowerCase() : "";
+  const level = rawLevel === "easy" || rawLevel === "medium" || rawLevel === "hard" ? rawLevel : null;
+  const label =
+    typeof build?.difficulty === "string" && build.difficulty.trim()
+      ? build.difficulty.trim()
+      : level
+        ? DIFFICULTY_LABELS_RU[level]
+        : null;
+  const farmType =
+    typeof build?.farmType === "string" && build.farmType.trim() ? build.farmType.trim() : null;
+  const difficultyNote =
+    typeof build?.difficultyNote === "string" && build.difficultyNote.trim()
+      ? build.difficultyNote.trim()
+      : null;
+  return {
+    level: level || "medium",
+    hasDifficulty: Boolean(label),
+    label,
+    farmType,
+    difficultyNote
+  };
+}
+
+function clampStageId(stageObj) {
+  const id = Number(stageObj?.id);
+  if (id === 1 || id === 2 || id === 3) return id;
+  return id > 3 ? 3 : 1;
+}
+
+function findFirstKeyNodeInRange(build, nodesMap, fromStep, uptoStep) {
+  const order = Array.isArray(build?.order) ? build.order : [];
+  const startIdx = Math.max(0, fromStep - 1);
+  const endIdx = Math.min(order.length, uptoStep);
+  for (let i = startIdx; i < endIdx; i++) {
+    const id = String(order[i]);
+    const n = nodesMap.get(id);
+    if (n && (n.isMultiChoice || n.kind === "keystone" || n.kind === "notable")) {
+      return id;
+    }
+  }
+  return startIdx < endIdx ? String(order[startIdx]) : null;
+}
+
+function getBuildApplyInfo(tree, build, stepCount) {
+  const totalSteps = Array.isArray(build?.order) ? build.order.length : 0;
+  const clamped = Math.max(0, Math.min(stepCount, totalSteps));
+  const applied = applyBuildUpToStep(tree, build, clamped);
+  const points = Math.max(
+    0,
+    applied.allocated.size - (applied.allocated.has(tree.startId) ? 1 : 0)
+  );
+  const isFull = clamped >= totalSteps && totalSteps > 0;
+  const label = isFull
+    ? `Применить всё дерево (${points} очк.)`
+    : `Применить до шага ${clamped} (${points} очк.)`;
+  return { applied, points, isFull, clamped, totalSteps, label };
+}
+
+function renderCanvasLegend(hasActiveBuild, stages) {
+  const legendEl = document.getElementById("atlas-canvas-legend");
+  if (!legendEl) return;
+
+  const frag = document.createDocumentFragment();
+  const addLegendItem = (dotCls, labelText) => {
+    const item = el("span", "legend-item");
+    item.appendChild(el("i", `legend-dot ${dotCls}`));
+    item.appendChild(document.createTextNode(labelText));
+    frag.appendChild(item);
+  };
+
+  if (hasActiveBuild) {
+    const s1 = stages?.[0]?.shortLabel || "1-я очередь";
+    const s2 = stages?.[1]?.shortLabel || "2-я очередь";
+    const s3 = stages?.[2]?.shortLabel || "Докачка";
+    addLegendItem("is-stage-1", s1);
+    if (!stages || stages.length >= 2) addLegendItem("is-stage-2", s2);
+    if (!stages || stages.length >= 3) addLegendItem("is-stage-3", s3);
+    addLegendItem("is-multi", "Мульти-нода");
+  } else {
+    addLegendItem("is-allocated", "Взято");
+    addLegendItem("is-build", "Путь сборки");
+    addLegendItem("is-multi", "Мульти-нода");
+  }
+
+  legendEl.replaceChildren(frag);
+}
+
 /* ---------- Render: Builds & Step-by-Step Bar ---------- */
 function renderBuildsBar() {
   const tree = getCurrentTree();
   const listEl = document.getElementById("atlas-builds-list");
   const stepperEl = document.getElementById("atlas-stepper-controls");
+  const stagePillsEl = document.getElementById("atlas-stage-pills");
   const metaEl = document.getElementById("atlas-build-meta");
   const counterEl = document.getElementById("step-counter");
   const prevBtn = document.getElementById("step-prev-btn");
   const nextBtn = document.getElementById("step-next-btn");
+  const restartBtn = document.getElementById("step-restart-btn");
+  const applyBtn = document.getElementById("step-apply-btn");
   if (!tree || !listEl) return;
 
   const treeBuilds = (state.guidesData.builds || []).filter((b) => b.tree === tree.id);
+  const maxTreePoints = Math.max(0, tree.nodes.length - 1);
   const frag = document.createDocumentFragment();
 
   if (treeBuilds.length === 0) {
@@ -479,7 +648,7 @@ function renderBuildsBar() {
     );
   } else {
     for (const build of treeBuilds) {
-      const btn = el("button", "atlas-btn atlas-btn-sm");
+      const btn = el("button", "atlas-btn atlas-btn-sm atlas-build-btn");
       btn.type = "button";
       if (state.activeBuildId === build.id) btn.classList.add("is-active");
       const pts = Number.isFinite(Number(build.points))
@@ -487,22 +656,66 @@ function renderBuildsBar() {
         : Array.isArray(build.order)
           ? build.order.length
           : 0;
-      btn.textContent = `${build.title} (${pts} очк.)`;
+      const diffInfo = getBuildDifficultyInfo(build);
+      const titleLine = el("span", "atlas-build-btn-title", `${build.title} (${pts} очк.)`);
+      btn.appendChild(titleLine);
+
+      if (diffInfo.hasDifficulty || diffInfo.farmType) {
+        const metaLine = el("span", "atlas-build-btn-meta");
+        if (diffInfo.hasDifficulty) {
+          metaLine.appendChild(
+            el("span", `atlas-diff-badge is-diff-${diffInfo.level}`, diffInfo.label)
+          );
+        }
+        if (diffInfo.farmType) {
+          metaLine.appendChild(el("span", "atlas-farm-badge", diffInfo.farmType));
+        }
+        btn.appendChild(metaLine);
+      }
+
       btn.addEventListener("click", () => {
-        if (state.activeBuildId === build.id) {
+        const opening = state.activeBuildId !== build.id;
+        if (!opening) {
           state.activeBuildId = null;
           state.buildStepCount = 0;
         } else {
           state.activeBuildId = build.id;
           const totalSteps = Array.isArray(build.order) ? build.order.length : 0;
-          state.buildStepCount = totalSteps > 0 ? 1 : 0;
+          state.buildStepCount = totalSteps;
+          state.buildOutlineMode = "stages";
+          const stages = normalizeBuildStages(build);
+          const nodesMap = getCurrentNodesMap();
+          const firstKeyNodeId =
+            stages.length > 0
+              ? findFirstKeyNodeInRange(build, nodesMap, stages[0].fromStep, stages[0].uptoStep)
+              : null;
           const progress = getBuildProgressState(tree, build, state.buildStepCount);
-          if (progress.currentStepNodeId) {
+          if (firstKeyNodeId) {
+            state.selectedNodeId = firstKeyNodeId;
+          } else if (progress.currentStepNodeId) {
             state.selectedNodeId = progress.currentStepNodeId;
-            centerOnNode(progress.currentStepNodeId);
           }
+          fitTreeToView(tree);
         }
         renderAllTreeUI();
+        if (opening) {
+          scrollInspectorToTop();
+          window.requestAnimationFrame(() => {
+            const ws =
+              document.getElementById("atlas-workspace") ||
+              document.querySelector(".atlas-workspace");
+            if (!ws) return;
+            const rect = ws.getBoundingClientRect();
+            const headerOffset = 68;
+            if (rect.bottom > window.innerHeight - 6 || rect.top < headerOffset) {
+              const target = document.getElementById("atlas-builds-bar") || ws;
+              target.scrollIntoView({
+                behavior: prefersReducedMotion() ? "auto" : "smooth",
+                block: "start"
+              });
+            }
+          });
+        }
       });
       frag.appendChild(btn);
     }
@@ -512,12 +725,15 @@ function renderBuildsBar() {
   const activeBuild = getActiveBuild();
   if (!activeBuild) {
     stepperEl?.classList.add("is-hidden");
+    stagePillsEl?.classList.add("is-hidden");
     metaEl?.classList.add("is-hidden");
     return;
   }
 
   const totalSteps = Array.isArray(activeBuild.order) ? activeBuild.order.length : 0;
+  const stages = normalizeBuildStages(activeBuild);
   const progress = getBuildProgressState(tree, activeBuild, state.buildStepCount);
+  const applyInfo = getBuildApplyInfo(tree, activeBuild, state.buildStepCount);
 
   stepperEl?.classList.remove("is-hidden");
   if (counterEl) {
@@ -525,23 +741,118 @@ function renderBuildsBar() {
   }
   if (prevBtn) prevBtn.disabled = state.buildStepCount <= 1;
   if (nextBtn) nextBtn.disabled = state.buildStepCount >= totalSteps;
+  if (restartBtn) restartBtn.disabled = state.buildStepCount <= 1;
+  if (applyBtn) applyBtn.textContent = applyInfo.label;
+
+  // Stage filter pills row
+  if (stagePillsEl) {
+    stagePillsEl.classList.remove("is-hidden");
+    const pillsFrag = document.createDocumentFragment();
+    pillsFrag.appendChild(el("span", "atlas-bar-label", "Этап прокачки:"));
+
+    const nodesMap = getCurrentNodesMap();
+    for (let i = 0; i < stages.length; i++) {
+      const stage = stages[i];
+      const stageId = clampStageId(stage);
+      const isLast = i === stages.length - 1;
+      const isActivePill = isLast
+        ? state.buildStepCount >= totalSteps
+        : state.buildStepCount === stage.uptoStep;
+
+      const pillBtn = el(
+        "button",
+        isActivePill
+          ? `atlas-stage-pill is-stage-${stageId} is-active`
+          : `atlas-stage-pill is-stage-${stageId}`
+      );
+      pillBtn.type = "button";
+      pillBtn.setAttribute("aria-pressed", String(isActivePill));
+      pillBtn.appendChild(el("i", `stage-dot is-stage-${stageId}`));
+
+      const pillText = isLast
+        ? `Всё дерево (${maxTreePoints}/${maxTreePoints})`
+        : `Этап ${stageId} (1–${stage.uptoStep})`;
+      pillBtn.appendChild(el("span", "num", pillText));
+
+      pillBtn.addEventListener("click", () => {
+        state.buildStepCount = isLast ? totalSteps : stage.uptoStep;
+        if (!isLast) {
+          const targetNodeId = findFirstKeyNodeInRange(
+            activeBuild,
+            nodesMap,
+            stage.fromStep,
+            stage.uptoStep
+          );
+          if (targetNodeId) state.selectedNodeId = targetNodeId;
+        }
+        fitTreeToView(tree);
+        renderAllTreeUI();
+      });
+
+      pillsFrag.appendChild(pillBtn);
+    }
+    stagePillsEl.replaceChildren(pillsFrag);
+  }
 
   if (metaEl) {
     metaEl.classList.remove("is-hidden");
     const metaFrag = document.createDocumentFragment();
-    metaFrag.appendChild(el("strong", null, activeBuild.title));
-    if (activeBuild.goal) {
-      metaFrag.appendChild(el("span", "atlas-build-meta-goal", activeBuild.goal));
+
+    const hintEl = el(
+      "div",
+      "atlas-build-meta-hint",
+      `В PoE 2 1.0 дерево качается полностью (${maxTreePoints}/${maxTreePoints} очк.). Разница сборок — в порядке этапов и выборе [1]/[2]/[3] на мульти-нодах.`
+    );
+    metaFrag.appendChild(hintEl);
+
+    const diffInfo = getBuildDifficultyInfo(activeBuild);
+    const summaryRow = el("div", "atlas-build-meta-summary");
+    summaryRow.appendChild(el("strong", null, activeBuild.title));
+    if (diffInfo.hasDifficulty) {
+      summaryRow.appendChild(
+        el("span", `atlas-diff-badge is-diff-${diffInfo.level}`, diffInfo.label)
+      );
     }
+    if (diffInfo.farmType) {
+      summaryRow.appendChild(el("span", "atlas-farm-badge", diffInfo.farmType));
+    }
+
+    const matchedStage = stages.find(
+      (s, idx) => idx < stages.length - 1 && state.buildStepCount === s.uptoStep
+    );
+    if (matchedStage && matchedStage.why) {
+      summaryRow.appendChild(
+        el("span", "atlas-build-meta-goal", `${matchedStage.label}: ${matchedStage.why}`)
+      );
+    } else if (activeBuild.goal) {
+      summaryRow.appendChild(el("span", "atlas-build-meta-goal", activeBuild.goal));
+    }
+    metaFrag.appendChild(summaryRow);
+
+    if (diffInfo.difficultyNote) {
+      const diffNoteEl = el("div", `atlas-build-meta-diffnote is-diff-${diffInfo.level}`);
+      diffNoteEl.appendChild(el("strong", null, "Сложность и адаптация: "));
+      diffNoteEl.appendChild(document.createTextNode(diffInfo.difficultyNote));
+      metaFrag.appendChild(diffNoteEl);
+    }
+
     const curNodeId = progress.currentStepNodeId;
     const stepNote = curNodeId && activeBuild.stepNotes ? activeBuild.stepNotes[curNodeId] : null;
-    if (curNodeId) {
+    if (curNodeId && state.buildStepCount < totalSteps) {
       const curNode = getCurrentNodesMap().get(curNodeId);
       const nodeTitle = curNode ? `${curNode.name} (${curNode.nameRu || curNode.name})` : curNodeId;
+      const curStage = getBuildStageForStep(activeBuild, state.buildStepCount);
+      const stageTag = curStage ? `[${curStage.shortLabel}] ` : "";
       const noteText = stepNote
-        ? `Шаг ${state.buildStepCount} — ${nodeTitle}: ${stepNote}`
-        : `Шаг ${state.buildStepCount}: ${nodeTitle}`;
+        ? `${stageTag}Шаг ${state.buildStepCount} — ${nodeTitle}: ${stepNote}`
+        : `${stageTag}Шаг ${state.buildStepCount}: ${nodeTitle}`;
       metaFrag.appendChild(el("div", "atlas-build-meta-stepnote", noteText));
+    } else if (curNodeId && stepNote) {
+      const curNode = getCurrentNodesMap().get(curNodeId);
+      const nodeTitle = curNode ? `${curNode.name} (${curNode.nameRu || curNode.name})` : curNodeId;
+      metaFrag.appendChild(
+        el("div", "atlas-build-meta-stepnote", `Финальный шаг ${state.buildStepCount} — ${nodeTitle}: ${stepNote}`)
+      );
     }
     metaEl.replaceChildren(metaFrag);
   }
@@ -609,7 +920,17 @@ function renderSvgTree() {
   const spentPoints = Math.max(0, allocated.size - (allocated.has(tree.startId) ? 1 : 0));
   const maxPoints = Math.max(0, tree.nodes.length - 1);
   const pointsEl = document.getElementById("canvas-points-pill");
-  if (pointsEl) pointsEl.textContent = `${spentPoints} / ${maxPoints} очк.`;
+  if (pointsEl) {
+    if (activeBuild && buildProgress) {
+      const buildSpentPoints = Math.max(
+        0,
+        buildProgress.allocated.size - (buildProgress.allocated.has(tree.startId) ? 1 : 0)
+      );
+      pointsEl.textContent = `Мои: ${spentPoints} / ${maxPoints} · Сборка: ${buildSpentPoints} очк.`;
+    } else {
+      pointsEl.textContent = `${spentPoints} / ${maxPoints} очк.`;
+    }
+  }
 
   // Search counter
   const searchCountEl = document.getElementById("atlas-search-count");
@@ -633,22 +954,39 @@ function renderSvgTree() {
   const sprites = state.atlasData.sprites;
   const frag = document.createDocumentFragment();
 
+  const hasActiveBuild = Boolean(activeBuild && buildProgress);
+  const activeStages = hasActiveBuild ? normalizeBuildStages(activeBuild) : [];
+  renderCanvasLegend(hasActiveBuild, activeStages);
+
+  const getNodeStageId = (nodeId) => {
+    if (!hasActiveBuild) return null;
+    const sNum = buildProgress.stepNumbers.get(nodeId);
+    if (sNum == null) return 1;
+    const st = getBuildStageForStep(activeBuild, sNum);
+    return clampStageId(st);
+  };
+
   // Layer 1: Edges (arc & line)
   const edgesLayer = svgEl("g", { class: "atlas-edges-layer" });
   for (const edge of tree.edges) {
     const d = buildEdgeSvgPath(edge, nodesById);
     if (!d) continue;
 
-    const isAllocEdge = allocated.has(edge.from) && allocated.has(edge.to);
-    const isBuildEdge =
-      !isAllocEdge &&
-      buildProgress &&
-      buildProgress.allocated.has(edge.from) &&
-      buildProgress.allocated.has(edge.to);
-
     let cls = "atlas-edge";
-    if (isAllocEdge) cls += " is-allocated";
-    else if (isBuildEdge) cls += " is-build";
+    if (hasActiveBuild) {
+      const inBuildEdge =
+        buildProgress.allocated.has(edge.from) && buildProgress.allocated.has(edge.to);
+      if (inBuildEdge) {
+        const stFrom = getNodeStageId(edge.from) || 1;
+        const stTo = getNodeStageId(edge.to) || 1;
+        const edgeStage = Math.max(stFrom, stTo);
+        cls += ` is-build is-build-stage-${edgeStage}`;
+      } else {
+        cls += " atlas-edge-outside-build";
+      }
+    } else if (allocated.has(edge.from) && allocated.has(edge.to)) {
+      cls += " is-allocated";
+    }
 
     edgesLayer.appendChild(svgEl("path", { class: cls, d }));
   }
@@ -663,16 +1001,22 @@ function renderSvgTree() {
     const isSelected = state.selectedNodeId === node.id;
     const isInBuild = Boolean(buildProgress && buildProgress.allocated.has(node.id));
     const stepNum = buildProgress ? buildProgress.stepNumbers.get(node.id) : null;
+    const nodeStageId = isInBuild ? getNodeStageId(node.id) : null;
     const isCurrentStep = Boolean(buildProgress && buildProgress.currentStepNodeId === node.id);
     const isSearchMatch = hasSearch && matchedSet.has(node.id);
     const isDimmed = hasSearch && !isSearchMatch;
+    const isOutsideBuild = hasActiveBuild && !isInBuild;
 
     let cls = "atlas-node";
     if (isAllocated) cls += " is-allocated";
     else if (canAllocate) cls += " is-can-allocate";
-    if (isInBuild) cls += " is-build";
+    if (isInBuild) {
+      cls += " is-build";
+      if (nodeStageId) cls += ` is-build-stage-${nodeStageId}`;
+    }
     if (isSelected) cls += " is-selected";
     if (isDimmed) cls += " atlas-node-dimmed";
+    if (isOutsideBuild) cls += " atlas-node-outside-build";
 
     const g = svgEl("g", {
       class: cls,
@@ -804,6 +1148,31 @@ function renderSvgTree() {
       );
     }
 
+    // Stage-colored build halo for nodes inside active build (+ pulsing double ring for current step)
+    if (isInBuild) {
+      const stageCls = nodeStageId ? ` is-build-stage-${nodeStageId}` : "";
+      g.appendChild(
+        svgEl("circle", {
+          class: isCurrentStep
+            ? `atlas-build-halo${stageCls} is-current`
+            : `atlas-build-halo${stageCls}`,
+          cx: node.x,
+          cy: node.y,
+          r: vis.frameSize / 2 + 5
+        })
+      );
+      if (isCurrentStep) {
+        g.appendChild(
+          svgEl("circle", {
+            class: `atlas-build-halo-pulse${stageCls}`,
+            cx: node.x,
+            cy: node.y,
+            r: vis.frameSize / 2 + 13
+          })
+        );
+      }
+    }
+
     // Selected node focus ring
     if (isSelected) {
       g.appendChild(
@@ -846,16 +1215,20 @@ function renderSvgTree() {
       g.appendChild(txt);
     }
 
-    // Step-by-step build order number 1, 2, 3... on top-left
+    // Step-by-step build order number 1, 2, 3... on top-left (outside decorative frame)
     if (stepNum != null) {
-      const sx = node.x - vis.badgeOffset;
-      const sy = node.y - vis.badgeOffset;
+      const stepOff = vis.stepOffset || vis.badgeOffset + 16;
+      const sx = node.x - stepOff;
+      const sy = node.y - stepOff;
+      const stageCls = nodeStageId ? ` is-build-stage-${nodeStageId}` : "";
       g.appendChild(
         svgEl("circle", {
-          class: isCurrentStep ? "atlas-step-pill-bg is-current" : "atlas-step-pill-bg",
+          class: isCurrentStep
+            ? `atlas-step-pill-bg${stageCls} is-current`
+            : `atlas-step-pill-bg${stageCls}`,
           cx: sx,
           cy: sy,
-          r: 21
+          r: 28
         })
       );
       const st = svgEl("text", {
@@ -888,6 +1261,8 @@ function renderSvgTree() {
       state.selectedNodeId = node.id;
       renderSvgTree();
       renderInspector();
+      scrollInspectorToTop();
+      renderBuildOutline();
     });
 
     g.addEventListener("dblclick", (e) => {
@@ -901,6 +1276,8 @@ function renderSvgTree() {
         state.selectedNodeId = node.id;
         renderSvgTree();
         renderInspector();
+        scrollInspectorToTop();
+        renderBuildOutline();
       }
     });
 
@@ -1011,7 +1388,12 @@ function renderInspector() {
     badges.appendChild(el("span", "insp-badge is-keystone", `Мульти-нода (${node.options.length})`));
   }
   if (stepNum != null) {
-    badges.appendChild(el("span", "insp-badge is-step num", `Шаг #${stepNum}`));
+    const stageObj = activeBuild ? getBuildStageForStep(activeBuild, stepNum) : null;
+    const stageId = stageObj ? clampStageId(stageObj) : 1;
+    const stepBadgeText = stageObj
+      ? `Шаг #${stepNum} · ${stageObj.shortLabel}`
+      : `Шаг #${stepNum}`;
+    badges.appendChild(el("span", `insp-badge is-step is-stage-${stageId} num`, stepBadgeText));
   }
   titleCol.appendChild(badges);
 
@@ -1246,6 +1628,7 @@ function renderMultiChoiceStrip() {
       centerOnNode(node.id);
       renderSvgTree();
       renderInspector();
+      renderBuildOutline();
       document
         .getElementById("atlas-canvas-wrap")
         ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1359,13 +1742,342 @@ function renderMastersPanel() {
   }
 }
 
+/* ---------- Apply Active Build Helper ---------- */
+function applyActiveBuildToTree() {
+  const tree = getCurrentTree();
+  const build = getActiveBuild();
+  if (!tree || !build) return;
+  const info = getBuildApplyInfo(tree, build, state.buildStepCount);
+  state.allocatedByTree[tree.id] = new Set(info.applied.allocated);
+  for (const [nodeId, choiceIdx] of Object.entries(info.applied.choices)) {
+    state.choicesByNode[nodeId] = choiceIdx;
+  }
+  persistAtlasState();
+  const msg = info.isFull
+    ? `Сборка «${build.title}» применена полностью (${info.points} очк.)`
+    : `Сборка «${build.title}»: применено до шага ${info.clamped} (${info.points} очк.)`;
+  showToast(msg);
+  renderAllTreeUI();
+}
+
+function formatStagesWord(count) {
+  if (count === 1) return "этап";
+  if (count >= 2 && count <= 4) return "этапа";
+  return "этапов";
+}
+
+function createOutlineStepRow(step, node, stageId, activeBuild, buildProgress, showStageTag) {
+  const isSelected = state.selectedNodeId === node.id;
+  const isCurrentStep = buildProgress.currentStepNodeId === node.id;
+  const isUpcoming = step > state.buildStepCount;
+
+  let rowCls = `outline-step-btn is-stage-${stageId}`;
+  if (isSelected) rowCls += " is-selected";
+  if (isCurrentStep) rowCls += " is-current-step";
+  if (isUpcoming) rowCls += " is-upcoming";
+
+  const rowBtn = el("button", rowCls);
+  rowBtn.type = "button";
+
+  const numCol = el("div", "outline-step-badges");
+  const numBadge = el(
+    "span",
+    isSelected || isCurrentStep
+      ? `outline-step-num num is-stage-${stageId} is-active`
+      : `outline-step-num num is-stage-${stageId}`,
+    `#${step}`
+  );
+  numCol.appendChild(numBadge);
+  if (showStageTag) {
+    numCol.appendChild(el("span", `outline-stage-chip num is-stage-${stageId}`, `Э${stageId}`));
+  }
+  rowBtn.appendChild(numCol);
+
+  const body = el("div", "outline-step-body");
+  const nameRow = el("div", "outline-step-names");
+  nameRow.appendChild(el("span", "outline-step-en", node.name));
+  if (node.kind === "keystone") {
+    nameRow.appendChild(el("span", "outline-kind-pill is-keystone", "Ключевая"));
+  }
+  body.appendChild(nameRow);
+
+  if (node.nameRu && node.nameRu !== node.name) {
+    body.appendChild(el("div", "atlas-ru-sub outline-step-ru", node.nameRu));
+  }
+
+  if (node.isMultiChoice) {
+    const guide = state.guidesData.multiChoiceGuides?.[node.id] || null;
+    const choiceIdx =
+      activeBuild.choices?.[node.id] ||
+      state.choicesByNode[node.id] ||
+      guide?.defaultChoice ||
+      null;
+    if (choiceIdx != null) {
+      const optGuide = guide?.options?.[String(choiceIdx)] || null;
+      const optObj = Array.isArray(node.options)
+        ? node.options.find((o) => o.index === Number(choiceIdx))
+        : null;
+      const tagText =
+        optGuide?.tag ||
+        optObj?.statsRu?.[0] ||
+        optObj?.stats?.[0] ||
+        "Вариант сборки";
+      body.appendChild(el("div", "outline-choice-badge num", `[${choiceIdx}] ${tagText}`));
+    }
+  }
+
+  const note = activeBuild.stepNotes?.[node.id];
+  if (note) {
+    body.appendChild(el("div", "outline-step-note", note));
+  }
+
+  rowBtn.appendChild(body);
+  rowBtn.addEventListener("click", () => {
+    if (step > state.buildStepCount) {
+      state.buildStepCount = step;
+    }
+    state.selectedNodeId = node.id;
+    renderAllTreeUI();
+    scrollInspectorToTop();
+    centerOnNode(node.id);
+  });
+
+  return rowBtn;
+}
+
+/* ---------- Render: Active Build Outline (Right Column) ---------- */
+function renderBuildOutline() {
+  const container = document.getElementById("atlas-build-outline");
+  const tree = getCurrentTree();
+  const activeBuild = getActiveBuild();
+  if (!container) return;
+
+  if (!tree || !activeBuild) {
+    container.classList.add("is-hidden");
+    delete container.dataset.outlineMode;
+    delete container.dataset.outlineBuildId;
+    container.replaceChildren();
+    return;
+  }
+
+  // Preserve scroll position of .outline-steps-list before DOM rebuild
+  const prevListEl = container.querySelector(".outline-steps-list");
+  const prevScrollTop = prevListEl ? prevListEl.scrollTop : 0;
+  const prevMode = container.dataset.outlineMode || "";
+  const prevBuildId = container.dataset.outlineBuildId || "";
+
+  container.classList.remove("is-hidden");
+  const nodesMap = getCurrentNodesMap();
+  const buildProgress = getBuildProgressState(tree, activeBuild, state.buildStepCount);
+  const stages = normalizeBuildStages(activeBuild);
+  const applyInfo = getBuildApplyInfo(tree, activeBuild, state.buildStepCount);
+  const maxTreePoints = Math.max(0, tree.nodes.length - 1);
+
+  const orderedSteps = [];
+  const seen = new Set();
+  for (const rawId of Array.isArray(activeBuild.order) ? activeBuild.order : []) {
+    const id = String(rawId);
+    if (seen.has(id)) continue;
+    const node = nodesMap.get(id);
+    if (!node) continue;
+    seen.add(id);
+    const stepNum = orderedSteps.length + 1;
+    const stObj = getBuildStageForStep(activeBuild, stepNum);
+    orderedSteps.push({
+      step: stepNum,
+      node,
+      stageId: clampStageId(stObj)
+    });
+  }
+
+  const frag = document.createDocumentFragment();
+
+  // Header + Mode Toggle
+  const head = el("div", "outline-head");
+  const headTitleRow = el("div", "outline-title-row");
+  const stageCount = stages.length || 1;
+  headTitleRow.appendChild(
+    el(
+      "h3",
+      "outline-title",
+      `План прокачки · ${stageCount} ${formatStagesWord(stageCount)} (${maxTreePoints}/${maxTreePoints} очк.)`
+    )
+  );
+  head.appendChild(headTitleRow);
+
+  const outlineDiffInfo = getBuildDifficultyInfo(activeBuild);
+  if (outlineDiffInfo.hasDifficulty || outlineDiffInfo.farmType) {
+    const badgeRow = el("div", "outline-meta-badges");
+    if (outlineDiffInfo.hasDifficulty) {
+      badgeRow.appendChild(
+        el(
+          "span",
+          `atlas-diff-badge is-dark is-diff-${outlineDiffInfo.level}`,
+          outlineDiffInfo.label
+        )
+      );
+    }
+    if (outlineDiffInfo.farmType) {
+      badgeRow.appendChild(el("span", "atlas-farm-badge is-dark", outlineDiffInfo.farmType));
+    }
+    head.appendChild(badgeRow);
+  }
+
+  const modeGroup = el("div", "outline-mode-toggle");
+  modeGroup.setAttribute("role", "group");
+  modeGroup.setAttribute("aria-label", "Режим плана прокачки");
+
+  const stagesModeBtn = el(
+    "button",
+    state.buildOutlineMode === "stages" ? "outline-mode-btn is-active" : "outline-mode-btn",
+    "По этапам (ключевые и [1–3])"
+  );
+  stagesModeBtn.type = "button";
+  stagesModeBtn.setAttribute("aria-pressed", String(state.buildOutlineMode === "stages"));
+  stagesModeBtn.addEventListener("click", () => {
+    state.buildOutlineMode = "stages";
+    renderBuildOutline();
+  });
+
+  const allBtn = el(
+    "button",
+    state.buildOutlineMode === "all" ? "outline-mode-btn is-active" : "outline-mode-btn",
+    `Все шаги (1..${orderedSteps.length})`
+  );
+  allBtn.type = "button";
+  allBtn.setAttribute("aria-pressed", String(state.buildOutlineMode === "all"));
+  allBtn.addEventListener("click", () => {
+    state.buildOutlineMode = "all";
+    renderBuildOutline();
+  });
+
+  modeGroup.appendChild(stagesModeBtn);
+  modeGroup.appendChild(allBtn);
+  head.appendChild(modeGroup);
+  frag.appendChild(head);
+
+  // Content list
+  const listEl = el("div", "outline-steps-list");
+
+  if (state.buildOutlineMode === "all") {
+    for (const { step, node, stageId } of orderedSteps) {
+      listEl.appendChild(
+        createOutlineStepRow(step, node, stageId, activeBuild, buildProgress, true)
+      );
+    }
+  } else {
+    for (const stage of stages) {
+      const stageId = clampStageId(stage);
+      const stageSteps = orderedSteps.filter(
+        (item) => item.step >= stage.fromStep && item.step <= stage.uptoStep
+      );
+      const keyStageSteps = stageSteps.filter(
+        ({ node }) => node.kind === "keystone" || node.kind === "notable" || node.isMultiChoice
+      );
+      const displayedStageSteps = keyStageSteps.length > 0 ? keyStageSteps : stageSteps;
+
+      const stageBlock = el(
+        "div",
+        stage.fromStep > state.buildStepCount
+          ? `outline-stage-block is-stage-${stageId} is-upcoming`
+          : `outline-stage-block is-stage-${stageId}`
+      );
+
+      const stageHead = el("div", "outline-stage-head");
+      const stageTitleWrap = el("div", "outline-stage-title-wrap");
+      stageTitleWrap.appendChild(el("i", `stage-dot is-stage-${stageId}`));
+      stageTitleWrap.appendChild(el("span", "outline-stage-label", stage.label));
+      stageTitleWrap.appendChild(
+        el("span", "outline-stage-range num", `${stage.fromStep}–${stage.uptoStep} очк.`)
+      );
+      stageHead.appendChild(stageTitleWrap);
+
+      const showStageBtn = el(
+        "button",
+        `outline-stage-show-btn is-stage-${stageId}`,
+        "Показать на дереве"
+      );
+      showStageBtn.type = "button";
+      showStageBtn.addEventListener("click", () => {
+        state.buildStepCount = stage.uptoStep;
+        const firstKeyId = findFirstKeyNodeInRange(
+          activeBuild,
+          nodesMap,
+          stage.fromStep,
+          stage.uptoStep
+        );
+        if (firstKeyId) state.selectedNodeId = firstKeyId;
+        fitTreeToView(tree);
+        renderAllTreeUI();
+      });
+      stageHead.appendChild(showStageBtn);
+      stageBlock.appendChild(stageHead);
+
+      if (stage.why) {
+        stageBlock.appendChild(el("div", "outline-stage-why", stage.why));
+      }
+
+      const stageNodesWrap = el("div", "outline-stage-nodes");
+      for (const { step, node } of displayedStageSteps) {
+        stageNodesWrap.appendChild(
+          createOutlineStepRow(step, node, stageId, activeBuild, buildProgress, false)
+        );
+      }
+      stageBlock.appendChild(stageNodesWrap);
+      listEl.appendChild(stageBlock);
+    }
+  }
+
+  frag.appendChild(listEl);
+
+  // Footer apply button
+  const footer = el("div", "outline-footer");
+  const applyBtn = el("button", "atlas-btn atlas-btn-gold outline-apply-btn", applyInfo.label);
+  applyBtn.type = "button";
+  applyBtn.addEventListener("click", applyActiveBuildToTree);
+  footer.appendChild(applyBtn);
+  frag.appendChild(footer);
+
+  container.replaceChildren(frag);
+  container.dataset.outlineMode = state.buildOutlineMode;
+  container.dataset.outlineBuildId = activeBuild.id;
+
+  // Restore scroll position without flicker when staying in same build & mode
+  if (prevMode === state.buildOutlineMode && prevBuildId === activeBuild.id && prevScrollTop > 0) {
+    const nextListEl = container.querySelector(".outline-steps-list");
+    if (nextListEl) {
+      const prevBehavior = nextListEl.style.scrollBehavior;
+      nextListEl.style.scrollBehavior = "auto";
+      nextListEl.scrollTop = prevScrollTop;
+      nextListEl.style.scrollBehavior = prevBehavior;
+    }
+  }
+}
+
 /* ---------- Full Tree Re-Render ---------- */
 function renderAllTreeUI() {
+  const hasBuild = Boolean(getActiveBuild());
+  const workspaceEl =
+    document.getElementById("atlas-workspace") ||
+    document.querySelector(".atlas-workspace");
+  const prevHasBuild = workspaceEl ? workspaceEl.classList.contains("has-build") : false;
+  if (workspaceEl) {
+    workspaceEl.classList.toggle("has-build", hasBuild);
+  }
+
   renderTabs();
   renderBuildsBar();
   renderSvgTree();
   renderInspector();
+  renderBuildOutline();
   renderMultiChoiceStrip();
+
+  if (prevHasBuild !== hasBuild) {
+    window.requestAnimationFrame(() => {
+      const tree = getCurrentTree();
+      if (tree) fitTreeToView(tree);
+    });
+  }
 }
 
 /* ---------- Wire Static Controls ---------- */
@@ -1402,8 +2114,20 @@ function bindStaticControls() {
   document.getElementById("tree-reset-btn")?.addEventListener("click", () => {
     const tree = getCurrentTree();
     if (!tree) return;
+    // 1) Reset allocated points & choices of the current tree
     state.allocatedByTree[tree.id] = new Set(tree.startId ? [tree.startId] : []);
+    for (const node of tree.nodes) {
+      if (Object.prototype.hasOwnProperty.call(state.choicesByNode, node.id)) {
+        delete state.choicesByNode[node.id];
+      }
+    }
+    // 2) Close active build overlay completely
+    state.activeBuildId = null;
+    state.buildStepCount = 0;
+    // 3) Select root node, persist, fit view, and re-render everything
+    state.selectedNodeId = tree.startId || tree.nodes[0]?.id || null;
     persistAtlasState();
+    fitTreeToView(tree);
     showToast(`Дерево «${tree.nameRu}» сброшено`);
     renderAllTreeUI();
   });
@@ -1436,28 +2160,22 @@ function bindStaticControls() {
     renderAllTreeUI();
   });
 
-  document.getElementById("step-show-all-btn")?.addEventListener("click", () => {
+  document.getElementById("step-restart-btn")?.addEventListener("click", () => {
     const tree = getCurrentTree();
     const build = getActiveBuild();
     if (!tree || !build) return;
-    state.buildStepCount = Array.isArray(build.order) ? build.order.length : 0;
-    fitTreeToView(tree);
+    const total = Array.isArray(build.order) ? build.order.length : 0;
+    if (total <= 0) return;
+    state.buildStepCount = 1;
+    const progress = getBuildProgressState(tree, build, state.buildStepCount);
+    if (progress.currentStepNodeId) {
+      state.selectedNodeId = progress.currentStepNodeId;
+      centerOnNode(progress.currentStepNodeId);
+    }
     renderAllTreeUI();
   });
 
-  document.getElementById("step-apply-btn")?.addEventListener("click", () => {
-    const tree = getCurrentTree();
-    const build = getActiveBuild();
-    if (!tree || !build) return;
-    const full = getBuildProgressState(tree, build, build.order?.length || 0);
-    state.allocatedByTree[tree.id] = new Set(full.allocated);
-    for (const [nodeId, choiceIdx] of Object.entries(full.choices)) {
-      state.choicesByNode[nodeId] = choiceIdx;
-    }
-    persistAtlasState();
-    showToast(`Сборка «${build.title}» применена к вашему дереву`);
-    renderAllTreeUI();
-  });
+  document.getElementById("step-apply-btn")?.addEventListener("click", applyActiveBuildToTree);
 
   document.getElementById("step-clear-btn")?.addEventListener("click", () => {
     state.activeBuildId = null;

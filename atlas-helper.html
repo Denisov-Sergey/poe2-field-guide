@@ -44,7 +44,7 @@
   </header>
 
   <main class="folio-wrap atlas-folio-wrap">
-    <article class="parchment-page atlas-page">
+    <article class="parchment-page atlas-page atlas-wide-page">
       <!-- Hero -->
       <header class="page-header atlas-page-header">
         <div>
@@ -85,18 +85,24 @@
                 <span id="step-counter" class="atlas-step-counter num">Шаг 1 / 1</span>
                 <button type="button" id="step-next-btn" class="atlas-btn atlas-btn-sm" title="Следующий шаг">&rarr;</button>
               </div>
-              <button type="button" id="step-show-all-btn" class="atlas-btn atlas-btn-sm">Показать всю сборку</button>
-              <button type="button" id="step-apply-btn" class="atlas-btn atlas-btn-sm atlas-btn-gold">Применить к моему дереву</button>
-              <button type="button" id="step-clear-btn" class="atlas-btn atlas-btn-sm">Скрыть оверлей</button>
+              <button type="button" id="step-restart-btn" class="atlas-btn atlas-btn-sm" title="Начать пошагово с 1-го шага">Сначала (шаг 1)</button>
+              <button type="button" id="step-apply-btn" class="atlas-btn atlas-btn-sm atlas-btn-gold">Применить всё дерево</button>
+              <button type="button" id="step-clear-btn" class="atlas-btn atlas-btn-sm">Закрыть сборку</button>
             </div>
           </div>
+          <div id="atlas-stage-pills" class="atlas-stage-pills is-hidden" role="group" aria-label="Фильтр этапов прокачки"></div>
           <div id="atlas-build-meta" class="atlas-build-meta is-hidden"></div>
         </div>
 
-        <!-- 2-Column Workspace: Canvas + Inspector -->
-        <div class="atlas-workspace">
-          <!-- Left: Obsidian SVG Canvas -->
-          <div class="atlas-canvas-col">
+        <!-- 3-Panel Single-Screen Cockpit: Inspector (Left) | Canvas (Center) | Build Outline (Right) -->
+        <div id="atlas-workspace" class="atlas-workspace">
+          <!-- Left: Node Inspector -->
+          <aside id="atlas-inspector" class="atlas-inspector" aria-label="Инспектор выбранного узла">
+            <div class="atlas-inspector-empty">Выберите любой узел на дереве, чтобы увидеть его статы и варианты выбора.</div>
+          </aside>
+
+          <!-- Center: Obsidian SVG Canvas -->
+          <div class="atlas-canvas-col atlas-canvas-card">
             <div class="atlas-canvas-toolbar">
               <div class="atlas-toolbar-left">
                 <span id="canvas-tree-title" class="atlas-canvas-title">—</span>
@@ -126,7 +132,7 @@
 
             <div id="atlas-canvas-wrap" class="atlas-canvas-wrap">
               <svg id="atlas-svg" class="atlas-svg" role="img" aria-label="Интерактивный граф дерева Атласа PoE 2 1.0"></svg>
-              <div class="atlas-canvas-legend" aria-hidden="true">
+              <div id="atlas-canvas-legend" class="atlas-canvas-legend" aria-hidden="true">
                 <span class="legend-item"><i class="legend-dot is-allocated"></i>Взято</span>
                 <span class="legend-item"><i class="legend-dot is-build"></i>Путь сборки</span>
                 <span class="legend-item"><i class="legend-dot is-multi"></i>Мульти-нода</span>
@@ -137,10 +143,8 @@
             </div>
           </div>
 
-          <!-- Right: Node Inspector -->
-          <aside id="atlas-inspector" class="atlas-inspector" aria-label="Инспектор выбранного узла">
-            <div class="atlas-inspector-empty">Выберите любой узел на дереве, чтобы увидеть его статы и варианты выбора.</div>
-          </aside>
+          <!-- Right: Active Build Outline -->
+          <section id="atlas-build-outline" class="atlas-build-outline is-hidden" aria-label="Состав активной сборки"></section>
         </div>
 
         <!-- Bottom: Multi-Choice Cheat Sheet Strip -->

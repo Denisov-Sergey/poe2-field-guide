@@ -230,6 +230,132 @@ export function getBuildProgressState(tree, build, stepCount) {
   };
 }
 
+const DEFAULT_STAGE_META = [
+  { id: 1, label: "Этап 1 · Старт", shortLabel: "1-я очередь" },
+  { id: 2, label: "Этап 2 · Разгон", shortLabel: "2-я очередь" },
+  { id: 3, label: "Этап 3 · Докачка до 100%", shortLabel: "Докачка" }
+];
+
+/**
+ * Normalizes `build.stages` into `[{ id, label, shortLabel, fromStep, uptoStep, why }]`.
+ * Falls back to 3 equal stages (or 1 stage when `order.length <= 3`) if `build.stages` is missing or invalid.
+ */
+export function normalizeBuildStages(build) {
+  const orderLen = Array.isArray(build?.order) ? build.order.length : 0;
+  if (orderLen <= 0) return [];
+
+  if (Array.isArray(build?.stages) && build.stages.length > 0) {
+    const normalized = [];
+    let valid = true;
+    for (let i = 0; i < build.stages.length; i++) {
+      const raw = build.stages[i];
+      if (!raw || typeof raw !== "object") {
+        valid = false;
+        break;
+      }
+      const fromStep = Math.floor(Number(raw.fromStep));
+      const uptoStep = Math.floor(Number(raw.uptoStep));
+      if (!Number.isFinite(fromStep) || !Number.isFinite(uptoStep) || fromStep < 1 || uptoStep < fromStep) {
+        valid = false;
+        break;
+      }
+      const fallbackMeta = DEFAULT_STAGE_META[Math.min(i, DEFAULT_STAGE_META.length - 1)];
+      const rawId = Math.floor(Number(raw.id));
+      const id = Number.isFinite(rawId) && rawId >= 1 ? rawId : i + 1;
+      normalized.push({
+        id,
+        label: typeof raw.label === "string" && raw.label.trim() ? raw.label.trim() : fallbackMeta.label,
+        shortLabel:
+          typeof raw.shortLabel === "string" && raw.shortLabel.trim()
+            ? raw.shortLabel.trim()
+            : fallbackMeta.shortLabel,
+        fromStep,
+        uptoStep: Math.min(uptoStep, orderLen),
+        why: typeof raw.why === "string" ? raw.why.trim() : ""
+      });
+    }
+    if (valid && normalized.length > 0) {
+      return normalized;
+    }
+  }
+
+  if (orderLen <= 3) {
+    return [
+      {
+        id: 1,
+        label: DEFAULT_STAGE_META[0].label,
+        shortLabel: DEFAULT_STAGE_META[0].shortLabel,
+        fromStep: 1,
+        uptoStep: orderLen,
+        why: ""
+      }
+    ];
+  }
+
+  const s1End = Math.ceil(orderLen / 3);
+  const s2End = Math.ceil((orderLen * 2) / 3);
+  return [
+    {
+      id: 1,
+      label: DEFAULT_STAGE_META[0].label,
+      shortLabel: DEFAULT_STAGE_META[0].shortLabel,
+      fromStep: 1,
+      uptoStep: s1End,
+      why: ""
+    },
+    {
+      id: 2,
+      label: DEFAULT_STAGE_META[1].label,
+      shortLabel: DEFAULT_STAGE_META[1].shortLabel,
+      fromStep: s1End + 1,
+      uptoStep: s2End,
+      why: ""
+    },
+    {
+      id: 3,
+      label: DEFAULT_STAGE_META[2].label,
+      shortLabel: DEFAULT_STAGE_META[2].shortLabel,
+      fromStep: s2End + 1,
+      uptoStep: orderLen,
+      why: ""
+    }
+  ];
+}
+
+/**
+ * Returns the normalized stage object for a 1-based `stepNum` (`1..build.order.length`),
+ * or `null` if out of range.
+ */
+export function getBuildStageForStep(build, stepNum) {
+  const num = Number(stepNum);
+  if (!Number.isInteger(num) || num < 1) return null;
+
+  const orderLen = Array.isArray(build?.order) ? build.order.length : 0;
+  if (orderLen <= 0 || num > orderLen) return null;
+
+  const stages = normalizeBuildStages(build);
+  if (stages.length === 0) return null;
+
+  for (const stage of stages) {
+    if (num >= stage.fromStep && num <= stage.uptoStep) {
+      return stage;
+    }
+  }
+  return stages.find((s) => num <= s.uptoStep) || stages[stages.length - 1];
+}
+
+/**
+ * Applies a build up to `uptoStep` (inclusive), returning `{ allocated: Set, choices: Object }`
+ * containing only `tree.startId` + `build.order.slice(0, uptoStep)` and valid choices for those nodes.
+ */
+export function applyBuildUpToStep(tree, build, uptoStep) {
+  const progress = getBuildProgressState(tree, build, uptoStep);
+  return {
+    allocated: progress.allocated,
+    choices: progress.choices
+  };
+}
+
 /**
  * Searches nodes in `tree` by EN/RU name, EN/RU stats, and all multi-choice option texts.
  * Normalizes `ё -> е`, case-insensitive. Returns a Set of matched node IDs.

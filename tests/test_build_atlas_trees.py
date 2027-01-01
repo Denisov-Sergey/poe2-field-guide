@@ -309,5 +309,135 @@ class TestValidateAtlasPayload(unittest.TestCase):
         self.assertEqual(errors, [], f"Validation errors:\n" + "\n".join(errors))
 
 
+class TestAtlasGuidesPayload(unittest.TestCase):
+    def setUp(self) -> None:
+        self.atlas = json.loads((PROJECT_ROOT / "data" / "atlas-1.0.json").read_text(encoding="utf-8"))
+        self.guides_text = (PROJECT_ROOT / "data" / "atlas-guides.json").read_text(encoding="utf-8")
+        self.guides = json.loads(self.guides_text)
+        self.trees = {t["id"]: t for t in self.atlas["trees"]}
+
+    def test_multi_choice_guides_intact_and_no_forbidden_slang(self) -> None:
+        self.assertNotIn("джекпот", self.guides_text.lower())
+        mc_guides = self.guides.get("multiChoiceGuides", {})
+        all_mc_nodes = {
+            n["id"]: n
+            for t in self.atlas["trees"]
+            for n in t["nodes"]
+            if n.get("isMultiChoice")
+        }
+        self.assertEqual(len(all_mc_nodes), 48)
+        self.assertEqual(set(mc_guides.keys()), set(all_mc_nodes.keys()))
+        total_opts = 0
+        for nid, node in all_mc_nodes.items():
+            entry = mc_guides[nid]
+            opts = entry.get("options", {})
+            self.assertEqual(len(opts), len(node["options"]), f"Option count mismatch for multi-node {nid}")
+            total_opts += len(opts)
+        self.assertEqual(total_opts, 155)
+
+    def test_all_trees_have_two_full_100_percent_builds(self) -> None:
+        builds = self.guides.get("builds", [])
+        self.assertEqual(len(builds), 14, f"Expected 14 builds (2 per tree), got {len(builds)}")
+
+        per_tree: dict[str, list[dict]] = {tid: [] for tid in self.trees}
+        seen_ids: set[str] = set()
+        for build in builds:
+            bid = build["id"]
+            self.assertNotIn(bid, seen_ids, f"Duplicate build id {bid}")
+            seen_ids.add(bid)
+            tid = build["tree"]
+            self.assertIn(tid, self.trees, f"Unknown tree {tid} in build {bid}")
+            per_tree[tid].append(build)
+
+        for tid, tree_builds in per_tree.items():
+            self.assertGreaterEqual(
+                len(tree_builds),
+                2,
+                f"Tree {tid} must have at least 2 builds, got {len(tree_builds)}",
+            )
+
+    def test_builds_full_coverage_connectivity_stages_choices_and_difficulty(self) -> None:
+        valid_levels = {"easy", "medium", "hard"}
+        for build in self.guides["builds"]:
+            bid = build["id"]
+            tree = self.trees[build["tree"]]
+            node_by_id = {n["id"]: n for n in tree["nodes"]}
+            order = build["order"]
+
+            # 100% node coverage, points == len(nodes) - 1, root first, no duplicates
+            self.assertEqual(
+                len(order),
+                len(tree["nodes"]),
+                f"{bid}: order length {len(order)} != tree nodes {len(tree['nodes'])}",
+            )
+            self.assertEqual(
+                build["points"],
+                len(tree["nodes"]) - 1,
+                f"{bid}: points {build['points']} != {len(tree['nodes']) - 1}",
+            )
+            self.assertEqual(order[0], tree["startId"], f"{bid}: order[0] must be tree startId")
+            self.assertEqual(len(set(order)), len(order), f"{bid}: duplicate nodes in order")
+            self.assertEqual(set(order), set(node_by_id.keys()), f"{bid}: order nodes mismatch tree nodes")
+
+            # Strict prefix connectivity along tree.edges
+            adj: dict[str, set[str]] = {nid: set() for nid in node_by_id}
+            for edge in tree["edges"]:
+                adj[edge["from"]].add(edge["to"])
+                adj[edge["to"]].add(edge["from"])
+            visited = {order[0]}
+            for step_idx, nid in enumerate(order[1:], start=2):
+                self.assertTrue(
+                    any(nbr in visited for nbr in adj[nid]),
+                    f"{bid}: step {step_idx} node {nid} is not adjacent to any previous node",
+                )
+                visited.add(nid)
+
+            # Stages: exactly 3 stages covering 1..len(order) without gaps or overlaps
+            stages = build.get("stages", [])
+            self.assertEqual(len(stages), 3, f"{bid}: expected exactly 3 stages")
+            self.assertEqual(stages[0]["fromStep"], 1, f"{bid}: stage 1 must start at step 1")
+            for idx, st in enumerate(stages):
+                self.assertEqual(st.get("id"), idx + 1, f"{bid}: stage {idx+1} id mismatch")
+                for field in ("label", "shortLabel", "why"):
+                    val = st.get(field)
+                    self.assertIsInstance(val, str, f"{bid}: stage {idx+1} {field} must be str")
+                    self.assertTrue(val.strip(), f"{bid}: stage {idx+1} {field} must be non-empty")
+                self.assertLessEqual(st["fromStep"], st["uptoStep"], f"{bid}: stage {idx+1} inverted range")
+                if idx > 0:
+                    self.assertEqual(
+                        st["fromStep"],
+                        stages[idx - 1]["uptoStep"] + 1,
+                        f"{bid}: stage {idx+1} gap/overlap after stage {idx}",
+                    )
+            self.assertEqual(stages[2]["uptoStep"], len(order), f"{bid}: stage 3 must end at {len(order)}")
+
+            # 100% multi-choice coverage in choices
+            choices = build.get("choices", {})
+            mc_nodes = {n["id"]: n for n in tree["nodes"] if n.get("isMultiChoice")}
+            self.assertEqual(
+                set(choices.keys()),
+                set(mc_nodes.keys()),
+                f"{bid}: choices must cover 100% of tree multi-choice nodes",
+            )
+            for nid, choice_idx in choices.items():
+                max_opt = len(mc_nodes[nid]["options"])
+                self.assertIsInstance(choice_idx, int, f"{bid}: choice for {nid} must be int")
+                self.assertTrue(
+                    1 <= choice_idx <= max_opt,
+                    f"{bid}: choice {nid}={choice_idx} out of 1..{max_opt}",
+                )
+
+            # Farm type and difficulty metadata
+            for field in ("farmType", "difficulty", "difficultyNote"):
+                val = build.get(field)
+                self.assertIsInstance(val, str, f"{bid}: {field} must be str")
+                self.assertTrue(val.strip(), f"{bid}: {field} must be non-empty")
+            self.assertIn(
+                build.get("difficultyLevel"),
+                valid_levels,
+                f"{bid}: difficultyLevel must be one of {valid_levels}",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
