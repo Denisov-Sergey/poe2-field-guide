@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Штаб Hideout-трейдера и Gold Flips — PoE 2 Field Guide (1.0.1)</title>
+  <meta name="description" content="Штаб Hideout-трейдера Path of Exile 2 (1.0.1 Conquerors of Wraeclast): советник под банк, сравнение Chaos vs Ex, калькулятор живого стакана Alt, трекер 10 слотов и ежечасный скринер GGG CDN." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Штаб Hideout-трейдера и Gold Flips — PoE 2 Field Guide" />
+  <meta property="og:description" content="Где выгодно переливать золото и валюту на бирже PoE 2: советник под банк, калькулятор лимиток Alt с целыми парами I WANT/I HAVE и трекер ордеров." />
+  <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/flips.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">
+          <img src="./assets/icons/divine.png" alt="Divine Orb" />
+        </span>
+        <span>
+          <span class="brand-title">PoE 2 Field Guide</span>
+          <span class="brand-sub">Полевой дневник Wraeclast</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="./index.html">Главная</a>
+        <a class="nav-link" href="./navigator.html">Библиотека рецептов</a>
+        <a class="nav-link" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
+        <a class="nav-link is-active" href="./flips.html">Свап валюты</a>
+        <a class="nav-link" href="./uniques.html">152 Уника</a>
+        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="league-select-wrap">
+          <label for="league-select">Лига:</label>
+          <select id="league-select" class="league-select" aria-label="Выбор лиги">
+            <option value="1.0" selected>1.0 Conquerors of Wraeclast</option>
+            <option value="future" disabled>1.1+ (архитектура готова)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <article class="parchment-page">
+      <!-- Hero Header -->
+      <header class="page-header flips-page-header">
+        <div>
+          <span class="wax-seal">CURRENCY EXCHANGE &middot; 1.0.1</span>
+          <h1>Штаб Hideout-трейдера: свап валюты и перелив золота</h1>
+          <p>
+            Единый пульт для торговли на бирже <strong>Path of Exile 2</strong>: советник под твой банк и запас голды,
+            живое сравнение контуров <strong>Chaos &harr; Div</strong> и <strong>Ex &harr; Div</strong>,
+            калькулятор стакана <code>Alt</code> с целыми парами <code>I WANT / I HAVE</code> и трекер 10 слотов.
+          </p>
+          <div class="flips-hero-meta">
+            <span class="badge badge-gold num" id="flips-freshness-badge">Снимок GGG CDN &middot; загрузка...</span>
+            <span class="badge badge-emerald">Обновляется каждый час</span>
+            <span class="badge">Публичный снимок GGG CDN</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sticky Quick Navigation Strip -->
+      <nav class="flips-quick-nav" aria-label="Быстрые переходы по разделам">
+        <a class="flips-quick-nav-link" href="#flips-bank-panel">Банк и Советник</a>
+        <a class="flips-quick-nav-link" href="#flips-calculator">
+          Калькулятор и Ордера (<span id="quick-nav-orders-count" class="num">0/10</span>)
+        </a>
+        <a class="flips-quick-nav-link" href="#flips-screener-section">
+          Скринер (<span id="quick-nav-pairs-count" class="num">—</span> пар)
+        </a>
+      </nav>
+
+      <!-- Base Rates & Triangle Strip -->
+      <section aria-label="Базовые курсы лиги">
+        <div class="flips-rates-strip">
+          <div class="flips-rate-pill">
+            <span class="inv-slot inv-slot-sm slot-gold">
+              <img src="./assets/icons/divine.png" alt="Divine Orb" />
+            </span>
+            <div class="flips-rate-body">
+              <div class="market-pill-label">Курс 1 Divine</div>
+              <div class="market-pill-val num" id="rate-ex-per-div">— Ex</div>
+              <div class="flips-rate-sub num" id="rate-div-ex-vol">Оборот: — Div/ч</div>
+            </div>
+          </div>
+
+          <div class="flips-rate-pill">
+            <span class="inv-slot inv-slot-sm">
+              <img src="./assets/icons/chaos.png" alt="Chaos Orb" />
+            </span>
+            <div class="flips-rate-body">
+              <div class="market-pill-label">1 Divine в Chaos</div>
+              <div class="market-pill-val num" id="rate-chaos-per-div">— Chaos</div>
+              <div class="flips-rate-sub num" id="rate-div-chaos-vol">Оборот: — Div/ч</div>
+            </div>
+          </div>
+
+          <div class="flips-rate-pill">
+            <span class="inv-slot inv-slot-sm">
+              <img src="./assets/icons/exalted-orb.png" alt="Exalted Orb" />
+            </span>
+            <div class="flips-rate-body">
+              <div class="market-pill-label">1 Chaos в Exalt</div>
+              <div class="market-pill-val num" id="rate-ex-per-chaos">— Ex</div>
+              <div class="flips-rate-sub num" id="rate-chaos-ex-vol">Оборот: — Chaos/ч</div>
+            </div>
+          </div>
+
+          <div class="flips-rate-pill">
+            <span class="inv-slot inv-slot-sm slot-emerald">
+              <img src="./assets/icons/divine.png" alt="Triangle Arbitrage" />
+            </span>
+            <div class="flips-rate-body">
+              <div class="market-pill-label">Треугольник Div &rarr; Chaos &rarr; Ex &rarr; Div</div>
+              <div class="market-pill-val num" id="rate-triangle-pct">—%</div>
+              <div class="flips-rate-sub num" id="rate-triangle-rev">Обратный: —%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Bank & Trading Profile Panel -->
+      <section class="flips-hq-panel" id="flips-bank-panel" aria-label="Мой банк и профиль торговли">
+        <div class="flips-section-head">
+          <div>
+            <h2>Мой банк и профиль торговли</h2>
+            <p class="flips-section-sub">Сохраняется локально в браузере. Подстраивает советник, лимит голды и прогресс к цели.</p>
+          </div>
+
+          <div class="flips-strategy-switch" role="group" aria-label="Профиль стратегии">
+            <button class="flips-strategy-btn is-active" type="button" data-strategy="balance">Баланс (Chaos + Ex)</button>
+            <button class="flips-strategy-btn" type="button" data-strategy="max-div">Максимум Div/ч (упор на Ex)</button>
+            <button class="flips-strategy-btn" type="button" data-strategy="save-gold">Берегу голду (Chaos &harr; Div)</button>
+          </div>
+        </div>
+
+        <div class="flips-bank-inputs">
+          <div class="flips-bank-field">
+            <label class="field-label flips-icon-label" for="bank-chaos">
+              <img class="flips-inline-icon" src="./assets/icons/chaos.png" alt="" />
+              Chaos
+            </label>
+            <input id="bank-chaos" class="field-input num" type="number" min="0" step="any" value="1500" autocomplete="off" />
+          </div>
+
+          <div class="flips-bank-field">
+            <label class="field-label flips-icon-label" for="bank-div">
+              <img class="flips-inline-icon" src="./assets/icons/divine.png" alt="" />
+              Div
+            </label>
+            <input id="bank-div" class="field-input num" type="number" min="0" step="any" value="70" autocomplete="off" />
+          </div>
+
+          <div class="flips-bank-field">
+            <label class="field-label flips-icon-label" for="bank-ex">
+              <img class="flips-inline-icon" src="./assets/icons/exalted-orb.png" alt="" />
+              Ex
+            </label>
+            <input id="bank-ex" class="field-input num" type="number" min="0" step="any" value="0" autocomplete="off" />
+          </div>
+
+          <div class="flips-bank-field">
+            <label class="field-label" for="bank-gold">Голда (млн)</label>
+            <input id="bank-gold" class="field-input num" type="number" min="0" step="any" value="6.5" autocomplete="off" />
+          </div>
+
+          <div class="flips-bank-field">
+            <label class="field-label flips-icon-label" for="bank-target">
+              <img class="flips-inline-icon" src="./assets/icons/divine.png" alt="" />
+              Цель (Div)
+            </label>
+            <input id="bank-target" class="field-input num" type="number" min="1" step="any" value="288" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="flips-bank-quick-convert" aria-label="Быстрая конвертация ввода банка в одну валюту">
+          <span class="flips-quick-convert-label">Свести ввод в одну валюту:</span>
+          <div class="flips-quick-convert-btns">
+            <button id="bank-convert-div-btn" class="btn btn-sm flips-convert-btn" type="button" title="Сложить Chaos + Div + Ex в одно число в поле Div по текущему курсу">
+              <img class="flips-inline-icon" src="./assets/icons/divine.png" alt="" />
+              Всё в Div
+            </button>
+            <button id="bank-convert-chaos-btn" class="btn btn-sm flips-convert-btn" type="button" title="Сложить Chaos + Div + Ex в одно число в поле Chaos по текущему курсу">
+              <img class="flips-inline-icon" src="./assets/icons/chaos.png" alt="" />
+              Всё в Chaos
+            </button>
+          </div>
+          <span class="flips-quick-convert-note">Без двойного счёта — обнуляет остальные поля и сохраняет общую сумму.</span>
+        </div>
+
+        <details class="flips-advanced-settings">
+          <summary>Настройки курсов и ставок голды (если в игре курс или налог на Ex отличаются)</summary>
+          <div class="flips-advanced-body">
+            <div class="flips-advanced-grid">
+              <div>
+                <label class="field-label" for="override-chaos-per-div">1 Div = X Chaos</label>
+                <input id="override-chaos-per-div" class="field-input num" type="number" min="0.01" step="0.1" placeholder="из снимка GGG" />
+              </div>
+              <div>
+                <label class="field-label" for="override-ex-per-div">1 Div = Y Ex</label>
+                <input id="override-ex-per-div" class="field-input num" type="number" min="0.1" step="1" placeholder="из снимка GGG" />
+              </div>
+              <div>
+                <label class="field-label" for="gold-cost-ex">Голда за 1 Ex</label>
+                <input id="gold-cost-ex" class="field-input num" type="number" min="0" step="5" value="120" />
+              </div>
+              <div>
+                <label class="field-label" for="gold-cost-chaos">Голда за 1 Chaos</label>
+                <input id="gold-cost-chaos" class="field-input num" type="number" min="0" step="5" value="160" />
+              </div>
+              <div>
+                <label class="field-label" for="gold-cost-div">Голда за 1 Div</label>
+                <input id="gold-cost-div" class="field-input num" type="number" min="0" step="20" value="800" />
+              </div>
+              <div>
+                <label class="field-label" for="gold-cost-item">Голда за 1 предмет</label>
+                <input id="gold-cost-item" class="field-input num" type="number" min="0" step="20" value="300" />
+              </div>
+            </div>
+            <div class="flips-advanced-actions">
+              <button id="reset-rates-btn" class="btn btn-sm" type="button">Сбросить к курсам снимка GGG</button>
+            </div>
+          </div>
+        </details>
+
+        <!-- Bank Summary Bar & Goal Progress -->
+        <div class="flips-bank-summary">
+          <div class="flips-bank-metrics">
+            <div class="flips-bank-metric">
+              <span class="flips-metric-label">Банк (с учётом сегодня)</span>
+              <strong class="flips-metric-val num" id="bank-total-div">— Div</strong>
+              <span class="flips-metric-equiv num" id="bank-total-equiv">≈ — Chaos · — Ex (весь банк целиком)</span>
+            </div>
+            <div class="flips-bank-metric">
+              <span class="flips-metric-label">Осталось до цели</span>
+              <strong class="flips-metric-val num" id="bank-remaining-div">— Div</strong>
+            </div>
+            <div class="flips-bank-metric">
+              <span class="flips-metric-label">Лимит голды на +1 Div</span>
+              <strong class="flips-metric-val num" id="bank-gold-limit">~—</strong>
+            </div>
+          </div>
+
+          <div class="flips-progress-wrap" aria-label="Прогресс к цели">
+            <div class="flips-progress-track">
+              <div class="flips-progress-fill" id="bank-progress-bar" style="width: 0%;"></div>
+            </div>
+            <span class="flips-progress-pct num" id="bank-progress-pct">0%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Loading Error -->
+      <section id="flips-error" class="callout callout-crimson flips-error-box" role="alert" hidden>
+        <div class="callout-title">Не удалось загрузить снимок биржи</div>
+        <p id="flips-error-text">Проверь подключение или наличие файла <code>./data/gold-flips.json</code>.</p>
+        <div class="flips-error-actions">
+          <button id="flips-retry-btn" class="btn btn-primary btn-sm" type="button">Повторить</button>
+        </div>
+      </section>
+
+      <!-- 2. Advisor & Chaos vs Ex Comparison -->
+      <section class="flips-advisor-panel" id="flips-advisor-panel" aria-label="Советник под мой банк и сравнение Chaos vs Ex">
+        <div class="flips-section-head">
+          <div>
+            <h2>Советник под мой банк: Chaos vs Ex прямо сейчас</h2>
+            <p class="flips-section-sub">Считается по живому снимку GGG CDN с учётом твоих ставок голды и размера банка.</p>
+          </div>
+        </div>
+
+        <div class="flips-compare-grid">
+          <div class="flips-contour-card" id="contour-chaos-card">
+            <div class="flips-contour-head">
+              <span class="flips-route-icons">
+                <img src="./assets/icons/chaos.png" alt="Chaos" />
+                <span>&harr;</span>
+                <img src="./assets/icons/divine.png" alt="Div" />
+              </span>
+              <h3>Контур Chaos &harr; Div</h3>
+            </div>
+            <div class="flips-contour-stats">
+              <div><span>Топ-3 слота:</span> <strong class="num" id="contour-chaos-divhr">— Div/ч</strong></div>
+              <div><span>Средний конс. %:</span> <strong class="num" id="contour-chaos-spread">—%</strong></div>
+              <div><span>Голда / +1 Div:</span> <strong class="num" id="contour-chaos-gold">—</strong></div>
+            </div>
+          </div>
+
+          <div class="flips-contour-card" id="contour-ex-card">
+            <div class="flips-contour-head">
+              <span class="flips-route-icons">
+                <img src="./assets/icons/exalted-orb.png" alt="Ex" />
+                <span>&harr;</span>
+                <img src="./assets/icons/divine.png" alt="Div" />
+              </span>
+              <h3>Контур Ex &harr; Div</h3>
+            </div>
+            <div class="flips-contour-stats">
+              <div><span>Топ-3 слота:</span> <strong class="num" id="contour-ex-divhr">— Div/ч</strong></div>
+              <div><span>Средний конс. %:</span> <strong class="num" id="contour-ex-spread">—%</strong></div>
+              <div><span>Голда / +1 Div:</span> <strong class="num" id="contour-ex-gold">—</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flips-verdict-banner" id="advisor-verdict">
+          <strong id="advisor-verdict-headline">Загрузка анализа контуров...</strong>
+          <span id="advisor-verdict-detail"></span>
+        </div>
+
+        <div class="flips-prep-panel" id="advisor-prep-panel" hidden></div>
+
+        <div class="flips-advisor-slots-head">
+          <h3>Рекомендованные слоты под твой банк (5–7 шт.)</h3>
+          <span class="flips-section-sub">Партия ≈ 6% часового оборота, ограничена бюджетом слота.</span>
+        </div>
+        <div class="flips-advisor-grid" id="advisor-slots-grid">
+          <div class="flips-empty-card">Загрузка рекомендованных слотов...</div>
+        </div>
+      </section>
+
+      <!-- 3. Workspace: Live Alt Calculator + Active Orders Tracker (N / 10) -->
+      <section class="flips-workspace-grid" aria-label="Калькулятор живого стакана и трекер ордеров">
+        <!-- Live Alt Order-Book Calculator -->
+        <div class="flips-calc-panel" id="flips-calculator">
+          <div class="flips-calc-head">
+            <div class="flips-calc-item">
+              <span class="inv-slot slot-gold">
+                <img id="calc-item-icon" src="./assets/icons/divine.png" alt="Выбранный предмет" />
+              </span>
+              <div class="flips-calc-item-body">
+                <div class="flips-calc-item-title">
+                  <input
+                    id="calc-item-name"
+                    class="flips-calc-name-input"
+                    type="text"
+                    placeholder="Впиши свой лот или выбери в таблице..."
+                    aria-label="Название предмета в калькуляторе"
+                    autocomplete="off"
+                  />
+                  <button id="calc-copy-btn" class="flips-copy-btn" type="button" title="Скопировать EN-название для поиска в игре" hidden>Копировать EN</button>
+                </div>
+                <div class="flips-calc-item-sub" id="calc-item-meta">
+                  Кликни по слоту/таблице или впиши любой свой лот вручную и выбери маршрут ниже.
+                </div>
+              </div>
+            </div>
+
+            <div class="flips-calc-routes" role="group" aria-label="Маршрут сделки в калькуляторе">
+              <button class="flips-calc-route-btn" type="button" data-calc-route="chaos-to-div">Chaos &rarr; Div</button>
+              <button class="flips-calc-route-btn" type="button" data-calc-route="div-to-chaos">Div &rarr; Chaos</button>
+              <button class="flips-calc-route-btn is-active" type="button" data-calc-route="ex-to-div">Ex &rarr; Div</button>
+              <button class="flips-calc-route-btn" type="button" data-calc-route="div-to-ex">Div &rarr; Ex</button>
+              <button class="flips-calc-route-btn" type="button" data-calc-route="in-pair">Внутри пары</button>
+            </div>
+          </div>
+
+          <!-- Turnover & Market Share Bar -->
+          <div class="flips-market-bar" id="calc-market-bar">
+            <div class="flips-market-bar-left num">
+              <span id="calc-market-turnover">Рынок: — шт/ч (— Div/ч)</span>
+              <span class="flips-market-upm" id="calc-market-upm" hidden>Оборот: — шт/мин</span>
+              <span class="flips-market-fill" id="calc-market-fill" hidden></span>
+            </div>
+            <span class="badge num" id="calc-market-share-badge">Твоя партия: —% часа</span>
+          </div>
+
+          <!-- Dense Wall Position Switch (Front vs In-Wall) -->
+          <div class="flips-wall-mode-bar" role="group" aria-label="Позиция относительно плотной стенки Competing">
+            <span class="flips-wall-mode-label">Позиция к стенке (<code>Competing</code>):</span>
+            <div class="flips-wall-mode-toggle">
+              <button id="wall-mode-front" class="flips-wall-mode-btn is-active" type="button" data-wall-mode="front">Перед стенкой (1-й)</button>
+              <button id="wall-mode-inwall" class="flips-wall-mode-btn" type="button" data-wall-mode="in-wall">В стенку (ждать)</button>
+            </div>
+          </div>
+
+          <!-- Step 1: Buy -->
+          <div class="flips-step-box">
+            <div class="flips-step-head">
+              <strong>Шаг 1 &middot; Покупка (<span id="calc-step1-cur-label">Ex</span> &rarr; предмет)</strong>
+              <div class="flips-fmt-toggle" role="group" aria-label="Формат цены покупки">
+                <button id="buy-fmt-item-per-cur" class="flips-fmt-btn is-active" type="button" data-buy-fmt="item-per-cur">1 шт : X Ex</button>
+                <button id="buy-fmt-cur-per-item" class="flips-fmt-btn" type="button" data-buy-fmt="cur-per-item">1 Ex : X шт</button>
+              </div>
+            </div>
+
+            <div class="flips-step1-grid">
+              <div>
+                <label class="field-label" for="calc-buy-price" id="calc-buy-price-label">Плотная стенка покупки (Competing)</label>
+                <div class="flips-input-action-row">
+                  <input id="calc-buy-price" class="field-input num" type="number" min="0" step="any" value="3.1" />
+                  <button id="calc-buy-bump-btn" class="btn btn-sm flips-bump-btn" type="button" title="Сдвинуть стенку покупки на +1%">+1%</button>
+                </div>
+                <div class="flips-field-hint num" id="calc-buy-hint">Введи цену плотной стенки из Competing &middot; VWAP: —</div>
+              </div>
+
+              <div>
+                <label class="field-label" for="calc-units">Количество (шт.)</label>
+                <input id="calc-units" class="field-input num" type="number" min="1" step="1" value="10" />
+                <div class="flips-field-hint">Связано с бюджетом</div>
+              </div>
+
+              <div>
+                <label class="field-label" for="calc-budget">
+                  Бюджет (<span id="calc-budget-unit">Ex</span>)
+                </label>
+                <input id="calc-budget" class="field-input num" type="number" min="0" step="any" value="300" />
+                <div class="flips-field-hint">Связано со штуками</div>
+              </div>
+            </div>
+
+            <div class="flips-qty-presets" id="calc-qty-presets" hidden></div>
+
+            <div class="flips-whole-pair-bar" id="calc-buy-whole-bar">
+              <span class="flips-pair-tag">В окно биржи (Покупка):</span>
+              <span class="flips-pair-pill num" id="calc-buy-whole-text">I WANT — &middot; I HAVE —</span>
+            </div>
+          </div>
+
+          <!-- Breakeven Callout -->
+          <div class="flips-breakeven-bar" id="calc-breakeven-bar">
+            <strong>Точка в ноль (ниже не продавать!):</strong>
+            <span class="num" id="calc-breakeven-text">—</span>
+          </div>
+
+          <!-- Step 2: Sell -->
+          <div class="flips-step-box">
+            <div class="flips-step-head">
+              <strong>Шаг 2 &middot; Продажа (предмет &rarr; <span id="calc-step2-cur-label">Div</span>)</strong>
+              <div class="flips-fmt-toggle" role="group" aria-label="Формат цены продажи">
+                <button id="sell-fmt-cur-per-item" class="flips-fmt-btn is-active" type="button" data-sell-fmt="cur-per-item">1 Div : X шт</button>
+                <button id="sell-fmt-item-per-cur" class="flips-fmt-btn" type="button" data-sell-fmt="item-per-cur">1 шт : X Div</button>
+              </div>
+            </div>
+
+            <div class="flips-step2-grid">
+              <div>
+                <label class="field-label" for="calc-sell-price" id="calc-sell-price-label">Плотная стенка продажи (Competing)</label>
+                <input id="calc-sell-price" class="field-input num" type="number" min="0" step="any" value="70" />
+                <div class="flips-field-hint num" id="calc-sell-hint">Введи цену плотной стенки из Competing &middot; VWAP: —</div>
+              </div>
+
+              <div class="flips-whole-pair-col">
+                <div class="flips-whole-pair-bar" id="calc-sell-whole-bar">
+                  <span class="flips-pair-tag">В окно биржи (Продажа):</span>
+                  <span class="flips-pair-pill num" id="calc-sell-whole-text">I WANT — &middot; I HAVE —</span>
+                </div>
+                <div class="flips-alt-pairs" id="calc-sell-alt-pairs"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side-by-Side Comparison: Front vs In-Wall -->
+          <div class="flips-wall-compare" id="calc-wall-compare" aria-live="polite">
+            <div class="flips-wall-compare-grid">
+              <button type="button" class="flips-wall-card is-active" id="wall-card-front" data-wall-mode="front">
+                <div class="flips-wall-card-head">
+                  <span class="flips-wall-card-title">🟢 Перед стенкой (1-й)</span>
+                  <strong class="flips-wall-card-profit num" id="wall-front-profit">—</strong>
+                </div>
+                <div class="flips-wall-card-orders num" id="wall-front-orders">Покупка: — &middot; Продажа: —</div>
+              </button>
+
+              <button type="button" class="flips-wall-card" id="wall-card-inwall" data-wall-mode="in-wall">
+                <div class="flips-wall-card-head">
+                  <span class="flips-wall-card-title">⚪ В стенку (ждать)</span>
+                  <strong class="flips-wall-card-profit num" id="wall-inwall-profit">—</strong>
+                </div>
+                <div class="flips-wall-card-orders num" id="wall-inwall-orders">Покупка: — &middot; Продажа: —</div>
+              </button>
+            </div>
+            <div class="flips-wall-verdict" id="wall-compare-verdict">Введите цены плотных стенок из Competing (Alt)</div>
+          </div>
+
+          <!-- Calculator Result KPIs -->
+          <div class="flips-calc-kpis" aria-live="polite">
+            <div class="flips-kpi" id="kpi-profit-card">
+              <div class="flips-kpi-label">Чистая прибыль</div>
+              <div class="flips-kpi-val num" id="kpi-profit-div">— Div</div>
+              <div class="flips-kpi-sub num" id="kpi-profit">—</div>
+            </div>
+
+            <div class="flips-kpi" id="kpi-roi-card">
+              <div class="flips-kpi-label">Светофор / ROI</div>
+              <div class="flips-kpi-val num" id="kpi-roi">—%</div>
+              <div class="flips-kpi-sub" id="kpi-roi-label">на вложенное</div>
+            </div>
+
+            <div class="flips-kpi">
+              <div class="flips-kpi-label">Вложил &rarr; Получишь</div>
+              <div class="flips-kpi-val num" id="kpi-spend">—</div>
+              <div class="flips-kpi-sub num" id="kpi-revenue">—</div>
+            </div>
+
+            <div class="flips-kpi" id="kpi-gold-card">
+              <div class="flips-kpi-label">Голда на круг</div>
+              <div class="flips-kpi-val num" id="kpi-gold-round">—</div>
+              <div class="flips-kpi-sub num" id="kpi-gold-per-div">— / +1 Div</div>
+            </div>
+          </div>
+
+          <div class="flips-calc-footer">
+            <div class="flips-calc-units-summary num" id="kpi-units-summary">Партия: — шт.</div>
+            <button id="calc-add-order-btn" class="btn btn-primary" type="button">+ В мои ордера</button>
+          </div>
+        </div>
+
+        <!-- 4. Active Orders Tracker (N / 10) -->
+        <aside class="flips-orders-panel" id="flips-orders-panel" aria-label="Трекер моих активных ордеров">
+          <div class="flips-orders-head">
+            <div>
+              <h2>Мои активные ордера <span class="badge badge-gold num" id="orders-slot-counter">0 / 10</span></h2>
+              <div class="flips-today-earned num" id="orders-today-earned">Заработано сегодня: +0 Div (0 сделок)</div>
+            </div>
+          </div>
+
+          <div class="flips-orders-toolbar">
+            <button id="orders-clear-closed-btn" class="btn btn-sm" type="button">Очистить закрытые</button>
+            <button id="orders-reset-day-btn" class="btn btn-sm" type="button">Сбросить день</button>
+          </div>
+
+          <div class="flips-orders-list" id="orders-list">
+            <div class="flips-empty-card">Пока нет ордеров. Выбери пару в советнике или таблице и нажми «+ В мои ордера».</div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Honest Calibration Guide -->
+      <details class="callout callout-gold flips-calibration">
+        <summary class="callout-title" style="cursor:pointer;">Памятка калибровки по живому стакану Alt (раскрыть)</summary>
+        <p style="font-size:13.5px; margin-top:8px;">
+          Снимок <strong>GGG CDN</strong> обновляется раз в час и показывает среднюю цену сделок (<strong>VWAP</strong>), а не мгновенный стакан.
+          Перед выставлением ордера в игре наведи на <strong>Market Ratio</strong> с зажатым <code>Alt</code>:
+        </p>
+        <div class="flips-calibration-grid">
+          <div class="flips-cal-step">
+            <strong>1. Покупка: +1% перед стенкой Competing</strong>
+            Смотри верхнюю стенку <em>Competing Trades</em> и жми «+1% перед стенкой», чтобы твоя заявка исполнялась первой.
+          </div>
+          <div class="flips-cal-step">
+            <strong>2. Продажа: -1 шаг ниже стены Available</strong>
+            Найди крупную стену в <em>Available Trades</em> и выбери ровную целую пару чуть ниже неё — так ордер уйдёт быстрее.
+          </div>
+          <div class="flips-cal-step">
+            <strong>3. Лимит 10 слотов и доля рынка</strong>
+            Держи размер одной партии до <code>10%</code> часового оборота (зелёный бейдж), чтобы не зависать в стакане на часах.
+          </div>
+        </div>
+      </details>
+
+      <!-- 5. Screener Table -->
+      <section id="flips-screener-section" aria-label="Скринер пар биржи">
+        <div class="flips-route-tabs" role="tablist" aria-label="Маршруты свапа валюты">
+          <button
+            class="flips-route-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-route="ex-to-div"
+          >
+            <span class="flips-route-tab-title">Ex &rarr; Div</span>
+            <span class="flips-route-tab-sub">Слив голды: Exalt &rarr; Divine</span>
+          </button>
+
+          <button
+            class="flips-route-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-route="chaos-to-div"
+          >
+            <span class="flips-route-tab-title">Chaos &rarr; Div</span>
+            <span class="flips-route-tab-sub">За Chaos &rarr; в Divine</span>
+          </button>
+
+          <button
+            class="flips-route-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-route="div-to-ex"
+          >
+            <span class="flips-route-tab-title">Div &rarr; Ex</span>
+            <span class="flips-route-tab-sub">Обратный перегон: Divine &rarr; Exalt</span>
+          </button>
+
+          <button
+            class="flips-route-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-route="div-to-chaos"
+          >
+            <span class="flips-route-tab-title">Div &rarr; Chaos</span>
+            <span class="flips-route-tab-sub">Обратный перегон: Divine &rarr; Chaos</span>
+          </button>
+
+          <button
+            class="flips-route-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-route="in-pair-ex"
+          >
+            <span class="flips-route-tab-title">Внутри пары Ex</span>
+            <span class="flips-route-tab-sub">Ликвидные стаканы Ex &rarr; Ex</span>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="flips-filters">
+          <div>
+            <label class="field-label" for="flips-search">Поиск по названию (EN / категория)</label>
+            <input
+              id="flips-search"
+              class="field-input"
+              type="search"
+              placeholder="Например: Gemcutter, Omen, Essence, Catalyst..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div>
+            <label class="field-label" for="flips-category">Категория</label>
+            <select id="flips-category" class="field-select">
+              <option value="all">Все категории</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="flips-sort">Сортировка</label>
+            <select id="flips-sort" class="field-select">
+              <option value="score">Баланс (Score)</option>
+              <option value="spread">Макс. спред %</option>
+              <option value="liquidity">Макс. оборот</option>
+              <option value="gold">Макс. расход голды</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flips-toggles-row">
+          <div class="flips-toggle-group">
+            <label class="flips-toggle-label">
+              <input id="flips-gold-only" type="checkbox" />
+              <span>🔥 Много голды (High Gold Moat)</span>
+            </label>
+
+            <label class="flips-toggle-label">
+              <input id="flips-high-liq" type="checkbox" />
+              <span>Только высокая ликвидность 🟢</span>
+            </label>
+          </div>
+
+          <div class="flips-meta-right">
+            <strong id="flips-count" class="num" aria-live="polite">Загрузка...</strong>
+            <button id="flips-reset-btn" class="btn btn-sm" type="button">Сбросить</button>
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="flips-table-wrap">
+          <table class="flips-table" aria-label="Таблица пар свапа валюты">
+            <thead>
+              <tr>
+                <th>Предмет (клик &rarr; калькулятор)</th>
+                <th>Категория</th>
+                <th id="th-buy-col">Покупка (VWAP)</th>
+                <th id="th-sell-col">Продажа (VWAP)</th>
+                <th id="th-spread-col">Спред (ориентир / VWAP)</th>
+                <th>Оборот / час (шт/ч)</th>
+                <th>Ликвидность и Голда</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody id="flips-tbody">
+              <tr>
+                <td class="flips-empty-cell" colspan="8">Загрузка снимка GGG CDN...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>PoE 2 Field Guide &middot; Штаб Hideout-трейдера и Gold Flips (1.0.1 Conquerors of Wraeclast)</span>
+    <span><a href="./index.html">&larr; Главная</a> &middot; <a href="./farming.html">Фарм и Атлас &rarr;</a></span>
+  </footer>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/js/common.js"></script>
+  <script type="module" src="./assets/js/flips.js"></script>
+</body>
+</html>

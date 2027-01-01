@@ -3,6 +3,8 @@ name: Deploy PoE 2 Field Guide to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: '15 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,6 +25,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Refresh hourly Gold Flips snapshot (best-effort)
+        run: |
+          python3 scripts/build_gold_flips.py --fetch --best-effort
+          python3 scripts/build_gold_flips.py --check
       - name: Assemble clean static site (_site)
         run: |
           mkdir -p _site
