@@ -105,7 +105,7 @@
                 <td><strong>Grand Expedition / Logbooks</strong></td>
                 <td class="num"><strong style="color:var(--gold);">50–80+ Div/ч</strong></td>
                 <td>Средние (логбуки + ролл)</td>
-                <td>Ровный, предсказуемый доход без зависимости от одного джекпота</td>
+                <td>Ровный, предсказуемый доход без зависимости от одного крупного дропа</td>
                 <td>Требует понимания цепочек взрывов и правильной прокрутки логбуков</td>
               </tr>
               <tr>
@@ -511,6 +511,83 @@
               <li><strong>Запреты патча 1.0.1.1:</strong> никаких <em>Liege/Sovereign</em> на броне; не жечь <em>Omen of Light (22.95d)</em> на конвейере; не заходить в <em>Solar Amulet</em> (20 катализаторов) до <strong>150+ Div</strong>; не делать основой кольца (<code>50.8%</code> брик) и не масштабировать 3-к-1 <em>Refined Catalysts</em> без ручного теста.</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <!-- Section 3.6: Boss Keys, Waystones T15/T16 & Civil Contentment (1.0.1) -->
+      <section class="section-block" id="boss-keys" aria-label="Босс-проходки, вейстоуны T15/T16 и секрет Civil Contentment (1.0.1)">
+        <div class="section-head">
+          <h2>Босс-проходки, вейстоуны T15/T16 и секрет Civil Contentment (1.0.1)</h2>
+          <span class="section-sub">Сверено с патчноутами 1.0.0 / 1.0.0c, poe2db.tw и данными Атласа</span>
+        </div>
+
+        <div class="entry-split" style="margin-bottom:14px;">
+          <div class="callout callout-crimson" style="margin:0;">
+            <div class="callout-title">Нерф 1.0.0: таблички больше НЕ бустят Crisis Fragments</div>
+            <p style="font-size:13.5px;margin:0;">
+              С патча <strong>1.0.0</strong> свойство табличек <code>% Waystones found in Area</code> <strong>перестало</strong> влиять на дроп
+              <code>Ancient / Faded / Weathered Crisis Fragment</code>, <code>Origin Cradle</code> и <code>Origin Spark</code>.
+              Работает <strong>только <code>Waystone Drop Chance %</code> на самом путевом камне</strong> (6–8 модов + пропитка <em>Liquid Envy</em>).
+            </p>
+          </div>
+
+          <div class="callout callout-gold" style="margin:0;">
+            <div class="callout-title">Civil Contentment («Гражданская удовлетворённость», Warlord's Vendetta)</div>
+            <p style="font-size:13.5px;margin:0;">
+              Нод Глобального Атласа (<code>id=28472</code>) даёт <code>City Areas</code> <strong>20%</strong> шанс вторжения другой фракции и ещё <strong>20%</strong> шанс на вторжение босса Цитадели (итого <strong>~4%</strong> на городскую карту).
+              В самой Цитадели это спавнит <strong>второго босса</strong> (итого <strong>3–4 фрагмента</strong> за заход), а на обычной городской карте рядом с Цитаделью — настоящий <code>Crisis Fragment</code>.
+              Внимание: боссы из <em>Lord of the Runes</em> (<code>Summoning Circle</code>) фрагменты обычно <strong>не дропают</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Проходка / Фрагмент</th>
+                <th>Что реально бустит</th>
+                <th>Что не влияет / миф</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Crisis Fragments</strong><br /><span style="font-size:12px;color:var(--ink-muted);">Цитадели &rarr; Arbiter; также Origin Cradle / Spark</span></td>
+                <td><strong>Только <code>Waystone Drop Chance %</code> на самом вейстоуне</strong> (6–8 mod + <em>Liquid Envy</em>), вход T15+; нод <em>Civil Contentment</em> (2-й босс).</td>
+                <td>В 1.0 таблички на <code>% Waystones found</code> <strong>не работают</strong>. Сам тир <code>T16</code> и тег <code>Corrupted</code> без высокого <code>% Waystone Drop</code> бонуса не дают.</td>
+              </tr>
+              <tr>
+                <td><strong>Signets / Bloodvials</strong><br /><span style="font-size:12px;color:var(--ink-muted);">Замки 1.0: Eldra, Rithva &rarr; Sevira</span></td>
+                <td>Прогрессия осад замков и порог <strong>T15+ Waystone</strong> (достаточно даже белого T15).</td>
+                <td><code>Waystone Drop Chance %</code>, 8-mod осквернение и ап <code>T15 &rarr; T16</code> (нет подтверждённого буста).</td>
+              </tr>
+              <tr>
+                <td><strong>Breach &amp; Simulacrum Splinters</strong><br /><span style="font-size:12px;color:var(--ink-muted);">Xesht, Simulacrum</span></td>
+                <td><strong>Жирный 8-mod T15/T16:</strong> <code>Pack Size</code>, <code>Quantity</code> на вейстоуне, <code>Rare Monsters</code>, профильные таблички и Атлас (для Delirium минимум T11+).</td>
+                <td><code>Item Rarity</code> (не влияет на сплинтеры), <code>Waystone Drop Chance %</code>, сам тег <code>Corrupted</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>An Audience with the King</strong><br /><span style="font-size:12px;color:var(--ink-muted);">Ritual &rarr; The King in the Mists</span></td>
+                <td><strong>Area Level 79+</strong>, дерево и таблички Ритуала (<em>Freedom of Faith</em>, &ge;56% скидки отсрочки); <code>Pack Size</code> косвенно (больше дани на рероллы).</td>
+                <td><code>Waystone Drop Chance %</code>, <code>Item Rarity</code>, ап <code>T15 &rarr; T16</code> сверх 79+, сам тег <code>Corrupted</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Expedition Logbook</strong><br /><span style="font-size:12px;color:var(--ink-muted);">Olroth</span></td>
+                <td><strong>Area Level 79+</strong> (спавн Olroth), число <em>Runic Monsters</em>, цепочка <em>Remnants</em>, дерево и таблички Expedition (<code>Logbook Quantity</code>).</td>
+                <td><code>Waystone Drop Chance %</code>, <code>Item Rarity</code>, ап <code>T15 &rarr; T16</code> сверх порога 79.</td>
+              </tr>
+              <tr>
+                <td><strong>Djinn Barya / Inscribed Ultimatum</strong><br /><span style="font-size:12px;color:var(--ink-muted);">4 этажа / 10 раундов &rarr; Fates</span></td>
+                <td>Порог <strong>Area Level 75+</strong> (80+ для Barya 80: <code>T16</code> или <code>T15 + Irradiated</code>), <code>Pack Size</code> и скорость клира. <em>Fates</em> — 100% за 10-ю комнату.</td>
+                <td><code>Waystone Drop Chance %</code>, <code>Item Rarity</code>, тег <code>Corrupted</code>, Атлас-ноды (нет прямого буста).</td>
+              </tr>
+              <tr>
+                <td><strong>Kulemak's Invitation</strong><br /><span style="font-size:12px;color:var(--ink-muted);">Abyss &rarr; Vessel of Kulemak</span></td>
+                <td><strong>Area Level 79+</strong> (спавн командиров в <em>Abyssal Depths</em>) + таблички/Атлас на число Бездн. Дроп с командира — <strong>100%</strong>.</td>
+                <td><code>Waystone Drop Chance %</code>, <code>Item Rarity</code>, 8-mod, ап <code>T15 &rarr; T16</code> сверх 79.</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 

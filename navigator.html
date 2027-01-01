@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Библиотека рецептов крафта — PoE 2 Field Guide (1.0.1)</title>
-  <meta name="description" content="Интерактивная библиотека рецептов и деревьев решений крафта Path of Exile 2 (1.0.1): пошаговый алгоритм «Что выпало?», счётчик Divine, откат шагов и шпаргалка всей схемы." />
+  <title>Досье предметов и Шпаргалка опознания — PoE 2 Field Guide (1.0.1)</title>
+  <meta name="description" content="Досье предметов v2 и 3-секундная шпаргалка опознания лута для Path of Exile 2 (1.0.1 Conquerors of Wraeclast): тиры модов EN/RU, игровые тултипы, пути крафта и источники реагентов." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Библиотека рецептов крафта — PoE 2 Field Guide" />
-  <meta property="og:description" content="Выбирай рецепт, отмечай что выпало на каждом шаге и веди учёт потраченных Divine без лишних вкладок." />
+  <meta property="og:title" content="Досье предметов и Шпаргалка опознания — PoE 2 Field Guide" />
+  <meta property="og:description" content="9 предметных досье, 23 пути крафта, игровые тултипы PoE 2 и справочник быстрого опознания дропа в патче 1.0.1." />
   <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
   <link rel="stylesheet" href="./assets/css/style.css" />
   <link rel="stylesheet" href="./assets/css/navigator.css" />
@@ -30,10 +30,10 @@
       <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
         <a class="nav-link" href="./index.html">Главная</a>
         <a class="nav-link is-active" href="./navigator.html">Библиотека рецептов</a>
-        <a class="nav-link" href="./crafting.html">Крафт</a>
-        <a class="nav-link" href="./farming.html">Фарм</a>
-        <a class="nav-link" href="./uniques.html">Уники</a>
-        <a class="nav-link" href="./atlas-helper.html">Атлас</a>
+        <a class="nav-link" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
+        <a class="nav-link" href="./uniques.html">152 Уника</a>
+        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
       </nav>
 
       <div class="header-controls">
@@ -52,141 +52,192 @@
     <article class="parchment-page">
       <header class="page-header">
         <div>
-          <span class="wax-seal">CRAFT NAVIGATOR &middot; 1.0.1</span>
-          <h1>Библиотека рецептов крафта</h1>
+          <span class="wax-seal">ITEM DOSSIERS v2 &middot; 1.0.1</span>
+          <h1>Библиотека рецептов и Досье предметов</h1>
           <p>
-            Пошаговый навигатор по проверенным рецептам Path of Exile 2: выбирай предмет, отмечай, что выпало на каждом шаге,
-            контролируй вложенные Divine и в любой момент переключайся на полную шпаргалку схемы.
+            Полные досье по предметам Path of Exile 2 (базы, тиры модов EN/RU, игровые тултипы, пути крафта и источники реагентов)
+            и 3-секундная шпаргалка опознания лута на карте.
           </p>
         </div>
-        <div class="recipe-metrics-row" id="nav-meta-badges">
-          <span class="badge badge-gold num" id="nav-meta-count">Загрузка каталога...</span>
-          <span class="badge badge-emerald" id="nav-meta-patch">Патч 1.0.1</span>
+        <div class="dos-meta-badges" id="dos-meta-badges">
+          <span class="badge badge-gold num" id="dos-meta-count">Загрузка каталога...</span>
+          <span class="badge badge-emerald" id="dos-meta-patch">Патч 1.0.1</span>
         </div>
       </header>
 
+      <!-- Main Section Switcher: Dossiers vs ID Cheatsheet -->
+      <div class="dos-main-tabs" role="tablist" aria-label="Разделы библиотеки">
+        <button
+          id="main-tab-dossiers"
+          class="dos-main-tab is-active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="section-dossiers"
+          data-main-tab="dossiers"
+        >
+          <span class="dos-main-tab-title">Досье предметов</span>
+          <span class="dos-main-tab-sub num" id="main-tab-dossiers-count">9 предметов &middot; 23 пути</span>
+        </button>
+
+        <button
+          id="main-tab-cheatsheet"
+          class="dos-main-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="section-cheatsheet"
+          data-main-tab="cheatsheet"
+        >
+          <span class="dos-main-tab-title">Шпаргалка опознания (3 секунды)</span>
+          <span class="dos-main-tab-sub">Вечные правила &middot; Мета 1.0.1 &middot; Поправки</span>
+        </button>
+      </div>
+
       <!-- Deep-link not-found notice -->
-      <div id="nav-not-found" class="callout callout-crimson nav-notice" role="status" hidden>
-        <div class="nav-notice-body">
-          <div class="callout-title">Рецепт не найден</div>
-          <p id="nav-not-found-text">Указанный в ссылке рецепт отсутствует в каталоге.</p>
+      <div id="nav-not-found" class="callout callout-crimson dos-notice" role="status" hidden>
+        <div class="dos-notice-body">
+          <div class="callout-title">Предмет не найден</div>
+          <p id="nav-not-found-text">Указанный в ссылке предмет отсутствует в каталоге.</p>
         </div>
         <button id="nav-not-found-close" class="btn btn-sm" type="button">Скрыть</button>
       </div>
 
       <!-- Data loading error -->
-      <section id="nav-error" class="callout callout-crimson nav-error-box" role="alert" hidden>
-        <div class="callout-title">Не удалось загрузить каталог рецептов</div>
-        <p id="nav-error-text">Проверь подключение или наличие файла <code>./data/craft-trees.json</code>.</p>
-        <div class="nav-error-actions">
+      <section id="nav-error" class="callout callout-crimson dos-error-box" role="alert" hidden>
+        <div class="callout-title">Не удалось загрузить каталог досье</div>
+        <p id="nav-error-text">Проверь подключение или наличие файла <code>./data/dossiers.json</code>.</p>
+        <div class="dos-error-actions">
           <button id="nav-retry-btn" class="btn btn-primary btn-sm" type="button">Повторить загрузку</button>
         </div>
       </section>
 
-      <!-- Showcase View -->
-      <section id="nav-showcase" aria-label="Каталог рецептов крафта">
-        <div class="nav-toolbar">
-          <div class="nav-search-field">
-            <label class="field-label" for="nav-search">Поиск (RU / EN / теги / источник)</label>
-            <input
-              id="nav-search"
-              class="field-input"
-              type="search"
-              placeholder="Например: перчатки, Massive Mitts, Horror, кольцо, Sinistral..."
-              autocomplete="off"
-            />
+      <!-- ====================================================================
+           SECTION 1: ITEM DOSSIERS (Showcase + Full Dossier View)
+           ==================================================================== -->
+      <section id="section-dossiers" role="tabpanel" aria-labelledby="main-tab-dossiers">
+        <!-- Showcase View -->
+        <div id="dos-showcase">
+          <div class="dos-toolbar">
+            <div class="dos-search-field">
+              <label class="field-label" for="dos-search">Поиск по предметам, модам EN/RU и путям крафта</label>
+              <input
+                id="dos-search"
+                class="field-input"
+                type="search"
+                placeholder="Например: Emerald, перчатки, Massive Mitts, Attack Speed, Horror..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div>
+              <label class="field-label" for="dos-budget">Бюджет</label>
+              <select id="dos-budget" class="field-select">
+                <option value="all">Все</option>
+                <option value="low">До 15 Div</option>
+                <option value="mid">30–70 Div</option>
+                <option value="high">120+ Div</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="field-label" for="dos-status">Статус</label>
+              <select id="dos-status" class="field-select">
+                <option value="all">Все</option>
+                <option value="active">Рабочий</option>
+                <option value="caution">Осторожно / дисперсия</option>
+                <option value="hypothesis">Гипотеза</option>
+              </select>
+            </div>
           </div>
 
-          <div>
-            <label class="field-label" for="nav-budget">Бюджет</label>
-            <select id="nav-budget" class="field-select">
-              <option value="all">Все</option>
-              <option value="low">До 15 Div</option>
-              <option value="mid">30–70 Div</option>
-              <option value="high">120+ Div</option>
-            </select>
+          <div id="dos-category-chips" class="tier-chips dos-category-chips" role="group" aria-label="Фильтр по категории предметов">
+            <button class="chip-btn is-active" type="button" data-category="all">Все</button>
           </div>
 
-          <div>
-            <label class="field-label" for="nav-status">Статус</label>
-            <select id="nav-status" class="field-select">
-              <option value="all">Все</option>
-              <option value="active">Рабочий</option>
-              <option value="caution">Осторожно</option>
-              <option value="hypothesis">Гипотеза</option>
-            </select>
+          <div class="dos-meta-bar">
+            <strong id="dos-count" class="num" aria-live="polite">Загрузка каталога...</strong>
+            <button id="dos-reset-filters" class="btn btn-sm" type="button">Сбросить фильтры</button>
           </div>
+
+          <div id="dos-card-grid" class="dos-card-grid" aria-live="polite"></div>
         </div>
 
-        <div id="nav-category-chips" class="tier-chips nav-category-chips" role="group" aria-label="Фильтр по категории рецептов">
-          <button class="chip-btn is-active" type="button" data-category="all">Все</button>
-        </div>
+        <!-- Full Item Dossier v2 View -->
+        <div id="dos-detail" class="dos-detail" hidden>
+          <div class="dos-detail-topbar">
+            <button id="dos-back-btn" class="btn btn-sm" type="button">&larr; Все предметы</button>
+            <span id="dos-detail-crumb" class="dos-detail-crumb"></span>
+          </div>
 
-        <div class="uniques-meta-bar nav-meta-bar">
-          <strong id="nav-count" class="num" aria-live="polite">Загрузка рецептов...</strong>
-          <button id="nav-reset-filters" class="btn btn-sm" type="button">Сбросить фильтры</button>
+          <div id="dos-detail-content"></div>
         </div>
-
-        <div id="nav-recipe-grid" class="nav-recipe-grid" aria-live="polite"></div>
       </section>
 
-      <!-- Active Recipe Workspace -->
-      <section id="nav-workspace" class="nav-workspace" aria-label="Рабочая панель рецепта" hidden>
-        <div class="nav-workspace-top">
-          <button id="nav-back-to-list" class="btn btn-sm" type="button">&larr; Все рецепты</button>
+      <!-- ====================================================================
+           SECTION 2: ID CHEATSHEET (3 SECONDS)
+           ==================================================================== -->
+      <section id="section-cheatsheet" role="tabpanel" aria-labelledby="main-tab-cheatsheet" hidden>
+        <div id="cs-patch-note" class="callout callout-gold cs-patch-note"></div>
 
-          <div class="nav-mode-switch" role="tablist" aria-label="Режим просмотра рецепта">
+        <div class="cs-controls">
+          <div class="cs-subtabs" role="tablist" aria-label="Разделы шпаргалки опознания">
             <button
-              id="mode-btn-algorithm"
-              class="nav-mode-btn is-active"
+              id="cs-tab-evergreen"
+              class="cs-subtab is-active"
               type="button"
               role="tab"
               aria-selected="true"
-              aria-controls="nav-panel-algorithm"
-              data-mode="algorithm"
+              data-cs-tab="evergreen"
             >
-              Алгоритм («Что выпало?»)
+              Всегда и везде (Вечные правила)
             </button>
             <button
-              id="mode-btn-cheatsheet"
-              class="nav-mode-btn"
+              id="cs-tab-league"
+              class="cs-subtab"
               type="button"
               role="tab"
               aria-selected="false"
-              aria-controls="nav-panel-cheatsheet"
-              data-mode="cheatsheet"
+              data-cs-tab="league"
             >
-              Вся схема целиком (Шпаргалка)
+              Лига 1.0.1 (Мета и горячие базы)
+            </button>
+            <button
+              id="cs-tab-corrections"
+              class="cs-subtab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-cs-tab="corrections"
+            >
+              Поправки 1.0.1 (что изменилось)
             </button>
           </div>
-        </div>
 
-        <!-- Recipe Header -->
-        <div id="nav-recipe-header" class="nav-recipe-header paper-card-strong"></div>
-
-        <!-- Mode 1: Interactive Algorithm -->
-        <div id="nav-panel-algorithm" class="nav-panel" role="tabpanel" aria-labelledby="mode-btn-algorithm">
-          <div class="nav-algo-layout">
-            <div id="nav-step-stage" class="nav-step-stage" aria-live="polite"></div>
-            <aside class="nav-sidebar" aria-label="Прогресс и история шагов">
-              <div id="nav-tracker" class="nav-tracker paper-card-strong"></div>
-              <div id="nav-history" class="nav-history paper-card"></div>
-            </aside>
+          <div class="search-box cs-search-box">
+            <input
+              id="cs-search"
+              class="search-input"
+              type="search"
+              placeholder="Поиск по слотам, модам EN/RU, базам..."
+              autocomplete="off"
+              aria-label="Поиск по шпаргалке опознания"
+            />
+            <button id="cs-search-clear" class="search-clear" type="button" aria-label="Очистить поиск">&times;</button>
           </div>
         </div>
 
-        <!-- Mode 2: Full Cheatsheet -->
-        <div id="nav-panel-cheatsheet" class="nav-panel" role="tabpanel" aria-labelledby="mode-btn-cheatsheet" hidden>
-          <div id="nav-cheatsheet-list" class="nav-cheatsheet-list"></div>
-        </div>
+        <div id="cs-body" class="cs-body" aria-live="polite"></div>
       </section>
     </article>
   </main>
 
   <footer class="site-footer">
-    <span>PoE 2 Field Guide &middot; Библиотека рецептов крафта (1.0.1 Conquerors of Wraeclast)</span>
-    <span><a href="./index.html">&larr; Главная</a> &middot; <a href="./crafting.html">Крафт и EV-калькулятор &rarr;</a></span>
+    <span>PoE 2 Field Guide &middot; Досье предметов и Шпаргалка опознания (1.0.1 Conquerors of Wraeclast)</span>
+    <span><a href="./index.html">&larr; Главная</a> &middot; <a href="./crafting.html">Крафт 1.0.1 &rarr;</a></span>
   </footer>
+
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
 
   <script src="./assets/js/common.js"></script>
   <script type="module" src="./assets/js/navigator.js"></script>

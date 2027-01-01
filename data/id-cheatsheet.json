@@ -1,0 +1,497 @@
+{
+  "patchNote": "Актуальность: 1.0.1 Conquerors of Wraeclast (проверено по ModItem.lua, ModVeiled.lua, ModJewel.lua, Bases/*.lua и срезу poe.ninja 1.0.1).",
+  "corrections101": [
+    {
+      "slot": "Wand / Staff / Focus",
+      "title": "Кастерские +Level перенесены в ПРЕФИКСЫ и порезаны",
+      "detail": "Wand: макс +4 профильной стихии/физ/хаос (Prefix, ilvl 75) и +3 All Spell (Prefix, ilvl 60), НЕ +5. Staff: макс +5 профильной (Prefix, ilvl 78) и +4 All Spell (Prefix, ilvl 78), НЕ +7. Focus: макс +1 All Spell (Prefix, ilvl 33), НЕ +2 (доп. +1 Minion — только Desecrated Prefix ilvl 65)."
+    },
+    {
+      "slot": "Quiver",
+      "title": "На колчанах макс +1 Projectile Skills",
+      "detail": "Потолок в ModItem.lua — +1 Projectile Skills (Suffix, ilvl 5), а НЕ +2."
+    },
+    {
+      "slot": "Gloves",
+      "title": "На перчатках только +2 Melee Skills",
+      "detail": "Роллится только +2 Melee Skills (Suffix, ilvl 41). Мода +2 Projectile на перчатках в ModItem.lua нет."
+    },
+    {
+      "slot": "Belts",
+      "title": "Charm Slots убран из эксплиситов в имплисит",
+      "detail": "AdditionalCharm1/2 имеют weightVal = 0. Теперь Has (1-3) Charm Slot — это имплисит всех обычных поясов (FourBelt1–FourBelt11). Смотрите на 3 Charm Slots в шапке базы."
+    },
+    {
+      "slot": "Wand / Staff / Focus",
+      "title": "Кастерское оружие перешло на more Spell Damage",
+      "detail": "Вместо старого % increased Spell Damage в префиксе роллится more Spell Damage: Wand 52–57% (ilvl 80), Staff 88–99% (ilvl 80), Focus 20–21% (ilvl 55)."
+    },
+    {
+      "slot": "Jewels",
+      "title": "Базовый Crit Chance убран с самоцветов",
+      "detail": "В ModJewel.lua базовый Crit Chance вырезан (w=0) на всех самоцветах (в т.ч. Emerald). Остался только Crit Damage Bonus (12–18%, Suffix)."
+    }
+  ],
+  "evergreenSlots": [
+    {
+      "slot": "Greatsword / 2H Mace",
+      "slotEn": "2H Melee (Greatsword / 2H Mace / Quarterstaff)",
+      "icon": "./assets/icons/greatsword.png",
+      "levelCap": "+5 Melee (Suffix, ilvl 81; T2 +4 на ilvl 55)",
+      "flatRule": "Король — Flat Phys (T1 ilvl 75: 34-51..58-86), умножается на локальный % Phys + Hybrid % Phys. Один слабый Flat Ele на Phys-пушке — мусор.",
+      "hooks": [
+        {
+          "en": "(170-179)% increased Physical Damage",
+          "ru": "(170-179)% увеличение физ. урона (Prefix, ilvl 82)"
+        },
+        {
+          "en": "Hybrid (75-79)% Phys / Accuracy",
+          "ru": "Гибрид (75-79)% физ. урона / меткости (Prefix, ilvl 81)"
+        },
+        {
+          "en": "Adds 34-51 to 58-86 Physical Damage",
+          "ru": "Flat Phys 34-51..58-86 (Prefix, ilvl 75)"
+        },
+        {
+          "en": "+5 Melee (ilvl 81) / AS (26-28)% (ilvl 77)",
+          "ru": "+5 Melee (ilvl 81) / скорость атаки (26-28)% (ilvl 77)"
+        }
+      ],
+      "redFlags": "ilvl < 81 (нет +5 и T1 Hybrid) / < 82 (нет T1 %Phys); 1 сокет на белой базе; смешанные низкие элем-роллы без T1 Phys."
+    },
+    {
+      "slot": "Spear (1H)",
+      "slotEn": "Spear (1H)",
+      "icon": "./assets/icons/greatsword.png",
+      "levelCap": "+4 Melee ИЛИ +4 Projectile (Suffix, ilvl 81)",
+      "flatRule": "Ценится и Flat Phys (26-39..44-66, ilvl 75), и T1 Flat Ele (ilvl 81) под элем-билды.",
+      "hooks": [
+        {
+          "en": "(170-179)% increased Physical Damage",
+          "ru": "(170-179)% увеличение физ. урона (ilvl 82)"
+        },
+        {
+          "en": "+4 Melee or Projectile Skills",
+          "ru": "+4 к умениям ближнего боя или снарядов (ilvl 81)"
+        },
+        {
+          "en": "AS (26-28)% (ilvl 77) / Crit (57-66)% (ilvl 73)",
+          "ru": "Скорость атаки (26-28)% (ilvl 77) / Крит (57-66)% (ilvl 73)"
+        }
+      ],
+      "redFlags": "ilvl < 81, низкий базовый DPS, 1H база без T1 Phys/Ele + AS."
+    },
+    {
+      "slot": "Bow",
+      "slotEn": "Bow",
+      "icon": "./assets/icons/greatsword.png",
+      "levelCap": "+4 Projectile (Suffix, ilvl 81; T2 +3 на ilvl 55)",
+      "flatRule": "Flat Phys (ilvl 75) для Phys-луков, либо T1 Flat Ele (ilvl 81) для три-элем (Ice Shot / Lightning Arrow).",
+      "hooks": [
+        {
+          "en": "+(175-200)% Surpassing chance for additional Projectile",
+          "ru": "+(175-200)% шанс на дополнительный снаряд (Suffix, ilvl 82)"
+        },
+        {
+          "en": "+4 to Level of all Projectile Skills",
+          "ru": "+4 к умениям снарядов (Suffix, ilvl 81)"
+        },
+        {
+          "en": "(170-179)% increased Physical Damage",
+          "ru": "(170-179)% увеличение физ. урона (Prefix, ilvl 82)"
+        },
+        {
+          "en": "AS (17-19)% (ilvl 37) / Crit (ilvl 73)",
+          "ru": "Скорость атаки (17-19)% (ilvl 37) / Крит (ilvl 73)"
+        }
+      ],
+      "redFlags": "ilvl < 81–82 (нет +4 и доп. снаряда / T1 %Phys); нет ни высокого Phys, ни три-элем."
+    },
+    {
+      "slot": "Crossbow",
+      "slotEn": "Crossbow",
+      "icon": "./assets/icons/greatsword.png",
+      "levelCap": "+5 Projectile (Suffix, ilvl 81; T2 +4 на ilvl 55)",
+      "flatRule": "Flat Phys (34-51..58-86, ilvl 75) или T1 Flat Ele (ilvl 81) в связке с % Phys.",
+      "hooks": [
+        {
+          "en": "+5 to Level of all Projectile Skills",
+          "ru": "+5 к умениям снарядов (Suffix, ilvl 81)"
+        },
+        {
+          "en": "(170-179)% increased Physical Damage",
+          "ru": "(170-179)% увеличение физ. урона (Prefix, ilvl 82)"
+        },
+        {
+          "en": "AS (17-19)% (ilvl 37) / Crit (ilvl 73)",
+          "ru": "Скорость атаки (17-19)% (ilvl 37) / Крит (ilvl 73)"
+        }
+      ],
+      "redFlags": "ilvl < 81–82, низкие префиксы урона."
+    },
+    {
+      "slot": "Wand",
+      "slotEn": "Wand",
+      "icon": "./assets/icons/focus.png",
+      "levelCap": "+4 Ele/Phys/Chaos Spell (Prefix, ilvl 75); +3 All Spell (Prefix, ilvl 60)",
+      "flatRule": "Не ищите Flat Phys/Ele к атакам — кастерам нужен more Spell Damage и Gain as Extra.",
+      "hooks": [
+        {
+          "en": "(52-57)% more Spell Damage",
+          "ru": "(52-57)% больше урона от чар (Prefix, ilvl 80)"
+        },
+        {
+          "en": "Gain (28-30)% of Damage as Extra Elemental",
+          "ru": "Доп. стихийный урон (28-30)% (Prefix, ilvl 80)"
+        },
+        {
+          "en": "Cast Speed (28-30)% (ilvl 80) / Spell Crit (60-73)% (ilvl 76)",
+          "ru": "Скорость чар (28-30)% (80) / Крит чар (60-73)% (76)"
+        },
+        {
+          "en": "20% chance for +2 Spell Projectiles",
+          "ru": "20% шанс на +2 снаряда чар (Suffix, ilvl 78)"
+        }
+      ],
+      "redFlags": "ilvl < 75 (нет +4) / < 80 (нет T1 more Spell / Extra / Cast Speed); нет +Level и нет more Spell."
+    },
+    {
+      "slot": "Staff (Caster)",
+      "slotEn": "Staff (Caster)",
+      "icon": "./assets/icons/sceptre.png",
+      "levelCap": "+5 Ele/Phys/Chaos Spell (Prefix, ilvl 78); +4 All Spell (Prefix, ilvl 78)",
+      "flatRule": "Кастерский слот: оценивайте по +Level, more Spell Damage и Cast Speed.",
+      "hooks": [
+        {
+          "en": "(88-99)% more Spell Damage",
+          "ru": "(88-99)% больше урона от чар (Prefix, ilvl 80)"
+        },
+        {
+          "en": "Gain (55-60)% as Extra Elemental",
+          "ru": "Доп. стихийный урон (55-60)% (Prefix, ilvl 80)"
+        },
+        {
+          "en": "Cast Speed (43-48)% (ilvl 80) / Spell Crit (90-109)% (ilvl 76)",
+          "ru": "Скорость чар (43-48)% (80) / Крит чар (90-109)% (76)"
+        }
+      ],
+      "redFlags": "ilvl < 78–80; посох без +4/+5 и высокого more Spell проигрывает связке Wand + Focus."
+    },
+    {
+      "slot": "Sceptre",
+      "slotEn": "Sceptre",
+      "icon": "./assets/icons/sceptre.png",
+      "levelCap": "+4 Minion (Prefix, ilvl 78; +3 ilvl 55, +2 ilvl 25)",
+      "flatRule": "Оценивайте по % Spirit, +Minion и урону/скорости союзников.",
+      "hooks": [
+        {
+          "en": "(61-65)% increased Spirit",
+          "ru": "(61-65)% увеличение Духа (Prefix, ilvl 82)"
+        },
+        {
+          "en": "Hybrid Spirit (35-38)%",
+          "ru": "Гибрид Духа (35-38)% (Prefix, ilvl 70)"
+        },
+        {
+          "en": "Allies in your Presence deal (105-119)% increased Damage",
+          "ru": "Урон союзников в присутствии (105-119)% (Prefix, ilvl 82)"
+        },
+        {
+          "en": "Minions have (46-50)% increased maximum Life",
+          "ru": "Макс. здоровье приспешников (46-50)% (Suffix, ilvl 80)"
+        }
+      ],
+      "redFlags": "Эндгейм-скипетр без % Spirit и +3/+4 Minion (исключение: базы ilvl ≤ 35 под Sanguar Resin)."
+    },
+    {
+      "slot": "Focus",
+      "slotEn": "Focus",
+      "icon": "./assets/icons/focus.png",
+      "levelCap": "+1 All Spell (Prefix, ilvl 33); Desecrated +1 Minion (Prefix, ilvl 65)",
+      "flatRule": "Оценивайте по +1 Spell, more Spell Damage, ES и Cast Speed.",
+      "hooks": [
+        {
+          "en": "(20-21)% more Spell Damage",
+          "ru": "(20-21)% больше урона от чар (Prefix, ilvl 55)"
+        },
+        {
+          "en": "Flat ES (81-90) (ilvl 70) / % ES (92-100)% (ilvl 65)",
+          "ru": "Flat ES (81-90) (70) / % ES (92-100)% (65)"
+        },
+        {
+          "en": "Cast Speed (25-27)% (ilvl 70) / Spell Crit (54-59)% (ilvl 59)",
+          "ru": "Скорость чар (25-27)% (70) / Крит чар (54-59)% (59)"
+        }
+      ],
+      "redFlags": "Низкий ES + нет +1 Spell / more Spell / Cast Speed (исключение: ilvl ≤ 35 под Sanguar Thread)."
+    },
+    {
+      "slot": "Quiver",
+      "slotEn": "Quiver",
+      "icon": "./assets/icons/greatsword.png",
+      "levelCap": "+1 Projectile (Suffix, ilvl 5)",
+      "flatRule": "Flat Phys (ilvl 75) и Flat Ele (до T8 ilvl 65) — сильный парный префикс к главному Damage with Bow Skills.",
+      "hooks": [
+        {
+          "en": "Damage with Bow Skills (41-45)%",
+          "ru": "Урон умениями луков (41-45)% (Prefix, ilvl 81)"
+        },
+        {
+          "en": "Projectile Speed (36-40)%",
+          "ru": "Скорость снарядов (36-40)% (Prefix, ilvl 82)"
+        },
+        {
+          "en": "+1 Projectile (ilvl 5) / AS (14-16)% (ilvl 60)",
+          "ru": "+1 снаряд (5) / Скорость атаки (14-16)% (60)"
+        }
+      ],
+      "redFlags": "Нет Bow Dmg + нет T1–T2 Flat Dmg + нет AS/+1 Proj; проходные колчаны к 20-му дню неликвидны."
+    },
+    {
+      "slot": "Gloves",
+      "slotEn": "Gloves",
+      "icon": "./assets/icons/massive-mitts.png",
+      "levelCap": "+2 Melee (Suffix, ilvl 41)",
+      "flatRule": "Главный атакующий префикс: Flat Phys (12-19..22-32, ilvl 75) — самый универсальный под мету; Flat Ele ценится в паре 2×Flat или с Life/Rarity.",
+      "hooks": [
+        {
+          "en": "Flat Phys / Ele to Attacks (T1 ilvl 75)",
+          "ru": "Flat Phys / Ele к атакам (T1, Prefix, ilvl 75)"
+        },
+        {
+          "en": "AS (14-16)% (ilvl 60) / Crit (30-34)% (ilvl 58)",
+          "ru": "Скорость атаки (14-16)% (60) / Крит (30-34)% (58)"
+        },
+        {
+          "en": "Rarity (15-18)% (ilvl 40) / Chaos Res (24-27)% (ilvl 81)",
+          "ru": "Редкость (15-18)% (40) / Сопр. хаосу (24-27)% (81)"
+        }
+      ],
+      "redFlags": "1S база на эндгейм-крафт; отсутствие Life/ES и атакующих модов."
+    },
+    {
+      "slot": "Boots",
+      "slotEn": "Boots",
+      "icon": "./assets/icons/sandsworn-sandals.png",
+      "levelCap": "Нет",
+      "flatRule": "Атакующего Flat урона нет: главный стат — строго 35% Movement Speed (ilvl 82).",
+      "hooks": [
+        {
+          "en": "35% increased Movement Speed (T2 30% on ilvl 65)",
+          "ru": "35% скорости передвижения (ilvl 82; T2 30% на ilvl 65)"
+        },
+        {
+          "en": "Life (140-159) (ilvl 60) / Flat & % ES (ilvl 54/65)",
+          "ru": "Здоровье (140-159) (60) / Flat и % ES (54/65)"
+        },
+        {
+          "en": "Chaos Res (24-27)% (ilvl 81) / Ele Res (41-45)% (ilvl 82)",
+          "ru": "Сопр. хаосу (24-27)% (81) / Стихии (41-45)% (82)"
+        }
+      ],
+      "redFlags": "Нет MS или MS < 30% — мгновенный мусор (даже с 3×T1 резистами); ilvl < 82 не ловит 35% MS."
+    },
+    {
+      "slot": "Helmets & Body Armour",
+      "slotEn": "Helmet & Body Armour",
+      "icon": "./assets/icons/es-helmet.png",
+      "levelCap": "Helmet: +2 Minion (Suffix, ilvl 41); Body Armour: нет",
+      "flatRule": "Защитные слоты: на тушке главный дорогой стат — T1 Spirit 57–61 (ilvl 78), на шлеме — двойной Rarity или высокий ES + +2 Minions.",
+      "hooks": [
+        {
+          "en": "Body: T1 Spirit (57-61) (ilvl 78) / Life (225-250) (ilvl 80)",
+          "ru": "Тушка: T1 Дух (57-61) (78) / Здоровье (225-250) (80)"
+        },
+        {
+          "en": "Helmet: Double Rarity (P 16-19% + S 15-18%)",
+          "ru": "Шлем: двойной Rarity (префикс 16-19% + суффикс 15-18%)"
+        },
+        {
+          "en": "Helmet: Flat ES (61-73) + % ES (92-100)% + Hybrid ES",
+          "ru": "Шлем: Flat ES (61-73) + % ES (92-100)% + гибридный ES"
+        }
+      ],
+      "redFlags": "1S шлемы к 20-му дню; низкая база защиты без T1 Spirit, Life/ES, двойного Rarity или +2 Minion."
+    },
+    {
+      "slot": "Rings",
+      "slotEn": "Ring",
+      "icon": "./assets/icons/prismatic-ring.png",
+      "levelCap": "Нет",
+      "flatRule": "Flat Phys (12-19..22-32, ilvl 75) — самый универсальный и дорогой атакующий префикс; Flat Ele ценится в паре 2×Flat или Flat + Life/Rarity.",
+      "hooks": [
+        {
+          "en": "Double Rarity (Prefix 16-19% + Suffix 15-18%)",
+          "ru": "Двойной Rarity (префикс 16-19% + суффикс 15-18%)"
+        },
+        {
+          "en": "Flat Phys / Ele to Attacks (T1 ilvl 75)",
+          "ru": "Flat Phys / Ele к атакам (T1, Prefix, ilvl 75)"
+        },
+        {
+          "en": "All Res (15-16)% (ilvl 68) / Ele Res (41-45)% (ilvl 82)",
+          "ru": "Все сопр. (15-16)% (68) / Стихии (41-45)% (82)"
+        },
+        {
+          "en": "Life (120-139) (ilvl 54) / Cast Speed (19-20)% (ilvl 60)",
+          "ru": "Здоровье (120-139) (54) / Скорость чар (19-20)% (60)"
+        }
+      ],
+      "redFlags": "Кольцо без Life/Mana/ES, без двойного Rarity и без T1–T2 Flat Dmg / высоких резистов."
+    },
+    {
+      "slot": "Amulets",
+      "slotEn": "Amulet",
+      "icon": "./assets/icons/solar-amulet.png",
+      "levelCap": "+3 Melee/Minion/Proj/Spell/Trap (Suffix, ilvl 75); Desecrated +1 All (Suffix, ilvl 65)",
+      "flatRule": "В ModItem.lua НЕТ плоского урона к атакам на амулетах (Adds ... Damage to Attacks не роллится).",
+      "hooks": [
+        {
+          "en": "T1 Spirit (47-50) (Prefix, ilvl 54)",
+          "ru": "T1 Дух (47-50) (Prefix, ilvl 54)"
+        },
+        {
+          "en": "+3 Skills (ilvl 75; Melee/Spell/Minion upgrade to +4 via Breach)",
+          "ru": "+3 к умениям (ilvl 75; Melee/Spell/Minion апаются до +4)"
+        },
+        {
+          "en": "Double Rarity (P 16-19% + S 15-18%)",
+          "ru": "Двойной Rarity (префикс 16-19% + суффикс 15-18%)"
+        },
+        {
+          "en": "Max ES (80-89) (ilvl 80) / All Attr (23-24) (ilvl 82)",
+          "ru": "Макс. ES (80-89) (80) / Все атрибуты (23-24) (82)"
+        }
+      ],
+      "redFlags": "ilvl < 75 (нет +3 Skills); амулет без +2/+3, Spirit, двойного Rarity и T1 ES/Life."
+    },
+    {
+      "slot": "Belts",
+      "slotEn": "Belt",
+      "icon": "./assets/icons/headhunter.png",
+      "levelCap": "Нет",
+      "flatRule": "Смотрите сразу в имплисит: Has 3 Charm Slots (Bases/belt.lua, ролл 1–3).",
+      "hooks": [
+        {
+          "en": "Implicit: Has 3 Charm Slots",
+          "ru": "Имплисит: Has 3 Charm Slots (ролл 1–3)"
+        },
+        {
+          "en": "Life (160-179) (ilvl 65) / Charm Duration (28-33)% (ilvl 75)",
+          "ru": "Здоровье (160-179) (65) / Длительность чармов (28-33)% (75)"
+        },
+        {
+          "en": "Str (34-36) (ilvl 81) / Chaos Res (24-27)% (ilvl 81)",
+          "ru": "Сила (34-36) (81) / Сопр. хаосу (24-27)% (81)"
+        }
+      ],
+      "redFlags": "1–2 Charm Slots на имплисите; простые пояса 1–5 Div (завалены дропом, конкуренция с Headhunter)."
+    },
+    {
+      "slot": "Jewels",
+      "slotEn": "Jewels (Sapphire / Emerald / Ruby)",
+      "icon": "./assets/icons/sapphire.png",
+      "levelCap": "Нет",
+      "flatRule": "Базовый Crit Chance вырезан (w=0) в ModJewel.lua — ценится только Crit Damage Bonus (12–18%).",
+      "hooks": [
+        {
+          "en": "Sapphire: (17-18)% increased maximum Energy Shield",
+          "ru": "Sapphire: топ-ролл (17-18)% увеличения макс. ES"
+        },
+        {
+          "en": "Sapphire: Spell/Ele Dmg (8-12)% / Mana on Kill (1-2)% / Cast Speed (2-4)%",
+          "ru": "Sapphire: урон чар/стихий (8-12)%, мана за убийство (1-2)%, скорость чар (2-4)%"
+        },
+        {
+          "en": "Emerald: Dmg vs Rare/Unique (12-18)% / Quiver Effect (4-6)% / AS (2-4)%",
+          "ru": "Emerald: урон по редким/уникам (12-18)%, эффект колчана (4-6)%, AS (2-4)%"
+        },
+        {
+          "en": "Ruby: Attack/Melee/Ele Dmg (8-12)% / Armour (12-18)% / Life Regen (6-9)%",
+          "ru": "Ruby: урон атак/ближнего боя (8-12)%, броня (12-18)%, реген (6-9)%"
+        }
+      ],
+      "redFlags": "Не тратьте время на поиск Crit Chance на джевелах — мод вырезан в 1.0."
+    }
+  ],
+  "leagueMeta": {
+    "league": "Conquerors of Wraeclast (1.0.1)",
+    "topBuilds": [
+      {
+        "name": "Master-at-Arms (Duelist) — ~21–23%",
+        "demand": "Cyclone (+28% в 1.0.1) и Worldcutter (+15%): огромный спрос на 2H Greatswords и Phys/Life/Armour."
+      },
+      {
+        "name": "Acolyte of Chayula (Monk/Shadow) — ~10–12%",
+        "demand": "Phys/Chaos-гибриды, Chaos/Temporalis/Autobomber."
+      },
+      {
+        "name": "Infiltrator / Assassin (Shadow)",
+        "demand": "Trap/Mine, Impale/Lightning Traps, Poison."
+      },
+      {
+        "name": "Titan (Warrior)",
+        "demand": "Earthshatter / Sunder / Giant's Blood → 2H Maces (Giant Maul, Massive Greathammer, Tawhoan Greatclub) и Armour/Life."
+      },
+      {
+        "name": "Infernalist / Lich (Witch)",
+        "demand": "Arc/Comet манастакеры + миньоны → ES-базы, Mnemonic Ring, Solar Amulet, Rattling Sceptre, Focus."
+      },
+      {
+        "name": "Deadeye (Ranger) / Ritualist / Tactician",
+        "demand": "Ice Shot, Gas Arrow, Crossbows, high-XP пушеры."
+      }
+    ],
+    "hotBases": [
+      {
+        "icon": "./assets/icons/greatsword.png",
+        "base": "Greatswords 2S/3S ilvl 82+",
+        "why": "Флагман 1.0.1 под Master-at-Arms; чистые базы и заготовки с T1 Phys улетают крафтерам."
+      },
+      {
+        "icon": "./assets/icons/massive-mitts.png",
+        "base": "Massive Mitts 2S (ilvl 80–82+)",
+        "why": "№1 конвейер перчаток (Horror + Dextral Necromancy + Preserved Rib); также Vaal/Titan Mitts."
+      },
+      {
+        "icon": "./assets/icons/sandsworn-sandals.png",
+        "base": "Sandsworn Sandals & Fortress Sabatons 2S (ilvl 82+)",
+        "why": "Главные базы сапог под 35% MS + ES/Life и бюджетный Immune to Chill через Bloodvial of Eldra."
+      },
+      {
+        "icon": "./assets/icons/solar-amulet.png",
+        "base": "Solar Amulet ilvl 75+",
+        "why": "Топовая база под крафт Fractured T1 Spirit + +3 → +4 Melee/Spell/Minion через Breach + Catalyst."
+      },
+      {
+        "icon": "./assets/icons/focus.png",
+        "base": "Focus & Rattling Sceptre ilvl ≤ 35",
+        "why": "Уникальная ниша 1.0.1: Sanguar Thread и Sanguar Resin (max ilvl 35) → Reforge +1 тир + Fractured."
+      },
+      {
+        "icon": "./assets/icons/prismatic-ring.png",
+        "base": "Gold / Mnemonic / Prismatic Rings",
+        "why": "50%+ Rarity, манастакеры (MoM), 6-модовые кольца через Sovereign Alloy."
+      },
+      {
+        "icon": "./assets/icons/sapphire.png",
+        "base": "Sapphire (17–18% ES) & Emerald",
+        "why": "Самый ликвидный пул самоцветов 1.0.1 (также Ruby под Armour/Melee)."
+      },
+      {
+        "icon": "./assets/icons/massive-greathammer.png",
+        "base": "2H Maces (Giant Maul, ilvl 82)",
+        "why": "Спрос от Titan (Earthshatter / Sunder / Giant's Blood)."
+      }
+    ],
+    "skipList": [
+      "Простые пояса и проходной редкий шмот за 1–5 Div — рынок перенасыщен дропом, маржа около нуля.",
+      "Узкий крит-шмот — после зачистки дерева в 1.0 крит-билды составляют ~15% ладдера и медленно продаются.",
+      "1S шлемы, проходные колчаны и Bloodmark на шлемы — полностью проигрывают 2S-базам.",
+      "Ботинки без 30–35% MS или ilvl < 82, пушки ilvl < 81, амулеты ilvl < 75.",
+      "Чистые 2S базы ботинок для крафта префиксов с нуля (0 Desecrated-префиксов, брать только готовые префиксы или продавать базу).",
+      "Ловушки на самоцветах: не ищите базовый Crit Chance (вырезан в 1.0).",
+      "Чёрный список уников для Vaal-флипа (+1 сокет): The Vertex, Constricting Command, Windscream, Blood Price, Blueflame Bracers, The Flame of Hope."
+    ]
+  }
+}

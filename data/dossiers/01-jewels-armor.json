@@ -1,0 +1,758 @@
+{
+  "shard": "01-jewels-armor",
+  "dossiers": [
+    {
+      "id": "jewels-trio",
+      "legacyIds": [
+        "jewel-emerald-attack",
+        "jewel-sapphire-es",
+        "jewel-ruby-melee"
+      ],
+      "title": "Самоцветы: Emerald, Sapphire, Ruby",
+      "titleEn": "Jewels: Emerald, Sapphire, Ruby",
+      "category": "jewels",
+      "budgetTier": "low",
+      "budgetLabel": "До 5 Div",
+      "status": "active",
+      "icon": "./assets/icons/emerald.png",
+      "summary": "Конвейер крафта обычных самоцветов через Transmute → Augment → фильтр 2 сильных модов → Regal → Exalt/Chaos, перековка мусора 3-в-1 на Reforging Bench, апгрейд Sapphire 17–18% до 20–21% Max ES через Refined Carapace Catalyst и ловля Corrupted Blood (1/11) через Vaal Orb.",
+      "searchTags": [
+        "emerald",
+        "sapphire",
+        "ruby",
+        "diamond",
+        "jewel",
+        "самоцвет",
+        "изумруд",
+        "сапфир",
+        "рубин",
+        "corrupted blood",
+        "vaal orb",
+        "reforging bench",
+        "preserved cranium",
+        "liquid melancholy",
+        "energy shield",
+        "quiver effect"
+      ],
+      "sources": [
+        "ModJewel.lua (PoE 2 1.0.1.1)",
+        "ModCorrupted.lua (PoE 2 1.0.1.1)",
+        "poe2db.tw",
+        "poe.ninja (2026-12-31)"
+      ],
+      "evLink": null,
+      "evergreenNote": "На самоцветах работает простая схема отсева: 2 сильных мода на Magic-заготовке решают, стоит ли тратить Regal и Exalt. Весь мусор одинаковой редкости идёт 3-в-1 на Reforging Bench. В патче 1.0.1.1 вырезан базовый Crit Chance на всех самоцветах — искать стоит Crit Damage Bonus, скорость, урон и Max ES.",
+      "leaguePriceNote": "Ориентиры на 31.12.2026 (1 Div = 16.72 Chaos = 318.9 Ex): Preserved Cranium 0.30d, Potent Liquid Melancholy 0.025d, Chaos Orb 0.06d, Exalted Orb 0.003d. Вход в конвейер минимальный, основной расход — время и базовая валюта.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Emerald Jewel",
+            "value": "34P / 42S",
+            "note": "Лучший для атакующих билдов, луков (Quiver Effect), яда, Herald и Lightning-атак."
+          },
+          {
+            "label": "Sapphire Jewel",
+            "value": "26P / 34S",
+            "note": "Главная база под магов и ES-билды: (12–18)% increased maximum Energy Shield."
+          },
+          {
+            "label": "Ruby Jewel",
+            "value": "29P / 24S",
+            "note": "Под мили, Armour, Fire/Attack и регенерацию здоровья."
+          }
+        ],
+        "recycleCallout": {
+          "title": "Reforging Bench 3-в-1",
+          "text": "Три неосквернённых самоцвета одинаковой редкости перековываются в один свежий того же типа. Смешанный рецепт: 1 Ruby + 1 Emerald + 1 Sapphire одинаковой редкости дают 1 Diamond Jewel (работает и для Time-Lost).",
+          "icons": [
+            "./assets/icons/emerald.png",
+            "./assets/icons/sapphire.png",
+            "./assets/icons/ruby.png",
+            "./assets/icons/diamond-jewel.png"
+          ]
+        }
+      },
+      "subTabs": [
+        {
+          "id": "emerald",
+          "label": "Emerald",
+          "icon": "./assets/icons/emerald.png",
+          "summary": "34 префикса / 42 суффикса. Ставим на связки Attack/Ele/Proj Dmg + Quiver Effect с Attack Speed, Movement Speed или Crit Damage Bonus."
+        },
+        {
+          "id": "sapphire",
+          "label": "Sapphire",
+          "icon": "./assets/icons/sapphire.png",
+          "summary": "26 префиксов / 34 суффикса. Ищем (12–18)% increased maximum Energy Shield (топ-ролл 17–18% апается до 20–21% катализатором) плюс Spell/Ele Dmg и Cast Speed."
+        },
+        {
+          "id": "ruby",
+          "label": "Ruby",
+          "icon": "./assets/icons/ruby.png",
+          "summary": "29 префиксов / 24 суффикса. Целевые моды: Attack/Melee/Ele Dmg, Armour (12–18%), Life Regen (6–9%) и Crit Damage Bonus."
+        }
+      ],
+      "mods": [
+        { "subTab": "emerald", "slot": "prefix", "tier": "S", "en": "(8–12)% increased Elemental Damage", "ru": "(8–12)% повышение стихийного урона", "who": "Все элем-атаки и кастеры", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "S", "en": "(8–12)% increased Attack Damage", "ru": "(8–12)% повышение урона от атак", "who": "Любые атакующие билды", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "S", "en": "(12–18)% increased Damage with Hits against Rare and Unique Enemies", "ru": "(12–18)% повышение урона от ударов по редким и уникальным врагам", "who": "Босс-киллеры и эндгейм-карты", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "S", "en": "(4–6)% increased bonuses gained from Equipped Quiver", "ru": "(4–6)% повышение бонусов от надетого колчана", "who": "Bow-билды", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "A", "en": "(8–12)% increased Projectile Damage", "ru": "(8–12)% повышение урона снарядов", "who": "Bow / Crossbow / Spear", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "A", "en": "(8–12)% increased Lightning Damage", "ru": "(8–12)% повышение урона от молнии", "who": "Lightning Arrow / Tempest / Spark-гибриды", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "A", "en": "Damage Penetrates (6–9)% Lightning Resistance", "ru": "Урон пробивает (6–9)% сопротивления молнии", "who": "Эндгейм Lightning-атаки", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "A", "en": "(9–12)% increased Damage with <Weapon>", "ru": "(9–12)% повышение урона (луки, арбалеты, копья, боевые посохи)", "who": "Профильные оружейные билды", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "A", "en": "Herald Skills deal (16–24)% increased Damage", "ru": "Умения Вестников наносят на (16–24)% больше урона", "who": "Herald-клир", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "B", "en": "(12–18)% increased Evasion Rating", "ru": "(12–18)% повышение уклонения", "who": "EV / гибридная выживаемость", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "B", "en": "(8–12)% increased Magnitude of Ailments / Poison you inflict", "ru": "(8–12)% повышение силы накладываемых состояний / яда", "who": "DoT / Poison / Ailment-билды", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "prefix", "tier": "B", "en": "(12–18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits", "ru": "(12–18)% повышение силы наносящих урон состояний от критов", "who": "Крит-эйлменты", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "S", "en": "(2–4)% increased Attack Speed", "ru": "(2–4)% повышение скорости атаки", "who": "Почти все атакующие билды", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "S", "en": "(1–2)% increased Movement Speed", "ru": "(1–2)% повышение скорости передвижения", "who": "Универсально", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "S", "en": "(12–18)% increased Critical Damage Bonus", "ru": "(12–18)% повышение бонуса критического урона", "who": "Крит-билды (общий пул)", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "S", "en": "+1% to Maximum Lightning Resistance", "ru": "+1% к максимальному сопротивлению молнии", "who": "Эндгейм-защита", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "A", "en": "6% reduced Slowing Potency of Debuffs on You", "ru": "6% снижение силы замедляющих ослаблений на вас", "who": "Удобство и защита", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "A", "en": "You can apply +(1–2) Maximum Impales on targets", "ru": "Вы можете накладывать на +(1–2) больше Проколов на цели", "who": "Impale / Phys-билды", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "A", "en": "+(12–18)% Surpassing chance to Pierce a target", "ru": "+(12–18)% шанс пронзить цель", "who": "Projectile-клир", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "B", "en": "(8–12)% increased amount of Mana Leeched", "ru": "(8–12)% повышение количества похищенной маны", "who": "Сустейн маны", "ilvl": "1" },
+        { "subTab": "emerald", "slot": "suffix", "tier": "B", "en": "(12–18)% increased Mana Flask Charges gained", "ru": "(12–18)% повышение получаемых зарядов флакона маны", "who": "Сустейн на боссах", "ilvl": "1" },
+
+        { "subTab": "sapphire", "slot": "prefix", "tier": "S", "en": "(12–18)% increased maximum Energy Shield", "ru": "(12–18)% повышение максимума энергетического щита", "who": "ES-билды и манастакеры (топ-ролл 17–18%)", "ilvl": "1" },
+        { "subTab": "sapphire", "slot": "prefix", "tier": "A", "en": "(8–12)% increased Spell Damage", "ru": "(8–12)% повышение урона от чар", "who": "Кастеры", "ilvl": "1" },
+        { "subTab": "sapphire", "slot": "prefix", "tier": "A", "en": "(8–12)% increased Elemental Damage", "ru": "(8–12)% повышение стихийного урона", "who": "Элем-кастеры и атаки", "ilvl": "1" },
+        { "subTab": "sapphire", "slot": "prefix", "tier": "B", "en": "Recover (1–2)% of Mana on Kill", "ru": "Восстанавливает (1–2)% маны при убийстве", "who": "Зачистка карт", "ilvl": "1" },
+        { "subTab": "sapphire", "slot": "suffix", "tier": "S", "en": "(12–18)% increased Critical Damage Bonus", "ru": "(12–18)% повышение бонуса критического урона", "who": "Крит-кастеры", "ilvl": "1" },
+        { "subTab": "sapphire", "slot": "suffix", "tier": "A", "en": "(2–4)% increased Cast Speed", "ru": "(2–4)% повышение скорости сотворения чар", "who": "Кастеры", "ilvl": "1" },
+        { "subTab": "sapphire", "slot": "suffix", "tier": "A", "en": "+1% to Maximum Cold / Lightning Resistance", "ru": "+1% к максимальному сопротивлению холоду / молнии", "who": "Эндгейм-защита", "ilvl": "1" },
+
+        { "subTab": "ruby", "slot": "prefix", "tier": "S", "en": "(8–12)% increased Attack / Melee Damage", "ru": "(8–12)% повышение урона от атак / ближнего боя", "who": "Мили-билды", "ilvl": "1" },
+        { "subTab": "ruby", "slot": "prefix", "tier": "A", "en": "(8–12)% increased Elemental Damage", "ru": "(8–12)% повышение стихийного урона", "who": "Элем-мили и атаки", "ilvl": "1" },
+        { "subTab": "ruby", "slot": "prefix", "tier": "A", "en": "(12–18)% increased Armour", "ru": "(12–18)% повышение брони", "who": "Armour / STR-билды", "ilvl": "1" },
+        { "subTab": "ruby", "slot": "prefix", "tier": "B", "en": "(6–9)% increased Life Regeneration rate", "ru": "(6–9)% повышение скорости регенерации здоровья", "who": "Танки и сустейн", "ilvl": "1" },
+        { "subTab": "ruby", "slot": "suffix", "tier": "S", "en": "(12–18)% increased Critical Damage Bonus", "ru": "(12–18)% повышение бонуса критического урона", "who": "Крит-мили", "ilvl": "1" },
+        { "subTab": "ruby", "slot": "suffix", "tier": "A", "en": "+1% to Maximum Fire Resistance", "ru": "+1% к максимальному сопротивлению огню", "who": "Эндгейм-защита", "ilvl": "1" },
+
+        { "subTab": null, "slot": "corrupted", "tier": "S", "en": "Corrupted Blood cannot be inflicted on you", "ru": "На вас нельзя наложить Осквернённую кровь", "who": "Любой билд (1/11 ≈ 9.09% при проке энчанта)", "ilvl": null },
+        { "subTab": null, "slot": "corrupted", "tier": "A", "en": "Immune to Maim", "ru": "Иммунитет к Увечью", "who": "Защита от замедления (1/11)", "ilvl": null },
+        { "subTab": null, "slot": "corrupted", "tier": "A", "en": "You cannot be Hindered", "ru": "Вас нельзя Сковать", "who": "Защита от замедления (1/11)", "ilvl": null },
+        { "subTab": null, "slot": "corrupted", "tier": "B", "en": "Cannot be Blinded", "ru": "Вас нельзя Ослепить", "who": "Атакующие билды (1/11)", "ilvl": null },
+        { "subTab": null, "slot": "corrupted", "tier": "A", "en": "+(3–7)% to Chaos Resistance", "ru": "+(3–7)% к сопротивлению хаосу", "who": "Добор резистов (1/11)", "ilvl": null },
+        { "subTab": null, "slot": "corrupted", "tier": "B", "en": "+(5–10)% to Fire / Cold / Lightning Resistance", "ru": "+(5–10)% к сопротивлению огню / холоду / молнии", "who": "Добор резистов (1/11)", "ilvl": null },
+        { "subTab": null, "slot": "corrupted", "tier": "B", "en": "+(4–6) to Strength / Dexterity / Intelligence", "ru": "+(4–6) к силе / ловкости / интеллекту", "who": "Добор статов (1/11)", "ilvl": null }
+      ],
+      "traps": [
+        {
+          "en": "(9–12)% increased Critical Hit Chance for Attacks",
+          "ru": "(9–12)% повышение шанса критического удара для атак",
+          "reason": "Вырезан в патче 1.0 (вес 0 в ModJewel.lua). Не тратить время и валюту на поиск этого мода."
+        },
+        {
+          "en": "(12–18)% increased Critical Damage Bonus for Attack Damage / with Spears",
+          "ru": "(12–18)% повышение бонуса крит. урона для атак / с копьями",
+          "reason": "Отключены в 1.0 (вес 0). Работает только общий Critical Damage Bonus."
+        },
+        {
+          "en": "Potent Liquid Melancholy",
+          "ru": "Сильная жидкая меланхолия",
+          "reason": "Это не просто снятие 1 мода: реагент удаляет случайный мод и одновременно добавляет гарантированный Crafted-мод."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": "emerald",
+          "rarity": "magic",
+          "name": "Emerald Jewel of Alacrity",
+          "base": "Emerald Jewel",
+          "badge": "Заготовка 2 мода",
+          "priceHint": "Дальше: Regal → Exalt",
+          "mods": [
+            { "en": "(4–6)% increased bonuses gained from Equipped Quiver", "ru": "(4–6)% повышение бонусов от надетого колчана", "kind": "explicit" },
+            { "en": "(2–4)% increased Attack Speed", "ru": "(2–4)% повышение скорости атаки", "kind": "explicit" }
+          ]
+        },
+        {
+          "subTab": "emerald",
+          "rarity": "rare",
+          "name": "Blight Shard",
+          "base": "Emerald Jewel",
+          "badge": "Тир S связка (Bow)",
+          "priceHint": "Высокий спрос",
+          "mods": [
+            { "en": "6% increased bonuses gained from Equipped Quiver", "ru": "6% повышение бонусов от надетого колчана", "kind": "explicit" },
+            { "en": "12% increased Attack Damage", "ru": "12% повышение урона от атак", "kind": "explicit" },
+            { "en": "4% increased Attack Speed", "ru": "4% повышение скорости атаки", "kind": "explicit" },
+            { "en": "2% increased Movement Speed", "ru": "2% повышение скорости передвижения", "kind": "explicit" }
+          ]
+        },
+        {
+          "subTab": "emerald",
+          "rarity": "rare",
+          "name": "Storm Glimmer",
+          "base": "Emerald Jewel",
+          "badge": "Тир A связка (Crit)",
+          "priceHint": "Средний / высокий спрос",
+          "mods": [
+            { "en": "18% increased Damage with Hits against Rare and Unique Enemies", "ru": "18% повышение урона от ударов по редким и уникальным врагам", "kind": "explicit" },
+            { "en": "11% increased Elemental Damage", "ru": "11% повышение стихийного урона", "kind": "explicit" },
+            { "en": "17% increased Critical Damage Bonus", "ru": "17% повышение бонуса критического урона", "kind": "explicit" },
+            { "en": "+1% to Maximum Lightning Resistance", "ru": "+1% к максимальному сопротивлению молнии", "kind": "explicit" }
+          ]
+        },
+        {
+          "subTab": "sapphire",
+          "rarity": "rare",
+          "name": "Azure Bastion",
+          "base": "Sapphire Jewel",
+          "badge": "Катализатор 17–18% → 20–21%",
+          "priceHint": "Тир S база под ES",
+          "mods": [
+            { "en": "21% increased maximum Energy Shield", "ru": "21% повышение максимума энергетического щита (после катализатора)", "kind": "explicit" },
+            { "en": "12% increased Spell Damage", "ru": "12% повышение урона от чар", "kind": "explicit" },
+            { "en": "4% increased Cast Speed", "ru": "4% повышение скорости сотворения чар", "kind": "explicit" },
+            { "en": "17% increased Critical Damage Bonus", "ru": "17% повышение бонуса критического урона", "kind": "explicit" }
+          ]
+        },
+        {
+          "subTab": "sapphire",
+          "rarity": "rare",
+          "name": "Warden's Eye",
+          "base": "Sapphire Jewel",
+          "badge": "Vaal: Corrupted Blood",
+          "priceHint": "Премиум-энчант 1/11",
+          "mods": [
+            { "en": "Corrupted Blood cannot be inflicted on you", "ru": "На вас нельзя наложить Осквернённую кровь", "kind": "corrupted" },
+            { "en": "18% increased maximum Energy Shield", "ru": "18% повышение максимума энергетического щита", "kind": "explicit" },
+            { "en": "10% increased Elemental Damage", "ru": "10% повышение стихийного урона", "kind": "explicit" },
+            { "en": "+1% to Maximum Cold Resistance", "ru": "+1% к максимальному сопротивлению холоду", "kind": "explicit" }
+          ]
+        },
+        {
+          "subTab": "ruby",
+          "rarity": "rare",
+          "name": "Crimson Edge",
+          "base": "Ruby Jewel",
+          "badge": "Мили-связка",
+          "priceHint": "Стабильный спрос",
+          "mods": [
+            { "en": "12% increased Attack Damage", "ru": "12% повышение урона от атак", "kind": "explicit" },
+            { "en": "16% increased Armour", "ru": "16% повышение брони", "kind": "explicit" },
+            { "en": "16% increased Critical Damage Bonus", "ru": "16% повышение бонуса критического урона", "kind": "explicit" },
+            { "en": "+1% to Maximum Fire Resistance", "ru": "+1% к максимальному сопротивлению огню", "kind": "explicit" }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "jewels-conveyor",
+          "title": "Путь 1: Конвейер Transmute → Augment → Regal",
+          "budgetLabel": "До 1 Div на пачку",
+          "status": "active",
+          "summary": "Массовый отбор 2-модовых Magic-заготовок с перековкой всего неудачного 3-в-1 на Reforging Bench.",
+          "metrics": [
+            { "label": "Вход", "value": "Белые/синие базы с карт" },
+            { "label": "Перековка", "value": "3-в-1 на Reforging Bench" },
+            { "label": "Порог Regal", "value": "2 сильных совместимых мода" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Transmute → Augment",
+              "icon": "./assets/icons/orb-of-transmutation.png",
+              "action": "Превратить белые самоцветы в Magic (Orb of Transmutation) и докинуть второй мод (Orb of Augmentation).",
+              "costLabel": "Копейки"
+            },
+            {
+              "num": 2,
+              "title": "Фильтр 2 сильных модов",
+              "icon": "./assets/icons/orb-of-augmentation.png",
+              "action": "Оставить только пары из таблицы Тир S/A (например, Quiver + AS, Max ES + Spell Dmg). Остальное отложить в 3-в-1.",
+              "costLabel": "0"
+            },
+            {
+              "num": 3,
+              "title": "Regal → Exalt / Chaos",
+              "icon": "./assets/icons/regal-orb.png",
+              "action": "На хорошую пару нажать Regal Orb. Если 3-й мод подходит — докинуть Exalted Orb; если промах — продать как есть или в 3-в-1.",
+              "costLabel": "0.003–0.06d"
+            },
+            {
+              "num": 4,
+              "title": "Перековка мусора 3-в-1",
+              "icon": "./assets/icons/diamond-jewel.png",
+              "action": "3 неосквернённых самоцвета одинаковой редкости → 1 свежий. Или 1 Ruby + 1 Emerald + 1 Sapphire → 1 Diamond Jewel.",
+              "costLabel": "Бесплатно"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "3–4 сильных мода", "text": "Оставить себе под продажу или отправить на доводку и Vaal Orb (Путь 3)." },
+            { "tone": "mid", "label": "2 сильных + 1 средний", "text": "Быстро выставить на рынок или докинуть дешёвый Exalted." },
+            { "tone": "stop", "label": "Промах на Regal", "text": "Не тратить Chaos/Annul впустую — сразу в перековку 3-в-1." }
+          ]
+        },
+        {
+          "id": "sapphire-catalyst-upgrade",
+          "title": "Путь 2: Апгрейд Sapphire 17–18% → 20–21% Max ES",
+          "budgetLabel": "Дешёвый апгрейд",
+          "status": "active",
+          "summary": "Повышение верхнего ролла Max Energy Shield на Sapphire через Refined Carapace Catalyst (floor(roll × 1.20)).",
+          "metrics": [
+            { "label": "Входной ролл", "value": "17–18% Max ES" },
+            { "label": "Итоговый ролл", "value": "20–21% Max ES" },
+            { "label": "Формула", "value": "floor(roll × 1.20)" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Отбор Sapphire с 17–18% Max ES",
+              "icon": "./assets/icons/sapphire.png",
+              "action": "Выбирать только сильные Sapphire с роллом 17% или 18% increased maximum Energy Shield и хотя бы 2 полезными модами рядом.",
+              "costLabel": "От ситуации"
+            },
+            {
+              "num": 2,
+              "title": "Применить Refined Carapace Catalyst",
+              "icon": "./assets/icons/flesh-catalyst.png",
+              "action": "Повышает числовое значение защитного мода по формуле floor(roll × 1.20): 17% становится 20%, 18% становится 21%.",
+              "costLabel": "Рынок Breach"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "20–21% Max ES", "text": "Выходит заметно дороже базовых 17–18% у ES-билдов и манастакеров." },
+            { "tone": "stop", "label": "Ниже 17%", "text": "Не тратить катализатор на низкий ролл Max ES." }
+          ]
+        },
+        {
+          "id": "jewel-finish-vaal",
+          "title": "Путь 3: Доводка и осквернение (Corrupted Blood 1/11)",
+          "budgetLabel": "Риск / 0.3–1 Div",
+          "status": "caution",
+          "summary": "Доводка готового 4-мода через Preserved Cranium или Potent Liquid Melancholy с финальным Vaal Orb ради 1/11 Corrupted Blood.",
+          "metrics": [
+            { "label": "Preserved Cranium", "value": "0.30 Div" },
+            { "label": "Liquid Melancholy", "value": "0.025 Div" },
+            { "label": "Шанс CB (при энчанте)", "value": "1/11 ≈ 9.09%" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Desecrate через Preserved Cranium",
+              "icon": "./assets/icons/preserved-cranium.png",
+              "action": "Опционально на редком самоцвете: добавляет Desecrated-мод (при полных слотах может вытеснить случайный мод).",
+              "costLabel": "0.30d"
+            },
+            {
+              "num": 2,
+              "title": "Potent Liquid Melancholy (опция)",
+              "icon": "./assets/icons/liquid-melancholy.png",
+              "action": "Удаляет 1 случайный мод и добавляет гарантированный Crafted-мод (зависит от типа самоцвета).",
+              "costLabel": "0.025d"
+            },
+            {
+              "num": 3,
+              "title": "Финальный Vaal Orb",
+              "icon": "./assets/icons/vaal-orb.png",
+              "action": "Исходы: без изменений, Corrupted Enchantment (1 из 11 с равным весом, в т.ч. Corrupted Blood) или реролл модов.",
+              "costLabel": "Vaal Orb"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "Corrupted Blood (1/11)", "text": "Резкий рост цены на сильных 4-модах с Max ES, Attack/Cast Speed или Crit Dmg." },
+            { "tone": "mid", "label": "Другой энчант / без изменений", "text": "Часто остаётся в плюсе, если сам 4-мод был сильным (Chaos Res, Maim, Hinder)." },
+            { "tone": "stop", "label": "Реролл в мусор", "text": "Потеря заготовки — осквернять только с запасом банка." }
+          ]
+        }
+      ],
+      "farmingSources": [
+        { "icon": "./assets/icons/emerald.png", "en": "Emerald / Sapphire / Ruby Jewels", "ru": "Обычные самоцветы", "where": "Карты + Reforging Bench 3-в-1", "advice": "Собирать все неосквернённые базы для конвейера и перековки в Diamond Jewel." },
+        { "icon": "./assets/icons/chaos.png", "en": "Base Currency", "ru": "Transmute / Augment / Regal / Exalt / Chaos", "where": "8-mod карты, Abyss, Ritual", "advice": "Не докупать пачками дороже выгоды — проще фармить на ходу." },
+        { "icon": "./assets/icons/preserved-cranium.png", "en": "Preserved Cranium", "ru": "Сохранившийся череп", "where": "Abyss (Abyssal Depths, тайники, сундуки)", "advice": "Держать под сильные 4-моды или продавать при цене ~0.30d." },
+        { "icon": "./assets/icons/liquid-melancholy.png", "en": "Potent Liquid Melancholy", "ru": "Сильная жидкая меланхолия", "where": "Delirium", "advice": "Помнить, что она добавляет Crafted-мод вместо одного снятого." },
+        { "icon": "./assets/icons/flesh-catalyst.png", "en": "Refined Carapace Catalyst", "ru": "Очищенный катализатор панциря", "where": "Breach", "advice": "Использовать только на Sapphire с 17–18% Max ES." },
+        { "icon": "./assets/icons/vaal-orb.png", "en": "Vaal Orb", "ru": "Сфера Ваал", "where": "Карты и рынок", "advice": "Лить только на готовые сильные 4-моды, которые не жалко потерять." }
+      ]
+    },
+    {
+      "id": "gloves-2s",
+      "legacyIds": [
+        "gloves-2s-horror"
+      ],
+      "title": "Перчатки 2S: Horror + Desecrated",
+      "titleEn": "2S Gloves: Horror + Desecrated",
+      "category": "gloves",
+      "budgetTier": "low",
+      "budgetLabel": "1.5–16 Div",
+      "status": "active",
+      "icon": "./assets/icons/massive-mitts.png",
+      "summary": "Потоковый крафт 2S Massive / Vaal / Titan Mitts ilvl 80–82+: снятие суффикса под Essence of Horror (60%) через Dextral Crystallisation, затем Dextral Necromancy + Preserved Rib (БЕЗ неработающего Omen of the Liege!) и добивка Greater Exalt.",
+      "searchTags": [
+        "gloves",
+        "перчатки",
+        "massive mitts",
+        "vaal mitts",
+        "titan mitts",
+        "2s",
+        "horror",
+        "essence of horror",
+        "dextral crystallisation",
+        "dextral necromancy",
+        "preserved rib",
+        "melee skills"
+      ],
+      "sources": [
+        "ModItem.lua (PoE 2 1.0.1.1)",
+        "ModVeiled.lua (PoE 2 1.0.1.1)",
+        "crafting.html",
+        "farming.html"
+      ],
+      "evLink": "./crafting.html#ev-calculator",
+      "evergreenNote": "Двухсокетные перчатки ценятся за сочетание сильных атакующих префиксов (Flat Phys/Ele, Life) и суффикса Essence of Horror (60% increased Effect of Socketed Augment Items). Перед нажатием Horror обязательно проверять, что на базе 1–2 суффикса, а не 3/3.",
+      "leaguePriceNote": "Входная 2S база ilvl 80–82+: до 1.5 Div (потолок 3.86d). Круг докрафта: ~2.97 Div. Оценка EV: +2.86d (+96.5%) при банке 12–16 Div на серию.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Massive / Vaal / Titan Mitts",
+            "value": "2S, ilvl 80–82+",
+            "note": "Два сокета строго обязательны. Покупать до 1.5 Div (потолок окупаемости 3.86d)."
+          },
+          {
+            "label": "Проверка суффиксов",
+            "value": "1–2 / 3",
+            "note": "Стоп при 3/3 суффиксах: лишний риск и лишний круг."
+          },
+          {
+            "label": "Банк на серию",
+            "value": "12–16 Div",
+            "note": "Круг стоит ~2.97d, EV +2.86d (+96.5%)."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "mods": [
+        { "subTab": null, "slot": "prefix", "tier": "S", "en": "Adds Physical / Elemental Damage to Attacks", "ru": "Добавляет физический / стихийный урон к атакам", "who": "Атакующие билды", "ilvl": "75–81" },
+        { "subTab": null, "slot": "prefix", "tier": "S", "en": "High maximum Life", "ru": "Высокий максимум здоровья", "who": "Универсально", "ilvl": "60–81" },
+        { "subTab": null, "slot": "prefix", "tier": "A", "en": "Armour / Energy Shield (% / Flat)", "ru": "Броня / энергетический щит (% / плоский)", "who": "Выживаемость", "ilvl": "75–82" },
+        { "subTab": null, "slot": "suffix", "tier": "S", "en": "60% increased Effect of Socketed Augment Items", "ru": "60% повышение эффекта вставленных усилений (Essence of Horror)", "who": "Ключевой суффикс 2S баз", "ilvl": null },
+        { "subTab": null, "slot": "suffix", "tier": "S", "en": "+2 to Level of all Melee Skills", "ru": "+2 к уровню всех умений ближнего боя", "who": "Мили-билды", "ilvl": "41" },
+        { "subTab": null, "slot": "suffix", "tier": "A", "en": "increased Attack Speed", "ru": "Повышение скорости атаки", "who": "Атакующие билды", "ilvl": "77" },
+        { "subTab": null, "slot": "suffix", "tier": "A", "en": "+(13–17)% to Elemental & Chaos Resistance", "ru": "+(13–17)% к стихийному сопротивлению и сопротивлению хаосу (Desecrated)", "who": "Добор резистов через Preserved Rib", "ilvl": "65" }
+      ],
+      "traps": [
+        {
+          "en": "+2 to Level of all Projectile Skills (Gloves)",
+          "ru": "+2 к уровню умений снарядов (перчатки)",
+          "reason": "В PoE 2 1.0.1.1 этого мода на перчатках НЕТ в ModItem.lua — доступен только +2 Melee Skills (ilvl 41)."
+        },
+        {
+          "en": "Omen of the Liege / Sovereign on Armour",
+          "ru": "Омен наместника / суверена на броне",
+          "reason": "Не работают на броне. Для Desecrated-суффикса использовать только Dextral Necromancy + Preserved Rib."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Brutal Grip",
+          "base": "Massive Mitts (2S)",
+          "badge": "Топ-исход 15–30+ Div",
+          "priceHint": "15–30+ Div",
+          "mods": [
+            { "en": "60% increased Effect of Socketed Augment Items", "ru": "60% повышение эффекта вставленных усилений", "kind": "crafted" },
+            { "en": "+2 to Level of all Melee Skills", "ru": "+2 к уровню всех умений ближнего боя", "kind": "explicit" },
+            { "en": "Adds Physical Damage to Attacks", "ru": "Добавляет физический урон к атакам", "kind": "explicit" },
+            { "en": "High maximum Life", "ru": "Высокий максимум здоровья", "kind": "explicit" },
+            { "en": "+16% to Fire and Chaos Resistance", "ru": "+16% к сопротивлению огню и хаосу", "kind": "crafted" }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Iron Fists",
+          "base": "Titan Mitts (2S)",
+          "badge": "Середняк 4–7 Div",
+          "priceHint": "4–7 Div",
+          "mods": [
+            { "en": "60% increased Effect of Socketed Augment Items", "ru": "60% повышение эффекта вставленных усилений", "kind": "crafted" },
+            { "en": "increased Attack Speed", "ru": "Повышение скорости атаки", "kind": "explicit" },
+            { "en": "High maximum Life", "ru": "Высокий максимум здоровья", "kind": "explicit" },
+            { "en": "+14% to Cold and Chaos Resistance", "ru": "+14% к сопротивлению холоду и хаосу", "kind": "crafted" }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "gloves-2s-horror-loop",
+          "title": "Конвейер 2S Mitts → Horror → Preserved Rib → Greater Exalt",
+          "budgetLabel": "2.97d / круг · банк 12–16d",
+          "status": "active",
+          "summary": "Пошаговый цикл с гарантированным добавлением Horror (60%) и Desecrated-суффикса без дорогих ошибок.",
+          "metrics": [
+            { "label": "Вход базы", "value": "≤ 1.5d (потолок 3.86d)" },
+            { "label": "Цена круга", "value": "~2.97 Div" },
+            { "label": "EV", "value": "+2.86d (+96.5%)" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "База 2S и проверка суффиксов",
+              "icon": "./assets/icons/massive-mitts.png",
+              "action": "Взять Massive / Vaal / Titan Mitts 2S ilvl 80–82+. Убедиться, что открыто место (1–2 суффикса; при 3/3 стоп).",
+              "costLabel": "≤ 1.5d"
+            },
+            {
+              "num": 2,
+              "title": "Dextral Crystallisation + Horror",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Применить Omen of Dextral Crystallisation и Essence of Horror, чтобы гарантированно закинуть 60% Effect of Socketed Augment Items в суффикс.",
+              "costLabel": "~1.24d"
+            },
+            {
+              "num": 3,
+              "title": "Dextral Necromancy + Preserved Rib",
+              "icon": "./assets/icons/preserved-rib.png",
+              "action": "Добавить Desecrated-суффикс (гибрид Chaos Res 13–17%) через Dextral Necromancy + Preserved Rib. БЕЗ Omen of the Liege!",
+              "costLabel": "~0.29d"
+            },
+            {
+              "num": 4,
+              "title": "Greater Exalt (добивка)",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Докинуть последний открытый слот через Greater Exalted Orb и оценить итог.",
+              "costLabel": "По рынку"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "Топ (+2 Melee / AS / Flat + Life)", "text": "Выход 15–30+ Div." },
+            { "tone": "mid", "label": "Середняк (Horror + Chaos Res + Life)", "text": "Выход 4–7 Div, окупает круг и даёт оборот." },
+            { "tone": "stop", "label": "3/3 суффиксов на входе", "text": "Не начинать крафт, чтобы не сжечь омен и эссенцию." }
+          ]
+        }
+      ],
+      "farmingSources": [
+        { "icon": "./assets/icons/massive-mitts.png", "en": "2S Massive / Vaal / Titan Mitts", "ru": "2S рукавицы ilvl 80–82+", "where": "Abyss + Джадо", "advice": "Проверять 2 сокета и ilvl 80+ до покупки." },
+        { "icon": "./assets/icons/omen-of-dextral-crystallisation.png", "en": "Dextral Crystallisation / Necromancy", "ru": "Омены декстральной кристаллизации и некромантии", "where": "Ritual 79+", "advice": "Хранить в запасе под серии по 4–5 баз." },
+        { "icon": "./assets/icons/preserved-rib.png", "en": "Preserved Rib", "ru": "Сохранившееся ребро", "where": "Abyss", "advice": "Дешёвый расходник (~0.008d), всегда держать пачку." },
+        { "icon": "./assets/icons/essence-of-horror.png", "en": "Essence of Horror", "ru": "Сущность ужаса", "where": "Биржа и эссенции", "advice": "Ключевой расходник круга (~1.18–1.24d)." }
+      ]
+    },
+    {
+      "id": "boots-2s",
+      "legacyIds": [
+        "boots-4b-sandsworn",
+        "boots-eldra-chill"
+      ],
+      "title": "Ботинки 2S: Докрафт 4B и Bloodvial of Eldra",
+      "titleEn": "2S Boots: 4B Finish & Bloodvial of Eldra",
+      "category": "boots",
+      "budgetTier": "mid",
+      "budgetLabel": "4.5–12 Div",
+      "status": "active",
+      "icon": "./assets/icons/sandsworn-sandals.png",
+      "summary": "Два рабочих маршрута на 2S ботинках ilvl 82+ (Sandsworn / Sekhema Sandals, Fortress Sabatons): докрафт готовых префиксов 4B (Horror 60% + Desecrated Chaos Res 51.65%, EV +2.63d) и бюджетный метод через Bloodvial of Eldra (4.5–6.5d → 12–45d).",
+      "searchTags": [
+        "boots",
+        "ботинки",
+        "sandsworn sandals",
+        "sekhema sandals",
+        "fortress sabatons",
+        "2s",
+        "35% ms",
+        "horror",
+        "preserved rib",
+        "bloodvial of eldra",
+        "immune to chill",
+        "corrupted blood"
+      ],
+      "sources": [
+        "ModItem.lua (PoE 2 1.0.1.1)",
+        "ModVeiled.lua (PoE 2 1.0.1.1)",
+        "poe2_yt_ev_v2.py",
+        "crafting.html",
+        "farming.html"
+      ],
+      "evLink": "./crafting.html#ev-calculator",
+      "evergreenNote": "У ботинок 0 эксклюзивных Desecrated-префиксов: крутить 35% MS + 2×T1–T3 ES с нуля стоит в среднем ~86.1 Div. Поэтому выгодно либо докрафчивать уже готовые префиксы (4B), либо использовать бюджетный Bloodvial of Eldra.",
+      "leaguePriceNote": "База 4B (готовые 2S префиксы ilvl 82+): строго 8–10 Div (BE 12.63d). Круг 4B: 11.86d, Base EV +2.63d (+22.2%, P(loss@10): 6.6%). Бюджет Eldra: 4.5–6.5d → продажа 12–18d (общие) и 25–45d (Fortress Sabatons).",
+      "bases": {
+        "cards": [
+          {
+            "label": "ES-базы",
+            "value": "Sandsworn / Sekhema Sandals",
+            "note": "Строго 2S, ilvl 82+ под 35% Movement Speed и T1 резисты."
+          },
+          {
+            "label": "STR/Armour-база",
+            "value": "Fortress Sabatons",
+            "note": "Лучшая база под бюджетный Eldra (25–45 Div с 35% MS + Immune to Chill)."
+          },
+          {
+            "label": "Вход 4B",
+            "value": "8–10 Div (BE 12.63d)",
+            "note": "Покупать только с готовыми префиксами; с нуля 4A выходит ~86.1d."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "mods": [
+        { "subTab": null, "slot": "prefix", "tier": "S", "en": "35% increased Movement Speed", "ru": "35% повышение скорости передвижения", "who": "T1 скорость (T2 ilvl 65: 30%)", "ilvl": "82" },
+        { "subTab": null, "slot": "prefix", "tier": "S", "en": "+# / % increased / Hybrid Energy Shield", "ru": "Плоский / % / гибридный энергетический щит", "who": "ES-ботинки (Sandsworn / Sekhema)", "ilvl": "75–82" },
+        { "subTab": null, "slot": "prefix", "tier": "A", "en": "+(140–159) to maximum Life", "ru": "+(140–159) к максимуму здоровья", "who": "Бюджет/Armour (ориентир 100–139)", "ilvl": "60" },
+        { "subTab": null, "slot": "suffix", "tier": "S", "en": "60% increased Effect of Socketed Augment Items", "ru": "60% повышение эффекта вставленных усилений (Essence of Horror)", "who": "Через Dextral Crystallisation", "ilvl": null },
+        { "subTab": null, "slot": "suffix", "tier": "S", "en": "+(13–17)% to Fire / Cold / Lightning & Chaos Resistance", "ru": "+(13–17)% к стихийному сопротивлению и хаосу (Desecrated)", "who": "3 из 15 суффиксов (шанс 51.65%)", "ilvl": "65" },
+        { "subTab": null, "slot": "suffix", "tier": "S", "en": "Corrupted Blood cannot be inflicted on you", "ru": "На вас нельзя наложить Осквернённую кровь (of Ulaman)", "who": "Вместе с Chaos Res — 63.74%", "ilvl": "65" },
+        { "subTab": null, "slot": "suffix", "tier": "A", "en": "+(41–45)% to Fire / Cold / Lightning Resistance", "ru": "+(41–45)% к стихийному сопротивлению", "who": "T1 резисты (T2 ilvl 71: 36–40%)", "ilvl": "82" },
+        { "subTab": null, "slot": "suffix", "tier": "A", "en": "+(24–27)% to Chaos Resistance", "ru": "+(24–27)% к сопротивлению хаосу", "who": "T1 Chaos (T2 ilvl 68: 20–23%)", "ilvl": "81" },
+        { "subTab": null, "slot": "suffix", "tier": "A", "en": "+(31–33) to Intelligence", "ru": "+(31–33) к интеллекту", "who": "T1 INT (T2 ilvl 66: 28–30)", "ilvl": "74" },
+        { "subTab": null, "slot": "suffix", "tier": "S", "en": "Immune to Chill / Cannot be Frozen / Grants Skill: Decompose", "ru": "Иммунитет к охлаждению / заморозке / Decompose (Bloodmarked by Eldra)", "who": "После Reforge на Forgemaster's Bench", "ilvl": "65" }
+      ],
+      "traps": [
+        {
+          "en": "Omen of the Sovereign / Liege on Boots",
+          "ru": "Омен суверена / наместника на ботинках",
+          "reason": "Не работают на броне. Используй Dextral Crystallisation для Horror и Dextral Necromancy + Preserved Rib для Desecrated."
+        },
+        {
+          "en": "Crafting 4A prefixes from scratch",
+          "ru": "Крафт префиксов 4A с нуля",
+          "reason": "У ботинок 0 эксклюзивных Desecrated-префиксов; средняя стоимость 35% MS + 2×T1–T3 ES составляет ~86.1 Div."
+        },
+        {
+          "en": "Bloodvial of Eldra",
+          "ru": "Фиал крови Эльдры",
+          "reason": "Делает Reforge (превращает Bloodmark в 1 из 3 Bloodforged-модов), а не Fracture. Максимум 1 Bloodmark на предмет."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Dune Stride",
+          "base": "Sandsworn Sandals (2S)",
+          "badge": "4B Топ 32 Div",
+          "priceHint": "21–32 Div",
+          "mods": [
+            { "en": "35% increased Movement Speed", "ru": "35% повышение скорости передвижения", "kind": "explicit" },
+            { "en": "High Flat & % Energy Shield", "ru": "Высокий плоский и % энергетический щит", "kind": "explicit" },
+            { "en": "60% increased Effect of Socketed Augment Items", "ru": "60% повышение эффекта вставленных усилений", "kind": "crafted" },
+            { "en": "Corrupted Blood cannot be inflicted on you", "ru": "На вас нельзя наложить Осквернённую кровь", "kind": "crafted" },
+            { "en": "+43% to Lightning Resistance", "ru": "+43% к сопротивлению молнии", "kind": "explicit" }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Oasis Walkers",
+          "base": "Sekhema Sandals (2S)",
+          "badge": "4B Середняк 14.5 Div",
+          "priceHint": "14.5–21 Div",
+          "mods": [
+            { "en": "35% increased Movement Speed", "ru": "35% повышение скорости передвижения", "kind": "explicit" },
+            { "en": "Solid Energy Shield prefixes", "ru": "Хорошие префиксы энергетического щита", "kind": "explicit" },
+            { "en": "60% increased Effect of Socketed Augment Items", "ru": "60% повышение эффекта вставленных усилений", "kind": "crafted" },
+            { "en": "+15% to Fire and Chaos Resistance", "ru": "+15% к сопротивлению огню и хаосу", "kind": "crafted" }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Citadel Greaves",
+          "base": "Fortress Sabatons (2S)",
+          "badge": "Eldra 25–45 Div",
+          "priceHint": "25–45 Div",
+          "mods": [
+            { "en": "35% increased Movement Speed", "ru": "35% повышение скорости передвижения", "kind": "explicit" },
+            { "en": "+128 to maximum Life", "ru": "+128 к максимуму здоровья", "kind": "explicit" },
+            { "en": "Immune to Chill", "ru": "Иммунитет к охлаждению (Bloodforged)", "kind": "crafted" },
+            { "en": "+41% to Cold Resistance", "ru": "+41% к сопротивлению холоду", "kind": "explicit" }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "boots-4b-finish",
+          "title": "Путь 1: Докрафт 4B (готовые 2S префиксы)",
+          "budgetLabel": "11.86d / круг · EV +2.63d",
+          "status": "active",
+          "summary": "Покупка готовых префиксов 2S ilvl 82+ за 8–10 Div, навешивание Horror (60%) и Desecrated-суффикса с шансом 63.74% на Chaos Res или Corrupted Blood.",
+          "metrics": [
+            { "label": "Вход базы", "value": "8–10d (BE 12.63d)" },
+            { "label": "Круг 4B", "value": "11.86 Div" },
+            { "label": "Base EV", "value": "+2.63d (+22.2%)" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "База 2S с готовыми префиксами",
+              "icon": "./assets/icons/sandsworn-sandals.png",
+              "action": "Купить Sandsworn / Sekhema Sandals 2S ilvl 82+ с готовыми 35% MS + ES строго за 8–10 Div.",
+              "costLabel": "8–10d"
+            },
+            {
+              "num": 2,
+              "title": "Dextral Crystallisation + Horror",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Заменить суффикс на 60% increased Effect of Socketed Augment Items. БЕЗ Sovereign / Liege.",
+              "costLabel": "1.52d"
+            },
+            {
+              "num": 3,
+              "title": "Dextral Necromancy + Preserved Rib",
+              "icon": "./assets/icons/preserved-rib.png",
+              "action": "Поймать Desecrated-суффикс: 51.65% на гибридный Chaos Res, 63.74% вместе с Corrupted Blood.",
+              "costLabel": "0.29d"
+            },
+            {
+              "num": 4,
+              "title": "Greater Exalt (добивка)",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Закрыть последний суффикс через Greater Exalted Orb.",
+              "costLabel": "По рынку"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "Good / Top", "text": "21.0 Div (good) — 32.0 Div (top)." },
+            { "tone": "mid", "label": "Mid", "text": "14.5 Div, закрывает круг в плюс." },
+            { "tone": "stop", "label": "Fail / Salvage", "text": "9.5 Div (P(loss@10): 6.6%)." }
+          ]
+        },
+        {
+          "id": "boots-eldra-budget",
+          "title": "Путь 2: Бюджетный Bloodvial of Eldra",
+          "budgetLabel": "4.5–6.5d → 12–45d",
+          "status": "active",
+          "summary": "Накладывает Bloodmark вместо суффикса и после Reforge на Forgemaster's Bench даёт 1 из 3 Bloodforged-модов (Immune to Chill, Cannot be Frozen, Decompose).",
+          "metrics": [
+            { "label": "Себестоимость", "value": "4.5–6.5 Div" },
+            { "label": "Общие базы", "value": "12–18 Div" },
+            { "label": "Fortress Sabatons", "value": "25–45 Div" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Подготовка базы 2S с 35% MS",
+              "icon": "./assets/icons/sandsworn-sandals.png",
+              "action": "Взять 2S ботинки с 35% MS и Life (100–139+) или ES; лучше всего окупаются Fortress Sabatons.",
+              "costLabel": "3–5d"
+            },
+            {
+              "num": 2,
+              "title": "Bloodvial of Eldra → Reforge",
+              "icon": "./assets/icons/bloodvial-of-eldra.png",
+              "action": "Наложить Bloodmark на суффикс и выполнить Reforge на Forgemaster's Bench (это не Fracture, а замена на Bloodforged-мод).",
+              "costLabel": "Eldra"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "Immune to Chill / Cannot be Frozen", "text": "12–18 Div на общих базах и 25–45 Div на Fortress Sabatons." },
+            { "tone": "mid", "label": "Decompose", "text": "Нишевый спрос, выставлять по рынку." }
+          ]
+        }
+      ],
+      "farmingSources": [
+        { "icon": "./assets/icons/sandsworn-sandals.png", "en": "2S Sandsworn / Sekhema / Fortress Boots", "ru": "2S ботинки ilvl 82+", "where": "Карты Т15+, Abyss, рынок", "advice": "Для 4B искать готовые префиксы 35% MS + ES до 10 Div." },
+        { "icon": "./assets/icons/essence-of-horror.png", "en": "Essence of Horror", "ru": "Сущность ужаса", "where": "Биржа и эссенции", "advice": "Около 1.18 Div на 31.12.2026." },
+        { "icon": "./assets/icons/omen-of-dextral-crystallisation.png", "en": "Dextral Crystallisation / Necromancy", "ru": "Омены для суффиксов", "where": "Ritual 79+", "advice": "Не путать с Sovereign / Liege." },
+        { "icon": "./assets/icons/preserved-rib.png", "en": "Preserved Rib", "ru": "Сохранившееся ребро", "where": "Abyss", "advice": "Стабильный дешёвый расходник." },
+        { "icon": "./assets/icons/bloodvial-of-eldra.png", "en": "Bloodvial of Eldra", "ru": "Фиал крови Эльдры", "where": "Eldra, Warlord of Rathmire (Rathmire Castle vault)", "advice": "Фармить для бюджетного апгрейда ботинок с 35% MS." }
+      ]
+    }
+  ]
+}

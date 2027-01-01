@@ -1,0 +1,4850 @@
+{
+  "meta": {
+    "schemaVersion": "2.0",
+    "league": "Conquerors of Wraeclast",
+    "patch": "1.0.1.1",
+    "snapshotDate": "2026-12-31",
+    "dossierCount": 9,
+    "pathCount": 23,
+    "sources": [
+      "Craft of Exile 2 (1.0.1.1)",
+      "EV v2 (Monte Carlo N=50 000)",
+      "ModCorrupted.lua (PoE 2 1.0.1.1)",
+      "ModItem.lua (1.0.1)",
+      "ModItem.lua (PoE 2 1.0.1.1)",
+      "ModJewel.lua (PoE 2 1.0.1.1)",
+      "ModVeiled.lua (1.0.1)",
+      "ModVeiled.lua (PoE 2 1.0.1.1)",
+      "PoB2 Community ModItem.lua",
+      "PoB2 Community ModItem.lua / Bases/mace.lua",
+      "beta.craftofexile.com (1.0.1.1)",
+      "crafting.html",
+      "farming.html",
+      "poe.ninja (1.0.1)",
+      "poe.ninja (2026-12-31)",
+      "poe.ninja (Conquerors of Wraeclast 31.12.2026)",
+      "poe2-hideout-farming-playbook.md",
+      "poe2_yt_ev_v2.py",
+      "poe2db.tw",
+      "poe2db.tw (Sanguar Wildwood 1.0.1)",
+      "Внутренняя проверка лиги 1.0.1",
+      "Патчноуты PoE 2 1.0 / 1.0.1"
+    ]
+  },
+  "categories": [
+    {
+      "id": "jewels",
+      "label": "Самоцветы"
+    },
+    {
+      "id": "gloves",
+      "label": "Перчатки"
+    },
+    {
+      "id": "boots",
+      "label": "Ботинки"
+    },
+    {
+      "id": "rings",
+      "label": "Кольца"
+    },
+    {
+      "id": "amulets",
+      "label": "Амулеты"
+    },
+    {
+      "id": "weapons",
+      "label": "Оружие 2H"
+    },
+    {
+      "id": "offhand-sceptres",
+      "label": "Фокусы и Скипетры"
+    },
+    {
+      "id": "atlas-other",
+      "label": "Таблички, Шлемы и Флип"
+    }
+  ],
+  "budgetTiers": [
+    {
+      "id": "low",
+      "label": "До 15 Div"
+    },
+    {
+      "id": "mid",
+      "label": "30–70 Div"
+    },
+    {
+      "id": "high",
+      "label": "120+ Div"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "active",
+      "label": "Рабочий"
+    },
+    {
+      "id": "caution",
+      "label": "Осторожно / дисперсия"
+    },
+    {
+      "id": "hypothesis",
+      "label": "Гипотеза"
+    }
+  ],
+  "dossiers": [
+    {
+      "id": "jewels-trio",
+      "legacyIds": [
+        "jewel-emerald-attack",
+        "jewel-sapphire-es",
+        "jewel-ruby-melee"
+      ],
+      "title": "Самоцветы: Emerald, Sapphire, Ruby",
+      "titleEn": "Jewels: Emerald, Sapphire, Ruby",
+      "category": "jewels",
+      "budgetTier": "low",
+      "budgetLabel": "До 5 Div",
+      "status": "active",
+      "icon": "./assets/icons/emerald.png",
+      "summary": "Конвейер крафта обычных самоцветов через Transmute → Augment → фильтр 2 сильных модов → Regal → Exalt/Chaos, перековка мусора 3-в-1 на Reforging Bench, апгрейд Sapphire 17–18% до 20–21% Max ES через Refined Carapace Catalyst и ловля Corrupted Blood (1/11) через Vaal Orb.",
+      "searchTags": [
+        "emerald",
+        "sapphire",
+        "ruby",
+        "diamond",
+        "jewel",
+        "самоцвет",
+        "изумруд",
+        "сапфир",
+        "рубин",
+        "corrupted blood",
+        "vaal orb",
+        "reforging bench",
+        "preserved cranium",
+        "liquid melancholy",
+        "energy shield",
+        "quiver effect"
+      ],
+      "sources": [
+        "ModJewel.lua (PoE 2 1.0.1.1)",
+        "ModCorrupted.lua (PoE 2 1.0.1.1)",
+        "poe2db.tw",
+        "poe.ninja (2026-12-31)"
+      ],
+      "evLink": null,
+      "evergreenNote": "На самоцветах работает простая схема отсева: 2 сильных мода на Magic-заготовке решают, стоит ли тратить Regal и Exalt. Весь мусор одинаковой редкости идёт 3-в-1 на Reforging Bench. В патче 1.0.1.1 вырезан базовый Crit Chance на всех самоцветах — искать стоит Crit Damage Bonus, скорость, урон и Max ES.",
+      "leaguePriceNote": "Ориентиры на 31.12.2026 (1 Div = 16.72 Chaos = 318.9 Ex): Preserved Cranium 0.30d, Potent Liquid Melancholy 0.025d, Chaos Orb 0.06d, Exalted Orb 0.003d. Вход в конвейер минимальный, основной расход — время и базовая валюта.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Emerald Jewel",
+            "value": "34P / 42S",
+            "note": "Лучший для атакующих билдов, луков (Quiver Effect), яда, Herald и Lightning-атак."
+          },
+          {
+            "label": "Sapphire Jewel",
+            "value": "26P / 34S",
+            "note": "Главная база под магов и ES-билды: (12–18)% increased maximum Energy Shield."
+          },
+          {
+            "label": "Ruby Jewel",
+            "value": "29P / 24S",
+            "note": "Под мили, Armour, Fire/Attack и регенерацию здоровья."
+          }
+        ],
+        "recycleCallout": {
+          "title": "Reforging Bench 3-в-1",
+          "text": "Три неосквернённых самоцвета одинаковой редкости перековываются в один свежий того же типа. Смешанный рецепт: 1 Ruby + 1 Emerald + 1 Sapphire одинаковой редкости дают 1 Diamond Jewel (работает и для Time-Lost).",
+          "icons": [
+            "./assets/icons/emerald.png",
+            "./assets/icons/sapphire.png",
+            "./assets/icons/ruby.png",
+            "./assets/icons/diamond-jewel.png"
+          ]
+        }
+      },
+      "subTabs": [
+        {
+          "id": "emerald",
+          "label": "Emerald",
+          "icon": "./assets/icons/emerald.png",
+          "summary": "34 префикса / 42 суффикса. Ставим на связки Attack/Ele/Proj Dmg + Quiver Effect с Attack Speed, Movement Speed или Crit Damage Bonus."
+        },
+        {
+          "id": "sapphire",
+          "label": "Sapphire",
+          "icon": "./assets/icons/sapphire.png",
+          "summary": "26 префиксов / 34 суффикса. Ищем (12–18)% increased maximum Energy Shield (топ-ролл 17–18% апается до 20–21% катализатором) плюс Spell/Ele Dmg и Cast Speed."
+        },
+        {
+          "id": "ruby",
+          "label": "Ruby",
+          "icon": "./assets/icons/ruby.png",
+          "summary": "29 префиксов / 24 суффикса. Целевые моды: Attack/Melee/Ele Dmg, Armour (12–18%), Life Regen (6–9%) и Crit Damage Bonus."
+        }
+      ],
+      "mods": [
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(8–12)% increased Elemental Damage",
+          "ru": "(8–12)% повышение стихийного урона",
+          "who": "Все элем-атаки и кастеры",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(8–12)% increased Attack Damage",
+          "ru": "(8–12)% повышение урона от атак",
+          "who": "Любые атакующие билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(12–18)% increased Damage with Hits against Rare and Unique Enemies",
+          "ru": "(12–18)% повышение урона от ударов по редким и уникальным врагам",
+          "who": "Босс-киллеры и эндгейм-карты",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(4–6)% increased bonuses gained from Equipped Quiver",
+          "ru": "(4–6)% повышение бонусов от надетого колчана",
+          "who": "Bow-билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(8–12)% increased Projectile Damage",
+          "ru": "(8–12)% повышение урона снарядов",
+          "who": "Bow / Crossbow / Spear",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(8–12)% increased Lightning Damage",
+          "ru": "(8–12)% повышение урона от молнии",
+          "who": "Lightning Arrow / Tempest / Spark-гибриды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "Damage Penetrates (6–9)% Lightning Resistance",
+          "ru": "Урон пробивает (6–9)% сопротивления молнии",
+          "who": "Эндгейм Lightning-атаки",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(9–12)% increased Damage with <Weapon>",
+          "ru": "(9–12)% повышение урона (луки, арбалеты, копья, боевые посохи)",
+          "who": "Профильные оружейные билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "Herald Skills deal (16–24)% increased Damage",
+          "ru": "Умения Вестников наносят на (16–24)% больше урона",
+          "who": "Herald-клир",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "B",
+          "en": "(12–18)% increased Evasion Rating",
+          "ru": "(12–18)% повышение уклонения",
+          "who": "EV / гибридная выживаемость",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "B",
+          "en": "(8–12)% increased Magnitude of Ailments / Poison you inflict",
+          "ru": "(8–12)% повышение силы накладываемых состояний / яда",
+          "who": "DoT / Poison / Ailment-билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "prefix",
+          "tier": "B",
+          "en": "(12–18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits",
+          "ru": "(12–18)% повышение силы наносящих урон состояний от критов",
+          "who": "Крит-эйлменты",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "(2–4)% increased Attack Speed",
+          "ru": "(2–4)% повышение скорости атаки",
+          "who": "Почти все атакующие билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "(1–2)% increased Movement Speed",
+          "ru": "(1–2)% повышение скорости передвижения",
+          "who": "Универсально",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "(12–18)% increased Critical Damage Bonus",
+          "ru": "(12–18)% повышение бонуса критического урона",
+          "who": "Крит-билды (общий пул)",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+1% to Maximum Lightning Resistance",
+          "ru": "+1% к максимальному сопротивлению молнии",
+          "who": "Эндгейм-защита",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "6% reduced Slowing Potency of Debuffs on You",
+          "ru": "6% снижение силы замедляющих ослаблений на вас",
+          "who": "Удобство и защита",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "You can apply +(1–2) Maximum Impales on targets",
+          "ru": "Вы можете накладывать на +(1–2) больше Проколов на цели",
+          "who": "Impale / Phys-билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+(12–18)% Surpassing chance to Pierce a target",
+          "ru": "+(12–18)% шанс пронзить цель",
+          "who": "Projectile-клир",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "B",
+          "en": "(8–12)% increased amount of Mana Leeched",
+          "ru": "(8–12)% повышение количества похищенной маны",
+          "who": "Сустейн маны",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "emerald",
+          "slot": "suffix",
+          "tier": "B",
+          "en": "(12–18)% increased Mana Flask Charges gained",
+          "ru": "(12–18)% повышение получаемых зарядов флакона маны",
+          "who": "Сустейн на боссах",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "sapphire",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(12–18)% increased maximum Energy Shield",
+          "ru": "(12–18)% повышение максимума энергетического щита",
+          "who": "ES-билды и манастакеры (топ-ролл 17–18%)",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "sapphire",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(8–12)% increased Spell Damage",
+          "ru": "(8–12)% повышение урона от чар",
+          "who": "Кастеры",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "sapphire",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(8–12)% increased Elemental Damage",
+          "ru": "(8–12)% повышение стихийного урона",
+          "who": "Элем-кастеры и атаки",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "sapphire",
+          "slot": "prefix",
+          "tier": "B",
+          "en": "Recover (1–2)% of Mana on Kill",
+          "ru": "Восстанавливает (1–2)% маны при убийстве",
+          "who": "Зачистка карт",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "sapphire",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "(12–18)% increased Critical Damage Bonus",
+          "ru": "(12–18)% повышение бонуса критического урона",
+          "who": "Крит-кастеры",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "sapphire",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "(2–4)% increased Cast Speed",
+          "ru": "(2–4)% повышение скорости сотворения чар",
+          "who": "Кастеры",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "sapphire",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+1% to Maximum Cold / Lightning Resistance",
+          "ru": "+1% к максимальному сопротивлению холоду / молнии",
+          "who": "Эндгейм-защита",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "ruby",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(8–12)% increased Attack / Melee Damage",
+          "ru": "(8–12)% повышение урона от атак / ближнего боя",
+          "who": "Мили-билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "ruby",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(8–12)% increased Elemental Damage",
+          "ru": "(8–12)% повышение стихийного урона",
+          "who": "Элем-мили и атаки",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "ruby",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(12–18)% increased Armour",
+          "ru": "(12–18)% повышение брони",
+          "who": "Armour / STR-билды",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "ruby",
+          "slot": "prefix",
+          "tier": "B",
+          "en": "(6–9)% increased Life Regeneration rate",
+          "ru": "(6–9)% повышение скорости регенерации здоровья",
+          "who": "Танки и сустейн",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "ruby",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "(12–18)% increased Critical Damage Bonus",
+          "ru": "(12–18)% повышение бонуса критического урона",
+          "who": "Крит-мили",
+          "ilvl": "1"
+        },
+        {
+          "subTab": "ruby",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+1% to Maximum Fire Resistance",
+          "ru": "+1% к максимальному сопротивлению огню",
+          "who": "Эндгейм-защита",
+          "ilvl": "1"
+        },
+        {
+          "subTab": null,
+          "slot": "corrupted",
+          "tier": "S",
+          "en": "Corrupted Blood cannot be inflicted on you",
+          "ru": "На вас нельзя наложить Осквернённую кровь",
+          "who": "Любой билд (1/11 ≈ 9.09% при проке энчанта)",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "corrupted",
+          "tier": "A",
+          "en": "Immune to Maim",
+          "ru": "Иммунитет к Увечью",
+          "who": "Защита от замедления (1/11)",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "corrupted",
+          "tier": "A",
+          "en": "You cannot be Hindered",
+          "ru": "Вас нельзя Сковать",
+          "who": "Защита от замедления (1/11)",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "corrupted",
+          "tier": "B",
+          "en": "Cannot be Blinded",
+          "ru": "Вас нельзя Ослепить",
+          "who": "Атакующие билды (1/11)",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "corrupted",
+          "tier": "A",
+          "en": "+(3–7)% to Chaos Resistance",
+          "ru": "+(3–7)% к сопротивлению хаосу",
+          "who": "Добор резистов (1/11)",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "corrupted",
+          "tier": "B",
+          "en": "+(5–10)% to Fire / Cold / Lightning Resistance",
+          "ru": "+(5–10)% к сопротивлению огню / холоду / молнии",
+          "who": "Добор резистов (1/11)",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "corrupted",
+          "tier": "B",
+          "en": "+(4–6) to Strength / Dexterity / Intelligence",
+          "ru": "+(4–6) к силе / ловкости / интеллекту",
+          "who": "Добор статов (1/11)",
+          "ilvl": null
+        }
+      ],
+      "traps": [
+        {
+          "en": "(9–12)% increased Critical Hit Chance for Attacks",
+          "ru": "(9–12)% повышение шанса критического удара для атак",
+          "reason": "Вырезан в патче 1.0 (вес 0 в ModJewel.lua). Не тратить время и валюту на поиск этого мода."
+        },
+        {
+          "en": "(12–18)% increased Critical Damage Bonus for Attack Damage / with Spears",
+          "ru": "(12–18)% повышение бонуса крит. урона для атак / с копьями",
+          "reason": "Отключены в 1.0 (вес 0). Работает только общий Critical Damage Bonus."
+        },
+        {
+          "en": "Potent Liquid Melancholy",
+          "ru": "Сильная жидкая меланхолия",
+          "reason": "Это не просто снятие 1 мода: реагент удаляет случайный мод и одновременно добавляет гарантированный Crafted-мод."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": "emerald",
+          "rarity": "magic",
+          "name": "Emerald Jewel of Alacrity",
+          "base": "Emerald Jewel",
+          "badge": "Заготовка 2 мода",
+          "priceHint": "Дальше: Regal → Exalt",
+          "mods": [
+            {
+              "en": "(4–6)% increased bonuses gained from Equipped Quiver",
+              "ru": "(4–6)% повышение бонусов от надетого колчана",
+              "kind": "explicit"
+            },
+            {
+              "en": "(2–4)% increased Attack Speed",
+              "ru": "(2–4)% повышение скорости атаки",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "emerald",
+          "rarity": "rare",
+          "name": "Blight Shard",
+          "base": "Emerald Jewel",
+          "badge": "Тир S связка (Bow)",
+          "priceHint": "Высокий спрос",
+          "mods": [
+            {
+              "en": "6% increased bonuses gained from Equipped Quiver",
+              "ru": "6% повышение бонусов от надетого колчана",
+              "kind": "explicit"
+            },
+            {
+              "en": "12% increased Attack Damage",
+              "ru": "12% повышение урона от атак",
+              "kind": "explicit"
+            },
+            {
+              "en": "4% increased Attack Speed",
+              "ru": "4% повышение скорости атаки",
+              "kind": "explicit"
+            },
+            {
+              "en": "2% increased Movement Speed",
+              "ru": "2% повышение скорости передвижения",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "emerald",
+          "rarity": "rare",
+          "name": "Storm Glimmer",
+          "base": "Emerald Jewel",
+          "badge": "Тир A связка (Crit)",
+          "priceHint": "Средний / высокий спрос",
+          "mods": [
+            {
+              "en": "18% increased Damage with Hits against Rare and Unique Enemies",
+              "ru": "18% повышение урона от ударов по редким и уникальным врагам",
+              "kind": "explicit"
+            },
+            {
+              "en": "11% increased Elemental Damage",
+              "ru": "11% повышение стихийного урона",
+              "kind": "explicit"
+            },
+            {
+              "en": "17% increased Critical Damage Bonus",
+              "ru": "17% повышение бонуса критического урона",
+              "kind": "explicit"
+            },
+            {
+              "en": "+1% to Maximum Lightning Resistance",
+              "ru": "+1% к максимальному сопротивлению молнии",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "sapphire",
+          "rarity": "rare",
+          "name": "Azure Bastion",
+          "base": "Sapphire Jewel",
+          "badge": "Катализатор 17–18% → 20–21%",
+          "priceHint": "Тир S база под ES",
+          "mods": [
+            {
+              "en": "21% increased maximum Energy Shield",
+              "ru": "21% повышение максимума энергетического щита (после катализатора)",
+              "kind": "explicit"
+            },
+            {
+              "en": "12% increased Spell Damage",
+              "ru": "12% повышение урона от чар",
+              "kind": "explicit"
+            },
+            {
+              "en": "4% increased Cast Speed",
+              "ru": "4% повышение скорости сотворения чар",
+              "kind": "explicit"
+            },
+            {
+              "en": "17% increased Critical Damage Bonus",
+              "ru": "17% повышение бонуса критического урона",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "sapphire",
+          "rarity": "rare",
+          "name": "Warden's Eye",
+          "base": "Sapphire Jewel",
+          "badge": "Vaal: Corrupted Blood",
+          "priceHint": "Премиум-энчант 1/11",
+          "mods": [
+            {
+              "en": "Corrupted Blood cannot be inflicted on you",
+              "ru": "На вас нельзя наложить Осквернённую кровь",
+              "kind": "corrupted"
+            },
+            {
+              "en": "18% increased maximum Energy Shield",
+              "ru": "18% повышение максимума энергетического щита",
+              "kind": "explicit"
+            },
+            {
+              "en": "10% increased Elemental Damage",
+              "ru": "10% повышение стихийного урона",
+              "kind": "explicit"
+            },
+            {
+              "en": "+1% to Maximum Cold Resistance",
+              "ru": "+1% к максимальному сопротивлению холоду",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "ruby",
+          "rarity": "rare",
+          "name": "Crimson Edge",
+          "base": "Ruby Jewel",
+          "badge": "Мили-связка",
+          "priceHint": "Стабильный спрос",
+          "mods": [
+            {
+              "en": "12% increased Attack Damage",
+              "ru": "12% повышение урона от атак",
+              "kind": "explicit"
+            },
+            {
+              "en": "16% increased Armour",
+              "ru": "16% повышение брони",
+              "kind": "explicit"
+            },
+            {
+              "en": "16% increased Critical Damage Bonus",
+              "ru": "16% повышение бонуса критического урона",
+              "kind": "explicit"
+            },
+            {
+              "en": "+1% to Maximum Fire Resistance",
+              "ru": "+1% к максимальному сопротивлению огню",
+              "kind": "explicit"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "jewels-conveyor",
+          "title": "Путь 1: Конвейер Transmute → Augment → Regal",
+          "budgetLabel": "До 1 Div на пачку",
+          "status": "active",
+          "summary": "Массовый отбор 2-модовых Magic-заготовок с перековкой всего неудачного 3-в-1 на Reforging Bench.",
+          "metrics": [
+            {
+              "label": "Вход",
+              "value": "Белые/синие базы с карт"
+            },
+            {
+              "label": "Перековка",
+              "value": "3-в-1 на Reforging Bench"
+            },
+            {
+              "label": "Порог Regal",
+              "value": "2 сильных совместимых мода"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Transmute → Augment",
+              "icon": "./assets/icons/orb-of-transmutation.png",
+              "action": "Превратить белые самоцветы в Magic (Orb of Transmutation) и докинуть второй мод (Orb of Augmentation).",
+              "costLabel": "Копейки"
+            },
+            {
+              "num": 2,
+              "title": "Фильтр 2 сильных модов",
+              "icon": "./assets/icons/orb-of-augmentation.png",
+              "action": "Оставить только пары из таблицы Тир S/A (например, Quiver + AS, Max ES + Spell Dmg). Остальное отложить в 3-в-1.",
+              "costLabel": "0"
+            },
+            {
+              "num": 3,
+              "title": "Regal → Exalt / Chaos",
+              "icon": "./assets/icons/regal-orb.png",
+              "action": "На хорошую пару нажать Regal Orb. Если 3-й мод подходит — докинуть Exalted Orb; если промах — продать как есть или в 3-в-1.",
+              "costLabel": "0.003–0.06d"
+            },
+            {
+              "num": 4,
+              "title": "Перековка мусора 3-в-1",
+              "icon": "./assets/icons/diamond-jewel.png",
+              "action": "3 неосквернённых самоцвета одинаковой редкости → 1 свежий. Или 1 Ruby + 1 Emerald + 1 Sapphire → 1 Diamond Jewel.",
+              "costLabel": "Бесплатно"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "3–4 сильных мода",
+              "text": "Оставить себе под продажу или отправить на доводку и Vaal Orb (Путь 3)."
+            },
+            {
+              "tone": "mid",
+              "label": "2 сильных + 1 средний",
+              "text": "Быстро выставить на рынок или докинуть дешёвый Exalted."
+            },
+            {
+              "tone": "stop",
+              "label": "Промах на Regal",
+              "text": "Не тратить Chaos/Annul впустую — сразу в перековку 3-в-1."
+            }
+          ]
+        },
+        {
+          "id": "sapphire-catalyst-upgrade",
+          "title": "Путь 2: Апгрейд Sapphire 17–18% → 20–21% Max ES",
+          "budgetLabel": "Дешёвый апгрейд",
+          "status": "active",
+          "summary": "Повышение верхнего ролла Max Energy Shield на Sapphire через Refined Carapace Catalyst (floor(roll × 1.20)).",
+          "metrics": [
+            {
+              "label": "Входной ролл",
+              "value": "17–18% Max ES"
+            },
+            {
+              "label": "Итоговый ролл",
+              "value": "20–21% Max ES"
+            },
+            {
+              "label": "Формула",
+              "value": "floor(roll × 1.20)"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Отбор Sapphire с 17–18% Max ES",
+              "icon": "./assets/icons/sapphire.png",
+              "action": "Выбирать только сильные Sapphire с роллом 17% или 18% increased maximum Energy Shield и хотя бы 2 полезными модами рядом.",
+              "costLabel": "От ситуации"
+            },
+            {
+              "num": 2,
+              "title": "Применить Refined Carapace Catalyst",
+              "icon": "./assets/icons/flesh-catalyst.png",
+              "action": "Повышает числовое значение защитного мода по формуле floor(roll × 1.20): 17% становится 20%, 18% становится 21%.",
+              "costLabel": "Рынок Breach"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "20–21% Max ES",
+              "text": "Выходит заметно дороже базовых 17–18% у ES-билдов и манастакеров."
+            },
+            {
+              "tone": "stop",
+              "label": "Ниже 17%",
+              "text": "Не тратить катализатор на низкий ролл Max ES."
+            }
+          ]
+        },
+        {
+          "id": "jewel-finish-vaal",
+          "title": "Путь 3: Доводка и осквернение (Corrupted Blood 1/11)",
+          "budgetLabel": "Риск / 0.3–1 Div",
+          "status": "caution",
+          "summary": "Доводка готового 4-мода через Preserved Cranium или Potent Liquid Melancholy с финальным Vaal Orb ради 1/11 Corrupted Blood.",
+          "metrics": [
+            {
+              "label": "Preserved Cranium",
+              "value": "0.30 Div"
+            },
+            {
+              "label": "Liquid Melancholy",
+              "value": "0.025 Div"
+            },
+            {
+              "label": "Шанс CB (при энчанте)",
+              "value": "1/11 ≈ 9.09%"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Desecrate через Preserved Cranium",
+              "icon": "./assets/icons/preserved-cranium.png",
+              "action": "Опционально на редком самоцвете: добавляет Desecrated-мод (при полных слотах может вытеснить случайный мод).",
+              "costLabel": "0.30d"
+            },
+            {
+              "num": 2,
+              "title": "Potent Liquid Melancholy (опция)",
+              "icon": "./assets/icons/liquid-melancholy.png",
+              "action": "Удаляет 1 случайный мод и добавляет гарантированный Crafted-мод (зависит от типа самоцвета).",
+              "costLabel": "0.025d"
+            },
+            {
+              "num": 3,
+              "title": "Финальный Vaal Orb",
+              "icon": "./assets/icons/vaal-orb.png",
+              "action": "Исходы: без изменений, Corrupted Enchantment (1 из 11 с равным весом, в т.ч. Corrupted Blood) или реролл модов.",
+              "costLabel": "Vaal Orb"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Corrupted Blood (1/11)",
+              "text": "Резкий рост цены на сильных 4-модах с Max ES, Attack/Cast Speed или Crit Dmg."
+            },
+            {
+              "tone": "mid",
+              "label": "Другой энчант / без изменений",
+              "text": "Часто остаётся в плюсе, если сам 4-мод был сильным (Chaos Res, Maim, Hinder)."
+            },
+            {
+              "tone": "stop",
+              "label": "Реролл в мусор",
+              "text": "Потеря заготовки — осквернять только с запасом банка."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/emerald.png",
+          "en": "Emerald / Sapphire / Ruby Jewels",
+          "ru": "Обычные самоцветы",
+          "where": "Карты + Reforging Bench 3-в-1",
+          "advice": "Собирать все неосквернённые базы для конвейера и перековки в Diamond Jewel."
+        },
+        {
+          "icon": "./assets/icons/chaos.png",
+          "en": "Base Currency",
+          "ru": "Transmute / Augment / Regal / Exalt / Chaos",
+          "where": "8-mod карты, Abyss, Ritual",
+          "advice": "Не докупать пачками дороже выгоды — проще фармить на ходу."
+        },
+        {
+          "icon": "./assets/icons/preserved-cranium.png",
+          "en": "Preserved Cranium",
+          "ru": "Сохранившийся череп",
+          "where": "Abyss (Abyssal Depths, тайники, сундуки)",
+          "advice": "Держать под сильные 4-моды или продавать при цене ~0.30d."
+        },
+        {
+          "icon": "./assets/icons/liquid-melancholy.png",
+          "en": "Potent Liquid Melancholy",
+          "ru": "Сильная жидкая меланхолия",
+          "where": "Delirium",
+          "advice": "Помнить, что она добавляет Crafted-мод вместо одного снятого."
+        },
+        {
+          "icon": "./assets/icons/flesh-catalyst.png",
+          "en": "Refined Carapace Catalyst",
+          "ru": "Очищенный катализатор панциря",
+          "where": "Breach",
+          "advice": "Использовать только на Sapphire с 17–18% Max ES."
+        },
+        {
+          "icon": "./assets/icons/vaal-orb.png",
+          "en": "Vaal Orb",
+          "ru": "Сфера Ваал",
+          "where": "Карты и рынок",
+          "advice": "Лить только на готовые сильные 4-моды, которые не жалко потерять."
+        }
+      ]
+    },
+    {
+      "id": "gloves-2s",
+      "legacyIds": [
+        "gloves-2s-horror"
+      ],
+      "title": "Перчатки 2S: Horror + Desecrated",
+      "titleEn": "2S Gloves: Horror + Desecrated",
+      "category": "gloves",
+      "budgetTier": "low",
+      "budgetLabel": "1.5–16 Div",
+      "status": "active",
+      "icon": "./assets/icons/massive-mitts.png",
+      "summary": "Потоковый крафт 2S Massive / Vaal / Titan Mitts ilvl 80–82+: снятие суффикса под Essence of Horror (60%) через Dextral Crystallisation, затем Dextral Necromancy + Preserved Rib (БЕЗ неработающего Omen of the Liege!) и добивка Greater Exalt.",
+      "searchTags": [
+        "gloves",
+        "перчатки",
+        "massive mitts",
+        "vaal mitts",
+        "titan mitts",
+        "2s",
+        "horror",
+        "essence of horror",
+        "dextral crystallisation",
+        "dextral necromancy",
+        "preserved rib",
+        "melee skills"
+      ],
+      "sources": [
+        "ModItem.lua (PoE 2 1.0.1.1)",
+        "ModVeiled.lua (PoE 2 1.0.1.1)",
+        "crafting.html",
+        "farming.html"
+      ],
+      "evLink": "./crafting.html#ev-calculator",
+      "evergreenNote": "Двухсокетные перчатки ценятся за сочетание сильных атакующих префиксов (Flat Phys/Ele, Life) и суффикса Essence of Horror (60% increased Effect of Socketed Augment Items). Перед нажатием Horror обязательно проверять, что на базе 1–2 суффикса, а не 3/3.",
+      "leaguePriceNote": "Входная 2S база ilvl 80–82+: до 1.5 Div (потолок 3.86d). Круг докрафта: ~2.97 Div. Оценка EV: +2.86d (+96.5%) при банке 12–16 Div на серию.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Massive / Vaal / Titan Mitts",
+            "value": "2S, ilvl 80–82+",
+            "note": "Два сокета строго обязательны. Покупать до 1.5 Div (потолок окупаемости 3.86d)."
+          },
+          {
+            "label": "Проверка суффиксов",
+            "value": "1–2 / 3",
+            "note": "Стоп при 3/3 суффиксах: лишний риск и лишний круг."
+          },
+          {
+            "label": "Банк на серию",
+            "value": "12–16 Div",
+            "note": "Круг стоит ~2.97d, EV +2.86d (+96.5%)."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "mods": [
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "Adds Physical / Elemental Damage to Attacks",
+          "ru": "Добавляет физический / стихийный урон к атакам",
+          "who": "Атакующие билды",
+          "ilvl": "75–81"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "High maximum Life",
+          "ru": "Высокий максимум здоровья",
+          "who": "Универсально",
+          "ilvl": "60–81"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "A",
+          "en": "Armour / Energy Shield (% / Flat)",
+          "ru": "Броня / энергетический щит (% / плоский)",
+          "who": "Выживаемость",
+          "ilvl": "75–82"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "60% increased Effect of Socketed Augment Items",
+          "ru": "60% повышение эффекта вставленных усилений (Essence of Horror)",
+          "who": "Ключевой суффикс 2S баз",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+2 to Level of all Melee Skills",
+          "ru": "+2 к уровню всех умений ближнего боя",
+          "who": "Мили-билды",
+          "ilvl": "41"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "increased Attack Speed",
+          "ru": "Повышение скорости атаки",
+          "who": "Атакующие билды",
+          "ilvl": "77"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+(13–17)% to Elemental & Chaos Resistance",
+          "ru": "+(13–17)% к стихийному сопротивлению и сопротивлению хаосу (Desecrated)",
+          "who": "Добор резистов через Preserved Rib",
+          "ilvl": "65"
+        }
+      ],
+      "traps": [
+        {
+          "en": "+2 to Level of all Projectile Skills (Gloves)",
+          "ru": "+2 к уровню умений снарядов (перчатки)",
+          "reason": "В PoE 2 1.0.1.1 этого мода на перчатках НЕТ в ModItem.lua — доступен только +2 Melee Skills (ilvl 41)."
+        },
+        {
+          "en": "Omen of the Liege / Sovereign on Armour",
+          "ru": "Омен наместника / суверена на броне",
+          "reason": "Не работают на броне. Для Desecrated-суффикса использовать только Dextral Necromancy + Preserved Rib."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Brutal Grip",
+          "base": "Massive Mitts (2S)",
+          "badge": "Топ-исход 15–30+ Div",
+          "priceHint": "15–30+ Div",
+          "mods": [
+            {
+              "en": "60% increased Effect of Socketed Augment Items",
+              "ru": "60% повышение эффекта вставленных усилений",
+              "kind": "crafted"
+            },
+            {
+              "en": "+2 to Level of all Melee Skills",
+              "ru": "+2 к уровню всех умений ближнего боя",
+              "kind": "explicit"
+            },
+            {
+              "en": "Adds Physical Damage to Attacks",
+              "ru": "Добавляет физический урон к атакам",
+              "kind": "explicit"
+            },
+            {
+              "en": "High maximum Life",
+              "ru": "Высокий максимум здоровья",
+              "kind": "explicit"
+            },
+            {
+              "en": "+16% to Fire and Chaos Resistance",
+              "ru": "+16% к сопротивлению огню и хаосу",
+              "kind": "crafted"
+            }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Iron Fists",
+          "base": "Titan Mitts (2S)",
+          "badge": "Середняк 4–7 Div",
+          "priceHint": "4–7 Div",
+          "mods": [
+            {
+              "en": "60% increased Effect of Socketed Augment Items",
+              "ru": "60% повышение эффекта вставленных усилений",
+              "kind": "crafted"
+            },
+            {
+              "en": "increased Attack Speed",
+              "ru": "Повышение скорости атаки",
+              "kind": "explicit"
+            },
+            {
+              "en": "High maximum Life",
+              "ru": "Высокий максимум здоровья",
+              "kind": "explicit"
+            },
+            {
+              "en": "+14% to Cold and Chaos Resistance",
+              "ru": "+14% к сопротивлению холоду и хаосу",
+              "kind": "crafted"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "gloves-2s-horror-loop",
+          "title": "Конвейер 2S Mitts → Horror → Preserved Rib → Greater Exalt",
+          "budgetLabel": "2.97d / круг · банк 12–16d",
+          "status": "active",
+          "summary": "Пошаговый цикл с гарантированным добавлением Horror (60%) и Desecrated-суффикса без дорогих ошибок.",
+          "metrics": [
+            {
+              "label": "Вход базы",
+              "value": "≤ 1.5d (потолок 3.86d)"
+            },
+            {
+              "label": "Цена круга",
+              "value": "~2.97 Div"
+            },
+            {
+              "label": "EV",
+              "value": "+2.86d (+96.5%)"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "База 2S и проверка суффиксов",
+              "icon": "./assets/icons/massive-mitts.png",
+              "action": "Взять Massive / Vaal / Titan Mitts 2S ilvl 80–82+. Убедиться, что открыто место (1–2 суффикса; при 3/3 стоп).",
+              "costLabel": "≤ 1.5d"
+            },
+            {
+              "num": 2,
+              "title": "Dextral Crystallisation + Horror",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Применить Omen of Dextral Crystallisation и Essence of Horror, чтобы гарантированно закинуть 60% Effect of Socketed Augment Items в суффикс.",
+              "costLabel": "~1.24d"
+            },
+            {
+              "num": 3,
+              "title": "Dextral Necromancy + Preserved Rib",
+              "icon": "./assets/icons/preserved-rib.png",
+              "action": "Добавить Desecrated-суффикс (гибрид Chaos Res 13–17%) через Dextral Necromancy + Preserved Rib. БЕЗ Omen of the Liege!",
+              "costLabel": "~0.29d"
+            },
+            {
+              "num": 4,
+              "title": "Greater Exalt (добивка)",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Докинуть последний открытый слот через Greater Exalted Orb и оценить итог.",
+              "costLabel": "По рынку"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Топ (+2 Melee / AS / Flat + Life)",
+              "text": "Выход 15–30+ Div."
+            },
+            {
+              "tone": "mid",
+              "label": "Середняк (Horror + Chaos Res + Life)",
+              "text": "Выход 4–7 Div, окупает круг и даёт оборот."
+            },
+            {
+              "tone": "stop",
+              "label": "3/3 суффиксов на входе",
+              "text": "Не начинать крафт, чтобы не сжечь омен и эссенцию."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/massive-mitts.png",
+          "en": "2S Massive / Vaal / Titan Mitts",
+          "ru": "2S рукавицы ilvl 80–82+",
+          "where": "Abyss + Джадо",
+          "advice": "Проверять 2 сокета и ilvl 80+ до покупки."
+        },
+        {
+          "icon": "./assets/icons/omen-of-dextral-crystallisation.png",
+          "en": "Dextral Crystallisation / Necromancy",
+          "ru": "Омены декстральной кристаллизации и некромантии",
+          "where": "Ritual 79+",
+          "advice": "Хранить в запасе под серии по 4–5 баз."
+        },
+        {
+          "icon": "./assets/icons/preserved-rib.png",
+          "en": "Preserved Rib",
+          "ru": "Сохранившееся ребро",
+          "where": "Abyss",
+          "advice": "Дешёвый расходник (~0.008d), всегда держать пачку."
+        },
+        {
+          "icon": "./assets/icons/essence-of-horror.png",
+          "en": "Essence of Horror",
+          "ru": "Сущность ужаса",
+          "where": "Биржа и эссенции",
+          "advice": "Ключевой расходник круга (~1.18–1.24d)."
+        }
+      ]
+    },
+    {
+      "id": "boots-2s",
+      "legacyIds": [
+        "boots-4b-sandsworn",
+        "boots-eldra-chill"
+      ],
+      "title": "Ботинки 2S: Докрафт 4B и Bloodvial of Eldra",
+      "titleEn": "2S Boots: 4B Finish & Bloodvial of Eldra",
+      "category": "boots",
+      "budgetTier": "mid",
+      "budgetLabel": "4.5–12 Div",
+      "status": "active",
+      "icon": "./assets/icons/sandsworn-sandals.png",
+      "summary": "Два рабочих маршрута на 2S ботинках ilvl 82+ (Sandsworn / Sekhema Sandals, Fortress Sabatons): докрафт готовых префиксов 4B (Horror 60% + Desecrated Chaos Res 51.65%, EV +2.63d) и бюджетный метод через Bloodvial of Eldra (4.5–6.5d → 12–45d).",
+      "searchTags": [
+        "boots",
+        "ботинки",
+        "sandsworn sandals",
+        "sekhema sandals",
+        "fortress sabatons",
+        "2s",
+        "35% ms",
+        "horror",
+        "preserved rib",
+        "bloodvial of eldra",
+        "immune to chill",
+        "corrupted blood"
+      ],
+      "sources": [
+        "ModItem.lua (PoE 2 1.0.1.1)",
+        "ModVeiled.lua (PoE 2 1.0.1.1)",
+        "poe2_yt_ev_v2.py",
+        "crafting.html",
+        "farming.html"
+      ],
+      "evLink": "./crafting.html#ev-calculator",
+      "evergreenNote": "У ботинок 0 эксклюзивных Desecrated-префиксов: крутить 35% MS + 2×T1–T3 ES с нуля стоит в среднем ~86.1 Div. Поэтому выгодно либо докрафчивать уже готовые префиксы (4B), либо использовать бюджетный Bloodvial of Eldra.",
+      "leaguePriceNote": "База 4B (готовые 2S префиксы ilvl 82+): строго 8–10 Div (BE 12.63d). Круг 4B: 11.86d, Base EV +2.63d (+22.2%, P(loss@10): 6.6%). Бюджет Eldra: 4.5–6.5d → продажа 12–18d (общие) и 25–45d (Fortress Sabatons).",
+      "bases": {
+        "cards": [
+          {
+            "label": "ES-базы",
+            "value": "Sandsworn / Sekhema Sandals",
+            "note": "Строго 2S, ilvl 82+ под 35% Movement Speed и T1 резисты."
+          },
+          {
+            "label": "STR/Armour-база",
+            "value": "Fortress Sabatons",
+            "note": "Лучшая база под бюджетный Eldra (25–45 Div с 35% MS + Immune to Chill)."
+          },
+          {
+            "label": "Вход 4B",
+            "value": "8–10 Div (BE 12.63d)",
+            "note": "Покупать только с готовыми префиксами; с нуля 4A выходит ~86.1d."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "mods": [
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "35% increased Movement Speed",
+          "ru": "35% повышение скорости передвижения",
+          "who": "T1 скорость (T2 ilvl 65: 30%)",
+          "ilvl": "82"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "+# / % increased / Hybrid Energy Shield",
+          "ru": "Плоский / % / гибридный энергетический щит",
+          "who": "ES-ботинки (Sandsworn / Sekhema)",
+          "ilvl": "75–82"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "A",
+          "en": "+(140–159) to maximum Life",
+          "ru": "+(140–159) к максимуму здоровья",
+          "who": "Бюджет/Armour (ориентир 100–139)",
+          "ilvl": "60"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "60% increased Effect of Socketed Augment Items",
+          "ru": "60% повышение эффекта вставленных усилений (Essence of Horror)",
+          "who": "Через Dextral Crystallisation",
+          "ilvl": null
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+(13–17)% to Fire / Cold / Lightning & Chaos Resistance",
+          "ru": "+(13–17)% к стихийному сопротивлению и хаосу (Desecrated)",
+          "who": "3 из 15 суффиксов (шанс 51.65%)",
+          "ilvl": "65"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "Corrupted Blood cannot be inflicted on you",
+          "ru": "На вас нельзя наложить Осквернённую кровь (of Ulaman)",
+          "who": "Вместе с Chaos Res — 63.74%",
+          "ilvl": "65"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+(41–45)% to Fire / Cold / Lightning Resistance",
+          "ru": "+(41–45)% к стихийному сопротивлению",
+          "who": "T1 резисты (T2 ilvl 71: 36–40%)",
+          "ilvl": "82"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+(24–27)% to Chaos Resistance",
+          "ru": "+(24–27)% к сопротивлению хаосу",
+          "who": "T1 Chaos (T2 ilvl 68: 20–23%)",
+          "ilvl": "81"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+(31–33) to Intelligence",
+          "ru": "+(31–33) к интеллекту",
+          "who": "T1 INT (T2 ilvl 66: 28–30)",
+          "ilvl": "74"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "Immune to Chill / Cannot be Frozen / Grants Skill: Decompose",
+          "ru": "Иммунитет к охлаждению / заморозке / Decompose (Bloodmarked by Eldra)",
+          "who": "После Reforge на Forgemaster's Bench",
+          "ilvl": "65"
+        }
+      ],
+      "traps": [
+        {
+          "en": "Omen of the Sovereign / Liege on Boots",
+          "ru": "Омен суверена / наместника на ботинках",
+          "reason": "Не работают на броне. Используй Dextral Crystallisation для Horror и Dextral Necromancy + Preserved Rib для Desecrated."
+        },
+        {
+          "en": "Crafting 4A prefixes from scratch",
+          "ru": "Крафт префиксов 4A с нуля",
+          "reason": "У ботинок 0 эксклюзивных Desecrated-префиксов; средняя стоимость 35% MS + 2×T1–T3 ES составляет ~86.1 Div."
+        },
+        {
+          "en": "Bloodvial of Eldra",
+          "ru": "Фиал крови Эльдры",
+          "reason": "Делает Reforge (превращает Bloodmark в 1 из 3 Bloodforged-модов), а не Fracture. Максимум 1 Bloodmark на предмет."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Dune Stride",
+          "base": "Sandsworn Sandals (2S)",
+          "badge": "4B Топ 32 Div",
+          "priceHint": "21–32 Div",
+          "mods": [
+            {
+              "en": "35% increased Movement Speed",
+              "ru": "35% повышение скорости передвижения",
+              "kind": "explicit"
+            },
+            {
+              "en": "High Flat & % Energy Shield",
+              "ru": "Высокий плоский и % энергетический щит",
+              "kind": "explicit"
+            },
+            {
+              "en": "60% increased Effect of Socketed Augment Items",
+              "ru": "60% повышение эффекта вставленных усилений",
+              "kind": "crafted"
+            },
+            {
+              "en": "Corrupted Blood cannot be inflicted on you",
+              "ru": "На вас нельзя наложить Осквернённую кровь",
+              "kind": "crafted"
+            },
+            {
+              "en": "+43% to Lightning Resistance",
+              "ru": "+43% к сопротивлению молнии",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Oasis Walkers",
+          "base": "Sekhema Sandals (2S)",
+          "badge": "4B Середняк 14.5 Div",
+          "priceHint": "14.5–21 Div",
+          "mods": [
+            {
+              "en": "35% increased Movement Speed",
+              "ru": "35% повышение скорости передвижения",
+              "kind": "explicit"
+            },
+            {
+              "en": "Solid Energy Shield prefixes",
+              "ru": "Хорошие префиксы энергетического щита",
+              "kind": "explicit"
+            },
+            {
+              "en": "60% increased Effect of Socketed Augment Items",
+              "ru": "60% повышение эффекта вставленных усилений",
+              "kind": "crafted"
+            },
+            {
+              "en": "+15% to Fire and Chaos Resistance",
+              "ru": "+15% к сопротивлению огню и хаосу",
+              "kind": "crafted"
+            }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Citadel Greaves",
+          "base": "Fortress Sabatons (2S)",
+          "badge": "Eldra 25–45 Div",
+          "priceHint": "25–45 Div",
+          "mods": [
+            {
+              "en": "35% increased Movement Speed",
+              "ru": "35% повышение скорости передвижения",
+              "kind": "explicit"
+            },
+            {
+              "en": "+128 to maximum Life",
+              "ru": "+128 к максимуму здоровья",
+              "kind": "explicit"
+            },
+            {
+              "en": "Immune to Chill",
+              "ru": "Иммунитет к охлаждению (Bloodforged)",
+              "kind": "crafted"
+            },
+            {
+              "en": "+41% to Cold Resistance",
+              "ru": "+41% к сопротивлению холоду",
+              "kind": "explicit"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "boots-4b-finish",
+          "title": "Путь 1: Докрафт 4B (готовые 2S префиксы)",
+          "budgetLabel": "11.86d / круг · EV +2.63d",
+          "status": "active",
+          "summary": "Покупка готовых префиксов 2S ilvl 82+ за 8–10 Div, навешивание Horror (60%) и Desecrated-суффикса с шансом 63.74% на Chaos Res или Corrupted Blood.",
+          "metrics": [
+            {
+              "label": "Вход базы",
+              "value": "8–10d (BE 12.63d)"
+            },
+            {
+              "label": "Круг 4B",
+              "value": "11.86 Div"
+            },
+            {
+              "label": "Base EV",
+              "value": "+2.63d (+22.2%)"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "База 2S с готовыми префиксами",
+              "icon": "./assets/icons/sandsworn-sandals.png",
+              "action": "Купить Sandsworn / Sekhema Sandals 2S ilvl 82+ с готовыми 35% MS + ES строго за 8–10 Div.",
+              "costLabel": "8–10d"
+            },
+            {
+              "num": 2,
+              "title": "Dextral Crystallisation + Horror",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Заменить суффикс на 60% increased Effect of Socketed Augment Items. БЕЗ Sovereign / Liege.",
+              "costLabel": "1.52d"
+            },
+            {
+              "num": 3,
+              "title": "Dextral Necromancy + Preserved Rib",
+              "icon": "./assets/icons/preserved-rib.png",
+              "action": "Поймать Desecrated-суффикс: 51.65% на гибридный Chaos Res, 63.74% вместе с Corrupted Blood.",
+              "costLabel": "0.29d"
+            },
+            {
+              "num": 4,
+              "title": "Greater Exalt (добивка)",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Закрыть последний суффикс через Greater Exalted Orb.",
+              "costLabel": "По рынку"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Good / Top",
+              "text": "21.0 Div (good) — 32.0 Div (top)."
+            },
+            {
+              "tone": "mid",
+              "label": "Mid",
+              "text": "14.5 Div, закрывает круг в плюс."
+            },
+            {
+              "tone": "stop",
+              "label": "Fail / Salvage",
+              "text": "9.5 Div (P(loss@10): 6.6%)."
+            }
+          ]
+        },
+        {
+          "id": "boots-eldra-budget",
+          "title": "Путь 2: Бюджетный Bloodvial of Eldra",
+          "budgetLabel": "4.5–6.5d → 12–45d",
+          "status": "active",
+          "summary": "Накладывает Bloodmark вместо суффикса и после Reforge на Forgemaster's Bench даёт 1 из 3 Bloodforged-модов (Immune to Chill, Cannot be Frozen, Decompose).",
+          "metrics": [
+            {
+              "label": "Себестоимость",
+              "value": "4.5–6.5 Div"
+            },
+            {
+              "label": "Общие базы",
+              "value": "12–18 Div"
+            },
+            {
+              "label": "Fortress Sabatons",
+              "value": "25–45 Div"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Подготовка базы 2S с 35% MS",
+              "icon": "./assets/icons/sandsworn-sandals.png",
+              "action": "Взять 2S ботинки с 35% MS и Life (100–139+) или ES; лучше всего окупаются Fortress Sabatons.",
+              "costLabel": "3–5d"
+            },
+            {
+              "num": 2,
+              "title": "Bloodvial of Eldra → Reforge",
+              "icon": "./assets/icons/bloodvial-of-eldra.png",
+              "action": "Наложить Bloodmark на суффикс и выполнить Reforge на Forgemaster's Bench (это не Fracture, а замена на Bloodforged-мод).",
+              "costLabel": "Eldra"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Immune to Chill / Cannot be Frozen",
+              "text": "12–18 Div на общих базах и 25–45 Div на Fortress Sabatons."
+            },
+            {
+              "tone": "mid",
+              "label": "Decompose",
+              "text": "Нишевый спрос, выставлять по рынку."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/sandsworn-sandals.png",
+          "en": "2S Sandsworn / Sekhema / Fortress Boots",
+          "ru": "2S ботинки ilvl 82+",
+          "where": "Карты Т15+, Abyss, рынок",
+          "advice": "Для 4B искать готовые префиксы 35% MS + ES до 10 Div."
+        },
+        {
+          "icon": "./assets/icons/essence-of-horror.png",
+          "en": "Essence of Horror",
+          "ru": "Сущность ужаса",
+          "where": "Биржа и эссенции",
+          "advice": "Около 1.18 Div на 31.12.2026."
+        },
+        {
+          "icon": "./assets/icons/omen-of-dextral-crystallisation.png",
+          "en": "Dextral Crystallisation / Necromancy",
+          "ru": "Омены для суффиксов",
+          "where": "Ritual 79+",
+          "advice": "Не путать с Sovereign / Liege."
+        },
+        {
+          "icon": "./assets/icons/preserved-rib.png",
+          "en": "Preserved Rib",
+          "ru": "Сохранившееся ребро",
+          "where": "Abyss",
+          "advice": "Стабильный дешёвый расходник."
+        },
+        {
+          "icon": "./assets/icons/bloodvial-of-eldra.png",
+          "en": "Bloodvial of Eldra",
+          "ru": "Фиал крови Эльдры",
+          "where": "Eldra, Warlord of Rathmire (Rathmire Castle vault)",
+          "advice": "Фармить для бюджетного апгрейда ботинок с 35% MS."
+        }
+      ]
+    },
+    {
+      "id": "rings-all",
+      "legacyIds": [
+        "rings-flesh-prismatic",
+        "rings-sovereign-alloy",
+        "ring-gold-50-rarity",
+        "ring-mnemonic-manastack",
+        "ring-mom-mana-before-life"
+      ],
+      "title": "Кольца: Prismatic, Gold, Mnemonic и MoM",
+      "titleEn": "Rings: Prismatic, Gold, Mnemonic & MoM",
+      "category": "rings",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div (старт) / 40–175+ Div (хай-энд)",
+      "status": "caution",
+      "icon": "./assets/icons/prismatic-ring.png",
+      "summary": "Пять рабочих веток для колец: бюджетный конвейер Prismatic/Gold через Flesh Catalyst ×4 (EV +0.49d при 50.8% бриков), 6-модовая сборка через Sovereign Alloy и Fluxes, а также дорогие ветки MoM (Mana before Life), Mnemonic (манастакеры) и Gold Ring 50%+ Rarity.",
+      "searchTags": [
+        "rings",
+        "кольца",
+        "prismatic",
+        "gold ring",
+        "rarity",
+        "mnemonic",
+        "mom",
+        "mana before life",
+        "flesh catalyst",
+        "sovereign alloy",
+        "flux",
+        "collarbone",
+        "bloodvial of rithva",
+        "omen of the sovereign",
+        "catalysing"
+      ],
+      "sources": [
+        "EV v2 (Monte Carlo N=50 000)",
+        "poe.ninja (Conquerors of Wraeclast 31.12.2026)",
+        "beta.craftofexile.com (1.0.1.1)",
+        "poe2db.tw"
+      ],
+      "evLink": "./crafting.html#ev-calculator",
+      "evergreenNote": "На бижутерии (кольцах и амулетах) Omen of the Sovereign работает корректно — это даёт 54.7% шанс на Chaos Resistance через Preserved Collarbone. Двойной стихийный Flux на одном кольце вызывает ошибку крафта.",
+      "leaguePriceNote": "Конвейер Prismatic/Gold на 2-модовой базе (~1.5d) стоит ~2.50d за круг (валюта ~1.00d), банк от 17 Div. Хай-энд ветки: MoM-кольцо (продажа ~150d), Mnemonic (вход 40–130d), Gold 50%+ Rarity (вход ~175d, продажа до 400d).",
+      "bases": {
+        "cards": [
+          {
+            "label": "Prismatic Ring",
+            "value": "ilvl 79+",
+            "note": "Универсальная база с имплиситом на все сопротивления стихиям; подходит под Flesh ×4 и Sovereign Alloy."
+          },
+          {
+            "label": "Gold Ring",
+            "value": "ilvl 75+",
+            "note": "Имплисит Rarity; главная база под 50%+ Rarity (префикс + суффикс + имплисит) и бюджетный Flesh-конвейер."
+          },
+          {
+            "label": "Mnemonic Ring",
+            "value": "ilvl 75+",
+            "note": "Нишевая база под манастакеров и вихри через Bloodvial of Rithva и Essence of the Mind."
+          }
+        ],
+        "recycleCallout": {
+          "title": "Не спасать брики Prismatic/Gold",
+          "text": "В конвейере Flesh ×4 около 50.8% попыток уходят в брик. Фиксируйте убыток и не тратьте валюту на спасение неудачного кольца через Auric/Eternal Gold — это резко ухудшает EV.",
+          "icons": [
+            "./assets/icons/flesh-catalyst.png",
+            "./assets/icons/omen-of-catalysing-exaltation.png"
+          ]
+        }
+      },
+      "mods": [
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "Adds # to # Physical / Lightning / Cold / Fire Damage to Attacks",
+          "ru": "Добавляет #–# физ. / молнии / холода / огня урона к атакам",
+          "who": "Атакующие билды",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "#% increased Rarity of Items found",
+          "ru": "#% повышение редкости находимых предметов",
+          "who": "MF / Gold Ring",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "#% increased Rarity of Items found",
+          "ru": "#% повышение редкости находимых предметов",
+          "who": "MF / Gold Ring",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "A",
+          "en": "+# to maximum Life",
+          "ru": "+# к максимуму здоровья",
+          "who": "Все лайф-билды",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "+# to maximum Mana",
+          "ru": "+# к максимуму маны",
+          "who": "Манастакеры / MoM",
+          "ilvl": "79+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "#% of Damage is taken from Mana before Life",
+          "ru": "#% урона снимается с маны до здоровья",
+          "who": "MoM / манастакеры",
+          "ilvl": "79+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+#% to all Elemental Resistances",
+          "ru": "+#% ко всем сопротивлениям стихиям",
+          "who": "Универсальный",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+#% to Chaos Resistance",
+          "ru": "+#% к сопротивлению хаосу",
+          "who": "Любой эндгейм-билд",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "#% increased Cast Speed",
+          "ru": "#% повышение скорости сотворения чар",
+          "who": "Кастеры / манастакеры",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "B",
+          "en": "+# to all Attributes / Str / Dex / Int",
+          "ru": "+# ко всем характеристикам / силе / ловкости / интеллекту",
+          "who": "Гибрид / атрибуты",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(20-30)% increased magnitudes of Resistance modifiers (Sovereign Alloy)",
+          "ru": "(20–30)% усиление свойств сопротивлений (Sovereign Alloy)",
+          "who": "6-модовые кольца",
+          "ilvl": "75+"
+        }
+      ],
+      "traps": [
+        {
+          "en": "Auric / Eternal Gold recovery on bricked rings",
+          "ru": "Спасение бриков через Auric / Eternal Gold",
+          "reason": "На кольцах с 50.8% бриков попытка спасти пустую базу сжигает маржу быстрее, чем перезапуск нового круга."
+        },
+        {
+          "en": "Duplicate element on Flux",
+          "ru": "Дублирование стихии при использовании Flux",
+          "reason": "Void/Blazing/Chilling/Crackling Flux меняет одно случайное сопротивление; повтор уже существующей стихии вызывает ошибку."
+        },
+        {
+          "en": "Abyssal Echoes on MoM Collarbone unveil",
+          "ru": "Abyssal Echoes при раскрытии Altered Collarbone для MoM",
+          "reason": "Для MoM-кольца Altered Collarbone раскрывают строго без Abyssal Echoes, иначе портится нужный пул."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Brimstone Circle",
+          "base": "Prismatic Ring",
+          "badge": "Тир A · Боевое",
+          "priceHint": "16–45 Div",
+          "mods": [
+            {
+              "en": "+10% to all Elemental Resistances",
+              "ru": "+10% ко всем сопротивлениям стихиям",
+              "kind": "implicit"
+            },
+            {
+              "en": "Adds 14 to 28 Physical Damage to Attacks",
+              "ru": "Добавляет 14–28 физ. урона к атакам",
+              "kind": "explicit"
+            },
+            {
+              "en": "Adds 8 to 54 Lightning Damage to Attacks",
+              "ru": "Добавляет 8–54 урона молнией к атакам",
+              "kind": "explicit"
+            },
+            {
+              "en": "+84 to maximum Life",
+              "ru": "+84 к максимуму здоровья",
+              "kind": "explicit"
+            },
+            {
+              "en": "+26% to Chaos Resistance",
+              "ru": "+26% к сопротивлению хаосу",
+              "kind": "crafted"
+            }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Gilded Band",
+          "base": "Gold Ring",
+          "badge": "Тир S · 50%+ Rarity",
+          "priceHint": "до 400 Div",
+          "mods": [
+            {
+              "en": "15% increased Rarity of Items found",
+              "ru": "15% повышение редкости находимых предметов",
+              "kind": "implicit"
+            },
+            {
+              "en": "22% increased Rarity of Items found",
+              "ru": "22% повышение редкости находимых предметов",
+              "kind": "explicit"
+            },
+            {
+              "en": "20% increased Rarity of Items found",
+              "ru": "20% повышение редкости находимых предметов",
+              "kind": "explicit"
+            },
+            {
+              "en": "+80 to maximum Life",
+              "ru": "+80 к максимуму здоровья",
+              "kind": "explicit"
+            },
+            {
+              "en": "+27% to Chaos Resistance",
+              "ru": "+27% к сопротивлению хаосу",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Mind Loop",
+          "base": "Mnemonic Ring",
+          "badge": "Тир S · MoM / Манастакер",
+          "priceHint": "~150 Div",
+          "mods": [
+            {
+              "en": "+48 to maximum Mana",
+              "ru": "+48 к максимуму маны",
+              "kind": "implicit"
+            },
+            {
+              "en": "+165 to maximum Mana",
+              "ru": "+165 к максимуму маны",
+              "kind": "fractured"
+            },
+            {
+              "en": "14% of Damage is taken from Mana before Life",
+              "ru": "14% урона снимается с маны до здоровья",
+              "kind": "crafted"
+            },
+            {
+              "en": "15% increased Cast Speed",
+              "ru": "15% повышение скорости сотворения чар",
+              "kind": "explicit"
+            },
+            {
+              "en": "+24% to Chaos Resistance",
+              "ru": "+24% к сопротивлению хаосу",
+              "kind": "explicit"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "rings-flesh-prismatic",
+          "title": "1. Prismatic / Gold через Flesh ×4 + Catalysing + Sinistral",
+          "budgetLabel": "Круг 2.50d · банк ~17d",
+          "status": "caution",
+          "summary": "Бюджетный конвейер с высокой дисперсией: Flesh Catalyst ×4 разгоняет шанс Life/Flat под Catalysing и Sinistral Exaltation, а финиш через Omen of the Sovereign на Collarbone даёт 54.7% на Chaos Resistance.",
+          "metrics": [
+            {
+              "label": "Круг",
+              "value": "2.50d (валюта ~1.00d)"
+            },
+            {
+              "label": "Base EV",
+              "value": "+0.49d"
+            },
+            {
+              "label": "Брик",
+              "value": "50.8% (не спасать)"
+            },
+            {
+              "label": "P(loss@10)",
+              "value": "46.5%"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "2-модовая база",
+              "icon": "./assets/icons/prismatic-ring.png",
+              "action": "Купить Prismatic или Gold Ring (ilvl 79+) с двумя рабочими модами (например, Flat Phys/Ele или Rarity).",
+              "costLabel": "~1.50d"
+            },
+            {
+              "num": 2,
+              "title": "Flesh Catalyst ×4",
+              "icon": "./assets/icons/flesh-catalyst.png",
+              "action": "Накинуть 4 Flesh Catalyst до 20% качества на Life перед экзальтом.",
+              "costLabel": "0.422d"
+            },
+            {
+              "num": 3,
+              "title": "Catalysing + Sinistral Exaltation",
+              "icon": "./assets/icons/omen-of-catalysing-exaltation.png",
+              "action": "Включить Catalysing и Sinistral Exaltation одновременно, чтобы гарантированно бить в префиксы с бонусом от качества.",
+              "costLabel": "0.187d"
+            },
+            {
+              "num": 4,
+              "title": "Greater Exalt ×2",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Добрать оставшиеся слоты через два Greater Exalted Orb.",
+              "costLabel": "0.031d"
+            },
+            {
+              "num": 5,
+              "title": "Dextral Necromancy + Sovereign + Collarbone",
+              "icon": "./assets/icons/omen-of-the-sovereign.png",
+              "action": "Раскрыть Preserved Collarbone через Dextral Necromancy и Omen of the Sovereign (на бижутерии работает, 54.7% Chaos Res).",
+              "costLabel": "0.356d"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S (1.6%)",
+              "text": "T1–T2 флэты + Life + Chaos Res: продажа около 45d."
+            },
+            {
+              "tone": "mid",
+              "label": "Тир A (6.5%) / Тир B (41.2%)",
+              "text": "Два флэта + Life уходят за ~16d; середняк сливать за ~3d."
+            },
+            {
+              "tone": "stop",
+              "label": "Брик (50.8%)",
+              "text": "Фиксировать убыток. Не спасать через Auric/Eternal Gold."
+            }
+          ]
+        },
+        {
+          "id": "rings-sovereign-alloy",
+          "title": "2. 6-модовые кольца через Sovereign Alloy + Fluxes",
+          "budgetLabel": "Низкий–средний",
+          "status": "active",
+          "summary": "Sovereign Alloy вешает префикс 20–30% усиления свойств сопротивлений, после чего сопротивления подгоняются через стихийные Fluxes.",
+          "metrics": [
+            {
+              "label": "Sovereign Alloy",
+              "value": "0.176–0.191d"
+            },
+            {
+              "label": "Префикс",
+              "value": "20–30% inc Res mag."
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "База с хорошими суффиксами",
+              "icon": "./assets/icons/prismatic-ring.png",
+              "action": "Взять кольцо с высокими сопротивлениями и свободным префиксом.",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 2,
+              "title": "Sovereign Alloy",
+              "icon": "./assets/icons/omen-of-the-sovereign.png",
+              "action": "Нанести префикс (20–30)% increased magnitudes of Resistance modifiers.",
+              "costLabel": "0.18–0.19d"
+            },
+            {
+              "num": 3,
+              "title": "Стихийные Fluxes",
+              "icon": "./assets/icons/chaos.png",
+              "action": "Менять по одному сопротивлению через Void/Blazing/Chilling/Crackling Flux. Следить, чтобы не было дубля стихии — иначе ошибка.",
+              "costLabel": "переменная"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир A",
+              "text": "6-модовое кольцо с усиленными сопротивлениями под закрытие капа в эндгейм-билдах."
+            },
+            {
+              "tone": "stop",
+              "label": "Ловушка",
+              "text": "Повтор уже имеющейся стихии на Flux даёт ошибку крафта."
+            }
+          ]
+        },
+        {
+          "id": "ring-mom-mana-before-life",
+          "title": "3. MoM-кольцо (Mana taken before Life)",
+          "budgetLabel": "Хай-энд · продажа ~150d",
+          "status": "active",
+          "summary": "Целевой крафт под Mind over Matter: старт с Fractured T1 Mana и раскрытие Altered Collarbone строго без Abyssal Echoes.",
+          "metrics": [
+            {
+              "label": "Ориентир продажи",
+              "value": "~150d"
+            },
+            {
+              "label": "Ключевой запрет",
+              "value": "БЕЗ Abyssal Echoes"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Fractured T1 Mana",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "Купить или сделать базу с зафиксированным T1 maximum Mana.",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 2,
+              "title": "Altered Collarbone (без Echoes)",
+              "icon": "./assets/icons/preserved-collarbone.png",
+              "action": "Применить Altered Collarbone строго без Abyssal Echoes, чтобы поймать Mana taken before Life.",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 3,
+              "title": "Добор суффиксов",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Добрать Chaos Res, Cast Speed или атрибуты по спросу манастакеров.",
+              "costLabel": "переменная"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Готовое MoM-кольцо с T1 Mana и рабочими суффиксами уходит за ~150d."
+            },
+            {
+              "tone": "stop",
+              "label": "Стоп-ошибка",
+              "text": "Включение Abyssal Echoes при раскрытии ломает целевой результат."
+            }
+          ]
+        },
+        {
+          "id": "ring-mnemonic-manastack",
+          "title": "4. Mnemonic Ring (манастакер / вихри)",
+          "budgetLabel": "Вход 40–130d",
+          "status": "caution",
+          "summary": "Хай-энд ветка под манастакеров: фрактура через Bloodvial of Rithva (шанс 1/4), затем Essence of the Mind, Catalysing и Omen of Kurgal.",
+          "metrics": [
+            {
+              "label": "Вход",
+              "value": "40–130d"
+            },
+            {
+              "label": "Шанс фрактуры",
+              "value": "1/4 (Bloodvial of Rithva)"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Bloodvial of Rithva (1/4)",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "Сделать фрактуру нужного мана-мода на Mnemonic Ring (шанс 1 из 4).",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 2,
+              "title": "Essence of the Mind",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Накатить профильный мана-мод через Essence of the Mind.",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 3,
+              "title": "Catalysing + Omen of Kurgal",
+              "icon": "./assets/icons/omen-of-catalysing-exaltation.png",
+              "action": "Усилить нужные теги через Catalysing и довести суффиксы через Omen of Kurgal.",
+              "costLabel": "по рынку"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Топовое Mnemonic Ring для Infernalist/Lich манастакеров."
+            },
+            {
+              "tone": "stop",
+              "label": "Риск входа",
+              "text": "Промах в 1/4 фрактуры требует крупного запаса валюты (40–130d)."
+            }
+          ]
+        },
+        {
+          "id": "ring-gold-50-rarity",
+          "title": "5. Gold Ring 50%+ Rarity",
+          "budgetLabel": "Вход ~175d · до 400d",
+          "status": "caution",
+          "summary": "Элитный MF-крафт на Gold Ring: сборка имплисита, префикса и суффикса Rarity с итоговым значением 50%+.",
+          "metrics": [
+            {
+              "label": "Вход",
+              "value": "~175d"
+            },
+            {
+              "label": "Продажа",
+              "value": "до 400d"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Gold Ring с высоким имплиситом",
+              "icon": "./assets/icons/prismatic-ring.png",
+              "action": "Подобрать Gold Ring ilvl 75+ с высоким базовым Rarity.",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 2,
+              "title": "Сборка Prefix + Suffix Rarity",
+              "icon": "./assets/icons/chaos.png",
+              "action": "Свести оба мода редкости (префикс и суффикс) на одной базе с Life/Res/Chaos.",
+              "costLabel": "~175d суммарно"
+            },
+            {
+              "num": 3,
+              "title": "Доводка финишным оменом",
+              "icon": "./assets/icons/omen-of-the-sovereign.png",
+              "action": "Закрыть Chaos Resistance или нужный суффикс через Collarbone.",
+              "costLabel": "переменная"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Кольцо с 50%+ Rarity и живыми боевыми статами продаётся до 400d."
+            },
+            {
+              "tone": "mid",
+              "label": "Тир A",
+              "text": "Промежуточные роллы 40–48% Rarity отбивают часть бюджета, но маржа заметно ниже."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/flesh-catalyst.png",
+          "en": "Flesh Catalyst",
+          "ru": "Катализатор плоти",
+          "where": "Breach",
+          "advice": "Фармить самому при больших объёмах или докупать пачками под 20% качества перед Catalysing Exaltation."
+        },
+        {
+          "icon": "./assets/icons/omen-of-catalysing-exaltation.png",
+          "en": "Catalysing / Sovereign / Necromancy Omens",
+          "ru": "Омены Catalysing, Sovereign и Necromancy",
+          "where": "Ritual 79+",
+          "advice": "Ключевые омены для колец; в Ritual 79+ чаще всего окупают отсрочку (defer)."
+        },
+        {
+          "icon": "./assets/icons/preserved-collarbone.png",
+          "en": "Preserved Collarbone",
+          "ru": "Сохранившаяся ключица",
+          "where": "Abyss",
+          "advice": "Дешёвый расходник (~0.076d), даёт основной профит в связке с Omen of the Sovereign на кольцах."
+        },
+        {
+          "icon": "./assets/icons/fracturing-orb.png",
+          "en": "Bloodvial of Rithva",
+          "ru": "Флакон крови Ритвы",
+          "where": "Lazarin Castle / Rithva",
+          "advice": "Используется в ветке Mnemonic Ring для фрактуры 1/4 перед Essence of the Mind."
+        }
+      ]
+    },
+    {
+      "id": "amulets-all",
+      "legacyIds": [
+        "amulet-solar-breach",
+        "amulet-proj-transmute"
+      ],
+      "title": "Амулеты: Solar Amulet (+3 → +4 Breach)",
+      "titleEn": "Amulets: Solar Amulet (+3 → +4 Breach)",
+      "category": "amulets",
+      "budgetTier": "high",
+      "budgetLabel": "120+ Div (банк 115–184 Div)",
+      "status": "active",
+      "icon": "./assets/icons/solar-amulet.png",
+      "summary": "Два пути для амулетов: хай-энд Solar Amulet ilvl 75+ с Fractured T1 Spirit и апгрейдом +3 → +4 Melee/Spell/Minion через Essence of the Breach и 20 катализаторов (EV +10.41d), либо бюджетный +3 Projectile через Perfect Transmutation.",
+      "searchTags": [
+        "amulets",
+        "амулеты",
+        "solar amulet",
+        "spirit",
+        "+4 melee",
+        "+4 spell",
+        "+4 minion",
+        "+3 projectile",
+        "essence of the breach",
+        "reaver catalyst",
+        "sibilant",
+        "necrotic",
+        "chaos spam",
+        "fractured spirit"
+      ],
+      "sources": [
+        "EV v2 (Monte Carlo N=50 000)",
+        "poe.ninja (Conquerors of Wraeclast 31.12.2026)",
+        "PoB2 Community ModItem.lua",
+        "poe2db.tw"
+      ],
+      "evLink": "./crafting.html#ev-calculator",
+      "evergreenNote": "Для Rare-амулета 1 катализатор даёт только +2% качества, поэтому для 40% Q нужно 20 катализаторов, а не 8. Моды +3 Projectile и +3 Trap имеют 0 крафтовых тегов и до +4 не апаются.",
+      "leaguePriceNote": "По курсу 18.23c/d круг Solar Amulet стоит 30.67d (база 10d, ср. Chaos-спам ~17.71d / 323 клика, взвеш. финиш ~2.93d). BE-цена базы с Fractured T1 Spirit — 20.41d. Рекомендуемый банк: 115–184 Div.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Solar Amulet",
+            "value": "ilvl 75+",
+            "note": "Обязательная база под T1 +3 Skills и T1 +(47–50)+ Spirit."
+          },
+          {
+            "label": "Fractured T1 Spirit",
+            "value": "до 20.41d (BE)",
+            "note": "Точка безубыточности базы в EV v2 — 20.41d. Оптимальный вход около 10d."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "mods": [
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "+(47-50) to Spirit",
+          "ru": "+(47–50) к духу",
+          "who": "Миньоны / ауры / Solar",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+3 to Level of all Melee Skills (Attack → Reaver)",
+          "ru": "+3 к уровню всех умений ближнего боя (Attack → Reaver)",
+          "who": "Апается до +4 через Breach",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+3 to Level of all Spell Skills (Caster → Sibilant)",
+          "ru": "+3 к уровню всех умений чар (Caster → Sibilant)",
+          "who": "Апается до +4 через Breach",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+3 to Level of all Minion Skills (Minion → Necrotic)",
+          "ru": "+3 к уровню всех умений приспешников (Minion → Necrotic)",
+          "who": "Апается до +4 через Breach",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+3 to Level of all Projectile Skills (0 tags)",
+          "ru": "+3 к уровню всех умений снарядов (0 тегов)",
+          "who": "Не апается до +4",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "A",
+          "en": "+# to maximum Energy Shield / #% increased maximum Energy Shield",
+          "ru": "+# к максимуму энергощита / #% повышение максимума энергощита",
+          "who": "ES-билды",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "A",
+          "en": "+# to maximum Life",
+          "ru": "+# к максимуму здоровья",
+          "who": "Лайф-билды",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "B",
+          "en": "#% increased Rarity of Items found",
+          "ru": "#% повышение редкости находимых предметов",
+          "who": "MF / фарм",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "A",
+          "en": "#% increased Global Defences",
+          "ru": "#% повышение глобальной защиты",
+          "who": "Танки / гибриды",
+          "ilvl": "75+"
+        }
+      ],
+      "traps": [
+        {
+          "en": "+3 Projectile / +3 Trap upgraded with Breach",
+          "ru": "Попытка апнуть +3 Projectile или +3 Trap до +4",
+          "reason": "У этих модов 0 крафтовых тегов — катализатор и Essence of the Breach на них не сработают."
+        },
+        {
+          "en": "Buying only 8 catalysts for 40% quality",
+          "ru": "Расчёт на 8 катализаторов вместо 20",
+          "reason": "На Rare-предмете 1 катализатор даёт +2% качества. Чтобы добрать 40%, нужно ровно 20 катализаторов (Reaver 20× = 6.52d)."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Solstice Torque",
+          "base": "Solar Amulet",
+          "badge": "Тир S · +4 Breach",
+          "priceHint": "48–72 Div",
+          "mods": [
+            {
+              "en": "+49 to Spirit",
+              "ru": "+49 к духу",
+              "kind": "fractured"
+            },
+            {
+              "en": "+4 to Level of all Melee Skills",
+              "ru": "+4 к уровню всех умений ближнего боя",
+              "kind": "crafted"
+            },
+            {
+              "en": "+88 to maximum Life",
+              "ru": "+88 к максимуму здоровья",
+              "kind": "explicit"
+            },
+            {
+              "en": "+24% to Chaos Resistance",
+              "ru": "+24% к сопротивлению хаосу",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": null,
+          "rarity": "rare",
+          "name": "Arrowhead Chain",
+          "base": "Solar Amulet",
+          "badge": "Тир B · Бюджет",
+          "priceHint": "~36 Div",
+          "mods": [
+            {
+              "en": "+48 to Spirit",
+              "ru": "+48 к духу",
+              "kind": "fractured"
+            },
+            {
+              "en": "+3 to Level of all Projectile Skills",
+              "ru": "+3 к уровню всех умений снарядов",
+              "kind": "explicit"
+            },
+            {
+              "en": "+52 to maximum Energy Shield",
+              "ru": "+52 к максимуму энергощита",
+              "kind": "explicit"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "amulet-solar-breach",
+          "title": "1. Solar Amulet +3 → +4 через Essence of the Breach",
+          "budgetLabel": "Круг 30.67d · банк 115–184d",
+          "status": "active",
+          "summary": "Главный хай-энд рецепт амулетов: Chaos-спам на базе с Fractured T1 Spirit до любого +3 Skills, затем апгрейд Melee/Spell/Minion до +4 через Breach и 20 катализаторов.",
+          "metrics": [
+            {
+              "label": "Круг",
+              "value": "30.67d (BE база 20.41d)"
+            },
+            {
+              "label": "Chaos-спам",
+              "value": "~17.71d (323 клика)"
+            },
+            {
+              "label": "Base EV",
+              "value": "+10.41d"
+            },
+            {
+              "label": "Банк",
+              "value": "115–184 Div"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "База Fractured T1 Spirit",
+              "icon": "./assets/icons/solar-amulet.png",
+              "action": "Купить Solar Amulet ilvl 75+ с Fractured T1 Spirit (оптимально ~10d, точка безубыточности до 20.41d).",
+              "costLabel": "~10.0d (BE 20.41d)"
+            },
+            {
+              "num": 2,
+              "title": "Chaos-спам до +3 Skills",
+              "icon": "./assets/icons/chaos.png",
+              "action": "Крутить Chaos Orb (18.23c/d) до поимки +3 Melee / Spell / Minion / Projectile (в среднем 323 клика).",
+              "costLabel": "~17.71d"
+            },
+            {
+              "num": 3,
+              "title": "Essence of the Breach",
+              "icon": "./assets/icons/essence-of-the-breach.png",
+              "action": "Применить Essence of the Breach для апгрейда тегового +3 Skills до +4. На +3 Projectile/Trap не работает.",
+              "costLabel": "часть финиша"
+            },
+            {
+              "num": 4,
+              "title": "20× катализаторов (до 40% Q)",
+              "icon": "./assets/icons/reaver-catalyst.png",
+              "action": "Накинуть 20 катализаторов нужного типа: Reaver (Melee, 6.52d), Sibilant (Spell, 3.08d) или Necrotic (Minion, 0.75d). На Rare 1 штука даёт +2%.",
+              "costLabel": "взвеш. ~2.93d"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S (16.1%)",
+              "text": "+4 Melee/Spell с T1 Life/Crit — продажа около 72d."
+            },
+            {
+              "tone": "mid",
+              "label": "Тир A (24.1%) / Тир B (39.8%)",
+              "text": "+4 Melee/Spell ~48d; +4 Minion ~38d; +3 Projectile (без +4) ~36d."
+            },
+            {
+              "tone": "stop",
+              "label": "Слив (20.0%)",
+              "text": "+3 Trap продавать сырым (~16d), не вкладывать катализаторы."
+            }
+          ]
+        },
+        {
+          "id": "amulet-proj-transmute",
+          "title": "2. Бюджетный +3 Projectile через Perfect Transmutation",
+          "budgetLabel": "До 15 Div",
+          "status": "active",
+          "summary": "Экономный способ получить рабочий +3 Projectile без дорогого Omen of Light (22.95d) и без апгрейда до +4.",
+          "metrics": [
+            {
+              "label": "Omen of Light",
+              "value": "НЕ используется (22.95d)"
+            },
+            {
+              "label": "Потолок",
+              "value": "+3 Projectile"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Solar Amulet ilvl 75+",
+              "icon": "./assets/icons/solar-amulet.png",
+              "action": "Взять чистую базу Solar Amulet ilvl 75+.",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 2,
+              "title": "Perfect Transmutation",
+              "icon": "./assets/icons/orb-of-transmutation.png",
+              "action": "Крутить Perfect Transmutation / Aug до +3 Projectile Skills.",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 3,
+              "title": "Regal и добор статов",
+              "icon": "./assets/icons/regal-orb.png",
+              "action": "Апнуть в Rare и добрать Life / ES / Res без использования Omen of Light и Breach.",
+              "costLabel": "переменная"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир B",
+              "text": "Стабильный бюджетный +3 Projectile без затрат на катализаторы и Omen of Light."
+            },
+            {
+              "tone": "stop",
+              "label": "Ограничение",
+              "text": "У +3 Projectile нет крафтовых тегов — поднять его до +4 нельзя."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/solar-amulet.png",
+          "en": "Solar Amulet (ilvl 75+)",
+          "ru": "Солнечный амулет (ilvl 75+)",
+          "where": "Карты / базы 75+",
+          "advice": "Собирать все Solar Amulet 75+ под продажу крафтерам или самостоятельный спам."
+        },
+        {
+          "icon": "./assets/icons/essence-of-the-breach.png",
+          "en": "Essence of the Breach & Catalysts",
+          "ru": "Сущность Разлома и катализаторы (Reaver/Sibilant/Necrotic)",
+          "where": "Breach",
+          "advice": "Главный источник валюты для апа +3 → +4; помнить про 20 катализаторов на Rare."
+        },
+        {
+          "icon": "./assets/icons/chaos.png",
+          "en": "Chaos Orb",
+          "ru": "Сфера хаоса",
+          "where": "8-mod карты / Abyss / Ritual",
+          "advice": "Средний расход 323 Chaos (17.71d) на один амулет, поэтому выгодно копить пул заранее."
+        }
+      ]
+    },
+    {
+      "id": "weapons-2h",
+      "legacyIds": [
+        "mace-2h-giant-maul",
+        "sword-2h-1250-pdps",
+        "base-prep-greatswords"
+      ],
+      "title": "Оружие 2H: Greatswords и Giant Maul",
+      "titleEn": "2H Weapons: Greatswords & Giant Maul",
+      "category": "weapons",
+      "budgetTier": "high",
+      "budgetLabel": "До 15 Div (Base-Prep) / 120+ Div (полный крафт)",
+      "status": "active",
+      "icon": "./assets/icons/greatsword.png",
+      "summary": "Три ветки двуручного оружия: быстрый Base-Prep двуручных мечей (2S/3S) под продажу заготовок T1 Phys, полный крафт 2H булавы Giant Maul / Massive Greathammer (+5 Melee + Aftershock) и хай-энд 2H меч на 1250 pDPS с кэшбэком при промахе в Attack Speed.",
+      "searchTags": [
+        "weapons",
+        "оружие",
+        "2h",
+        "greatsword",
+        "двуручный меч",
+        "giant maul",
+        "massive greathammer",
+        "булава",
+        "1250 pdps",
+        "base-prep",
+        "aftershock",
+        "omen of the liege",
+        "jawbone",
+        "merciless",
+        "+5 melee"
+      ],
+      "sources": [
+        "PoB2 Community ModItem.lua / Bases/mace.lua",
+        "Craft of Exile 2 (1.0.1.1)",
+        "poe2-hideout-farming-playbook.md"
+      ],
+      "evLink": null,
+      "evergreenNote": "На оружии Omen of the Liege работает (в отличие от брони и перчаток) — это основной способ довести Desecrated-мод Aftershock через Preserved Jawbone. Потолок +Melee на 2H оружии — строго +5 (ilvl 81), модов +6/+7 в игре нет.",
+      "leaguePriceNote": "Base-Prep Greatswords 2S/3S даёт быстрый оборот до 15 Div (~1.22d за заготовку T1 Phys). Полные крафты Giant Maul и 2H меча 1250 pDPS требуют от 120+ Div, но промах Fracturing Orb в Attack Speed частично отбивается кэшбэком (45–135d).",
+      "subTabs": [
+        {
+          "id": "greatsword",
+          "label": "2H Мечи (Greatsword)",
+          "icon": "./assets/icons/greatsword.png",
+          "summary": "Флагман 1.0.1: быстрый Base-Prep заготовок T1 Phys и хай-энд сборка 1250 pDPS +5 Melee."
+        },
+        {
+          "id": "mace",
+          "label": "2H Булавы (Giant Maul)",
+          "icon": "./assets/icons/massive-greathammer.png",
+          "summary": "Giant Maul (≤382 Str под Giant's Blood) и Massive Greathammer ilvl 82+: +5 Melee, Life Leech и Aftershock."
+        }
+      ],
+      "bases": {
+        "cards": [
+          {
+            "label": "Greatswords 2S/3S",
+            "value": "ilvl 82+",
+            "note": "Обязательный уровень под T1 %Phys (Merciless 170–179%) и T1 Hybrid (ilvl 81)."
+          },
+          {
+            "label": "Giant Maul",
+            "value": "ilvl 82+ · ≤382 Str",
+            "note": "Укладывается в требование силы под Giant's Blood при игре со щитом или парным 2H."
+          },
+          {
+            "label": "Massive Greathammer",
+            "value": "ilvl 82+",
+            "note": "Альтернативная топ-база под 2H булаву с максимальным базовым уроном."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "mods": [
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(170-179)% increased Physical Damage (Merciless)",
+          "ru": "(170–179)% повышение физического урона (Merciless)",
+          "who": "Все физ. 2H",
+          "ilvl": "82"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(75-79)% increased Physical Damage / Accuracy Rating (Hybrid)",
+          "ru": "(75–79)% повышение физ. урона и меткости (гибрид)",
+          "who": "Все физ. 2H",
+          "ilvl": "81"
+        },
+        {
+          "subTab": null,
+          "slot": "prefix",
+          "tier": "S",
+          "en": "Adds (34-51) to (58-86) Physical Damage (Flaring)",
+          "ru": "Добавляет (34–51)–(58–86) физ. урона (Flaring)",
+          "who": "Все физ. 2H",
+          "ilvl": "75"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+5 to Level of all Melee Skills",
+          "ru": "+5 к уровню всех умений ближнего боя",
+          "who": "Потолок (+6/+7 нет)",
+          "ilvl": "81"
+        },
+        {
+          "subTab": null,
+          "slot": "suffix",
+          "tier": "A",
+          "en": "(26-28)% increased Attack Speed",
+          "ru": "(26–28)% повышение скорости атаки",
+          "who": "Кэшбэк при фрактуре",
+          "ilvl": "77"
+        },
+        {
+          "subTab": "mace",
+          "slot": "suffix",
+          "tier": "B",
+          "en": "#% of Physical Attack Damage Leeched as Life",
+          "ru": "#% физ. урона от атак похищается в здоровье",
+          "who": "Giant Maul (Greater Exalt)",
+          "ilvl": "75+"
+        },
+        {
+          "subTab": "mace",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "Aftershock (Desecrated · Jawbone + Liege)",
+          "ru": "Повторный удар Aftershock (Desecrated · Jawbone + Liege)",
+          "who": "2H Булавы",
+          "ilvl": "81+"
+        }
+      ],
+      "traps": [
+        {
+          "en": "Annul / Fracture on Base-Prep Greatswords",
+          "ru": "Annul или Fracturing Orb на заготовках Base-Prep",
+          "reason": "Задача Base-Prep — продать чистую Magic-базу с T1 Phys и быстро вернуть оборотку, не сжигая её на фрактуре."
+        },
+        {
+          "en": "Perfect Exalt for Life Leech on Giant Maul",
+          "ru": "Perfect Exalt вместо Greater Exalt на Life Leech",
+          "reason": "Для добора Life Leech на Giant Maul нужен именно Greater Exalt — Perfect Exalt стоит кратно дороже без нужной отдачи."
+        },
+        {
+          "en": "30% Quality step on 2H Sword",
+          "ru": "Лишний шаг 30% Quality на 2H мече",
+          "reason": "В хай-энд ветке 2H меча шаг 30% Q пропускается — не тратьте на него бюджет."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": "greatsword",
+          "rarity": "magic",
+          "name": "Merciless Greatsword",
+          "base": "Greatsword (2S/3S)",
+          "badge": "Тир A · Base-Prep",
+          "priceHint": "~1.22 Div",
+          "mods": [
+            {
+              "en": "174% increased Physical Damage",
+              "ru": "174% повышение физического урона",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "mace",
+          "rarity": "rare",
+          "name": "Titan Maul",
+          "base": "Giant Maul",
+          "badge": "Тир S · +5 + Aftershock",
+          "priceHint": "120+ Div",
+          "mods": [
+            {
+              "en": "176% increased Physical Damage",
+              "ru": "176% повышение физического урона",
+              "kind": "fractured"
+            },
+            {
+              "en": "78% increased Physical Damage / Accuracy",
+              "ru": "78% повышение физ. урона и меткости",
+              "kind": "explicit"
+            },
+            {
+              "en": "+5 to Level of all Melee Skills",
+              "ru": "+5 к уровню всех умений ближнего боя",
+              "kind": "explicit"
+            },
+            {
+              "en": "Aftershock (Desecrated)",
+              "ru": "Повторный удар Aftershock (Desecrated)",
+              "kind": "crafted"
+            }
+          ]
+        },
+        {
+          "subTab": "greatsword",
+          "rarity": "rare",
+          "name": "Apex Blade",
+          "base": "Greatsword (3S)",
+          "badge": "Тир S · 1250 pDPS",
+          "priceHint": "120–135+ Div",
+          "mods": [
+            {
+              "en": "179% increased Physical Damage",
+              "ru": "179% повышение физического урона",
+              "kind": "fractured"
+            },
+            {
+              "en": "Adds 45 to 78 Physical Damage",
+              "ru": "Добавляет 45–78 физ. урона",
+              "kind": "explicit"
+            },
+            {
+              "en": "+5 to Level of all Melee Skills",
+              "ru": "+5 к уровню всех умений ближнего боя",
+              "kind": "explicit"
+            },
+            {
+              "en": "27% increased Attack Speed",
+              "ru": "27% повышение скорости атаки",
+              "kind": "explicit"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "base-prep-greatswords",
+          "title": "1. Base-Prepping Greatswords 2S/3S (до 15d)",
+          "budgetLabel": "До 15 Div",
+          "status": "active",
+          "summary": "Быстрый кэшфлоу в убежище: прокрутка белых баз 2S/3S ilvl 82+ через Perfect Transmute и Perfect Aug до T1 Phys и продажа крафтерам.",
+          "metrics": [
+            {
+              "label": "Цена заготовки",
+              "value": "~1.22d"
+            },
+            {
+              "label": "Запрет",
+              "value": "БЕЗ Annul / Fracture"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Белая база 2S/3S ilvl 82+",
+              "icon": "./assets/icons/greatsword.png",
+              "action": "Закупить белые Greatswords 2S/3S ilvl 82+ (Abyss или Джадо Keen Appraisal).",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 2,
+              "title": "Perfect Transmute",
+              "icon": "./assets/icons/orb-of-transmutation.png",
+              "action": "Кинуть Perfect Transmutation (16 Ex). Если выпал мусорный префикс — база в отвал.",
+              "costLabel": "16 Ex"
+            },
+            {
+              "num": 3,
+              "title": "Perfect Aug на суффиксе",
+              "icon": "./assets/icons/orb-of-augmentation.png",
+              "action": "Если первым прокнул суффикс (~50%), добрать префикс через Perfect Augmentation (61 Ex). Продавать все T1 Phys.",
+              "costLabel": "61 Ex"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир A",
+              "text": "Любая Magic-заготовка с T1 Phys уходит крафтерам (~1.22d)."
+            },
+            {
+              "tone": "stop",
+              "label": "Мусорный префикс",
+              "text": "Не кидать Annul и Fracture — сразу отбрасывать и брать следующую базу."
+            }
+          ]
+        },
+        {
+          "id": "mace-2h-giant-maul",
+          "title": "2. 2H Булава Giant Maul / Massive Greathammer (120+d)",
+          "budgetLabel": "120+ Div",
+          "status": "active",
+          "summary": "Полный цикл крафта двуручной булавы: T1 %Phys → Fracturing Orb → Essence of the Abyss + Jawbone → Greater Exalt на Leech → Aftershock через Jawbone.",
+          "metrics": [
+            {
+              "label": "Бюджет",
+              "value": "120+ Div"
+            },
+            {
+              "label": "Потолок +Melee",
+              "value": "+5 (ilvl 81)"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Annul + Perfect Aug до T1 %Phys",
+              "icon": "./assets/icons/orb-of-annulment.png",
+              "action": "Подготовить Giant Maul (≤382 Str) или Massive Greathammer ilvl 82+ с T1 %Phys (170–179%).",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 2,
+              "title": "Fracturing Orb",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "Зафиксировать T1 %Phys. При промахе в Attack Speed срабатывает кэшбэк через Battle + Jawbone.",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 3,
+              "title": "Sinistral Crystallisation + Abyss → Jawbone",
+              "icon": "./assets/icons/preserved-jawbone.png",
+              "action": "Снять лишний префикс, применить Essence of the Abyss и раскрыть Preserved Jawbone с Abyssal Echoes.",
+              "costLabel": "переменная"
+            },
+            {
+              "num": 4,
+              "title": "Greater Exalt на Life Leech",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Добрать Life Leech именно через Greater Exalt (НЕ Perfect!).",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 5,
+              "title": "Liege + Jawbone на Aftershock",
+              "icon": "./assets/icons/preserved-jawbone.png",
+              "action": "На оружии Omen of the Liege работает — добить Desecrated-мод Aftershock через Preserved Jawbone.",
+              "costLabel": "переменная"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Топовая булава с T1 Phys, +5 Melee и Aftershock под Titan / Giant's Blood."
+            },
+            {
+              "tone": "mid",
+              "label": "Кэшбэк при промахе в AS",
+              "text": "Промах фрактуры в Attack Speed частично окупается через Battle + Jawbone."
+            }
+          ]
+        },
+        {
+          "id": "sword-2h-1250-pdps",
+          "title": "3. 2H Меч 1250 pDPS +5 Melee (хай-энд)",
+          "budgetLabel": "120+ Div",
+          "status": "caution",
+          "summary": "Элитный двуручный меч на 1250 pDPS и +5 Melee: шаг 30% Q пропускается, а промах Fracturing Orb в Attack Speed даёт кэшбэк-выход на 45–135d.",
+          "metrics": [
+            {
+              "label": "Цель",
+              "value": "1250 pDPS +5 Melee"
+            },
+            {
+              "label": "Кэшбэк AS",
+              "value": "45–135d"
+            },
+            {
+              "label": "30% Q",
+              "value": "пропускать"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "База Greatsword 2S/3S ilvl 82+",
+              "icon": "./assets/icons/greatsword.png",
+              "action": "Взять готовую заготовку с T1 Phys (Merciless) или поймать её с Base-Prep.",
+              "costLabel": "~1.22d+"
+            },
+            {
+              "num": 2,
+              "title": "Fracturing Orb (с кэшбэком AS)",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "Фрактура целевого мода; при промахе в 26–28% Attack Speed уйти в кэшбэк-продажу (45–135d).",
+              "costLabel": "по рынку"
+            },
+            {
+              "num": 3,
+              "title": "Сборка pDPS и +5 Melee",
+              "icon": "./assets/icons/preserved-jawbone.png",
+              "action": "Добить гибрид/флэт через Jawbone и выловить +5 Melee Skills (ilvl 81). Шаг 30% Q пропустить.",
+              "costLabel": "переменная"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Меч 1250 pDPS +5 Melee под флагманский билд лиги."
+            },
+            {
+              "tone": "mid",
+              "label": "Тир A (кэшбэк)",
+              "text": "Промах в Attack Speed закрывает часть риска продажей за 45–135d."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/greatsword.png",
+          "en": "2S/3S Weapons (ilvl 82+)",
+          "ru": "Базы 2S/3S ilvl 82+",
+          "where": "Abyss + Джадо (Keen Appraisal)",
+          "advice": "Ключевой источник чистых баз под Base-Prep Greatswords и крафт Giant Maul."
+        },
+        {
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "en": "Preserved Jawbone & Essence of the Abyss",
+          "ru": "Сохранившаяся челюсть и Сущность Бездны",
+          "where": "Abyss",
+          "advice": "Нужны и для 2H булавы, и для 2H меча при раскрытии префиксов и Aftershock."
+        },
+        {
+          "icon": "./assets/icons/fracturing-orb.png",
+          "en": "Fracturing Orb",
+          "ru": "Сфера раскола",
+          "where": "Cleansed / рынок",
+          "advice": "Основная статья риска на хай-энд оружии; закладывать запас под промах."
+        },
+        {
+          "icon": "./assets/icons/omen-of-whittling.png",
+          "en": "Omen of Whittling / Dextral / Sinistral",
+          "ru": "Омены Whittling, Dextral и Sinistral",
+          "where": "Ritual 79+",
+          "advice": "Фармить или скупать в Ritual для безопасной очистки суффиксов и префиксов."
+        }
+      ]
+    },
+    {
+      "id": "focus-sceptre",
+      "legacyIds": [
+        "focus-ilvl35-sanguar",
+        "sceptre-minions-sanguar"
+      ],
+      "title": "Фокус и Скипетр (ilvl ≤ 35 Sanguar / ilvl 78+)",
+      "titleEn": "Focus & Rattling Sceptre (Sanguar Reforge)",
+      "category": "offhand-sceptres",
+      "budgetTier": "mid",
+      "budgetLabel": "10–45 Div",
+      "status": "active",
+      "icon": "./assets/icons/focus.png",
+      "summary": "Нишевый крафт 1.0.1 на низкоуровневых базах ilvl ≤ 35 через Sanguar Thread (фокус) и Sanguar Resin (скипетр): Reforge поднимает до 4 модов на +1 тир и делает их Fractured. На эндгейм-скипетрах ilvl 78+ потолок +4 Minions (+5 отключён).",
+      "searchTags": [
+        "focus",
+        "фокус",
+        "sceptre",
+        "скипетр",
+        "rattling sceptre",
+        "sanguar",
+        "sanguar thread",
+        "sanguar resin",
+        "ilvl 35",
+        "transcendent alloy",
+        "runebinder",
+        "puppet master",
+        "minion",
+        "spell",
+        "spirit"
+      ],
+      "sources": [
+        "ModItem.lua (1.0.1)",
+        "ModVeiled.lua (1.0.1)",
+        "poe2db.tw (Sanguar Wildwood 1.0.1)"
+      ],
+      "evLink": null,
+      "evergreenNote": "На фокусе и скипетре всегда ищите пару: +Level (в префиксе с патча 1.0) плюс профильный множитель (more Spell Damage на фокусе, Spirit / Allies Damage на скипетре). Механика Sanguar жёстко ограничена max ilvl 35.",
+      "leaguePriceNote": "В 1.0.1 Sanguar Thread и Sanguar Resin дают стабильный вход в крафт под Infernalist/Lich и манастакеров. Эндгейм-скипетры с +4 Minions и высоким Spirit держат цену из-за отключения +5.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Фокус (Sanguar)",
+            "value": "Focus ilvl 33–35",
+            "note": "Минимум ilvl 33 под +1 All Spell Skills, максимум ilvl 35 под Sanguar Thread."
+          },
+          {
+            "label": "Скипетр (Sanguar)",
+            "value": "Rattling Sceptre ilvl 25–35",
+            "note": "Минимум ilvl 25 под +2 Minions (апается в Fractured +3), максимум ilvl 35 под Sanguar Resin."
+          },
+          {
+            "label": "Скипетр (эндгейм)",
+            "value": "Rattling Sceptre ilvl 78–82+",
+            "note": "ilvl 78 открывает потолок +4 Minions, ilvl 82 — T1 61–65% increased Spirit."
+          }
+        ],
+        "recycleCallout": {
+          "title": "Разделение Sanguar Thread и Sanguar Resin",
+          "text": "Sanguar Thread работает на броню и фокусы (max ilvl 35), а Sanguar Resin — на оружие и скипетры (max ilvl 35). Не путайте Sanguar Resin с Sanguine Iron: на скипетр нужен именно Resin.",
+          "icons": [
+            "./assets/icons/focus.png",
+            "./assets/icons/sceptre.png",
+            "./assets/icons/fracturing-orb.png"
+          ]
+        }
+      },
+      "subTabs": [
+        {
+          "id": "focus",
+          "label": "Focus ilvl ≤ 35",
+          "icon": "./assets/icons/focus.png",
+          "summary": "+1 All Spell (Prefix, ilvl 33), 20–21% more Spell Damage (в 1.0.1 именно more), 4× Sanguar Thread → Reforge (+1 тир + Fractured), финиш Transcendent Alloy."
+        },
+        {
+          "id": "sceptre",
+          "label": "Rattling Sceptre",
+          "icon": "./assets/icons/sceptre.png",
+          "summary": "ilvl ≤ 35: Sanguar Resin апает +2 → Fractured +3 Minions. ilvl 78+: потолок +4 Minions (+5 отключён), Spirit, финиш The Runebinder's Alloy (Puppet Master)."
+        }
+      ],
+      "mods": [
+        {
+          "subTab": "focus",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "+1 to Level of all Spell Skills",
+          "ru": "+1 к уровню всех умений чар",
+          "who": "Все кастеры, Infernalist, Lich",
+          "ilvl": "33"
+        },
+        {
+          "subTab": "focus",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(20-21)% more Spell Damage",
+          "ru": "(20-21)% больше урона от чар (more)",
+          "who": "Все кастеры (в 1.0.1 именно more, не increased)",
+          "ilvl": "55"
+        },
+        {
+          "subTab": "focus",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "+1 to Level of all Minion Skills (Desecrated)",
+          "ru": "+1 к уровню всех умений приспешников (Осквернённый)",
+          "who": "Миньонеры через фокус",
+          "ilvl": "65"
+        },
+        {
+          "subTab": "focus",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(92-100)% increased Energy Shield / +(81-90) to maximum Energy Shield",
+          "ru": "(92-100)% увеличение энергощита / +(81-90) к макс. энергощиту",
+          "who": "ES-кастеры, манастакеры",
+          "ilvl": "65 / 70"
+        },
+        {
+          "subTab": "focus",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "(25-27)% increased Cast Speed",
+          "ru": "(25-27)% увеличение скорости сотворения чар",
+          "who": "Кастеры (конфликтует с Transcendent Alloy)",
+          "ilvl": "70"
+        },
+        {
+          "subTab": "focus",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "+(24-27)% to Chaos Resistance",
+          "ru": "+(24-27)% к сопротивлению хаосу",
+          "who": "Любые эндгейм-билды",
+          "ilvl": "81"
+        },
+        {
+          "subTab": "sceptre",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "+4 to Level of all Minion Skills",
+          "ru": "+4 к уровню всех умений приспешников",
+          "who": "Infernalist / Lich (потолок 1.0.1, +5 отключён)",
+          "ilvl": "78"
+        },
+        {
+          "subTab": "sceptre",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "+3 to Level of all Minion Skills",
+          "ru": "+3 к уровню всех умений приспешников",
+          "who": "Sanguar Resin апгрейд с +2 (ilvl ≤ 35) или T2",
+          "ilvl": "55 (или 25+Resin)"
+        },
+        {
+          "subTab": "sceptre",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(61-65)% increased Spirit",
+          "ru": "(61-65)% увеличение Духа (Spirit)",
+          "who": "Миньонеры и аура-билды",
+          "ilvl": "82"
+        },
+        {
+          "subTab": "sceptre",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "Allies in your Presence deal (105-119)% increased Damage",
+          "ru": "Союзники в присутствии наносят на (105-119)% больше урона",
+          "who": "Миньонеры",
+          "ilvl": "82"
+        },
+        {
+          "subTab": "sceptre",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "Allies in your Presence have increased Attack/Cast Speed",
+          "ru": "Союзники в присутствии получают скорость атаки/чар",
+          "who": "Миньонеры",
+          "ilvl": "55–80"
+        },
+        {
+          "subTab": "sceptre",
+          "slot": "suffix",
+          "tier": "B",
+          "en": "Minions have (46-50)% increased maximum Life",
+          "ru": "Приспешники имеют (46-50)% увеличения макс. здоровья",
+          "who": "Живучесть приспешников",
+          "ilvl": "80"
+        }
+      ],
+      "traps": [
+        {
+          "en": "+2 or +3 to Level of all Spell Skills on Focus",
+          "ru": "+2 или +3 к уровню чар на фокусе",
+          "reason": "В 1.0.1 потолок на фокусе — строго +1 All Spell (Prefix, ilvl 33). Выше на обычном фокусе не роллится."
+        },
+        {
+          "en": "+5 to Level of all Minion Skills on Sceptre",
+          "ru": "+5 к уровню приспешников на скипетре",
+          "reason": "В 1.0.1 +5 отключён: реальный потолок на Rattling Sceptre — +4 Minions (Prefix, ilvl 78)."
+        },
+        {
+          "en": "Transcendent Alloy + regular Cast Speed",
+          "ru": "Transcendent Alloy вместе с обычным Cast Speed",
+          "reason": "Transcendent Alloy занимает группу скорости сотворения чар и конфликтует с обычным суффиксом Cast Speed."
+        },
+        {
+          "en": "Using Sanguine Iron instead of Sanguar Resin",
+          "ru": "Sanguine Iron вместо Sanguar Resin на скипетре",
+          "reason": "По названию похожи, но для Reforge +1 тир и Fractured на скипетре ilvl ≤ 35 нужен именно Sanguar Resin."
+        },
+        {
+          "en": "% increased Spell Damage expectation on Focus",
+          "ru": "Поиск старого increased Spell Damage на фокусе",
+          "reason": "В патче 1.0.1 на Wand, Staff и Focus роллится именно (20-21)% more Spell Damage в префиксе."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": "focus",
+          "rarity": "rare",
+          "name": "Woe Spell Focus",
+          "base": "Focus (ilvl 35, Sanguar Reforge)",
+          "badge": "Тир S · +1 Spell + more Spell",
+          "priceHint": "Ориентир: 15–30+ Div (зависит от ES и финиша)",
+          "mods": [
+            {
+              "en": "+1 to Level of all Spell Skills",
+              "ru": "+1 к уровню всех умений чар",
+              "kind": "fractured"
+            },
+            {
+              "en": "21% more Spell Damage",
+              "ru": "21% больше урона от чар (more)",
+              "kind": "explicit"
+            },
+            {
+              "en": "95% increased Energy Shield",
+              "ru": "95% увеличение энергощита",
+              "kind": "explicit"
+            },
+            {
+              "en": "Transcendent Alloy (crafted finisher)",
+              "ru": "Transcendent Alloy (финишный крафт, без обычного Cast Speed)",
+              "kind": "crafted"
+            }
+          ]
+        },
+        {
+          "subTab": "sceptre",
+          "rarity": "rare",
+          "name": "Doom Rattling Sceptre",
+          "base": "Rattling Sceptre (ilvl 35 / 78+)",
+          "badge": "Тир S · +3/+4 Minions + Spirit",
+          "priceHint": "Ориентир: 20–45+ Div на ilvl 78+ с Spirit",
+          "mods": [
+            {
+              "en": "+3 to Level of all Minion Skills (up to +4 on ilvl 78+)",
+              "ru": "+3 к уровню приспешников (до +4 на ilvl 78+)",
+              "kind": "fractured"
+            },
+            {
+              "en": "63% increased Spirit",
+              "ru": "63% увеличение Духа (Spirit)",
+              "kind": "explicit"
+            },
+            {
+              "en": "Allies in your Presence deal 110% increased Damage",
+              "ru": "Союзники в присутствии наносят на 110% больше урона",
+              "kind": "explicit"
+            },
+            {
+              "en": "The Runebinder's Alloy (Puppet Master)",
+              "ru": "The Runebinder's Alloy (Puppet Master)",
+              "kind": "crafted"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "focus-sanguar-path",
+          "title": "Focus ilvl 33–35 через 4× Sanguar Thread",
+          "budgetLabel": "Средний (10–25 Div)",
+          "status": "active",
+          "summary": "Низкоуровневая база с +1 All Spell и more Spell Damage фиксируется через Sanguar Thread Reforge в Fractured, затем добивается через Transcendent Alloy.",
+          "metrics": [
+            {
+              "label": "База",
+              "value": "ilvl 33–35"
+            },
+            {
+              "label": "Потолок +Level",
+              "value": "+1 All Spell (Prefix)"
+            },
+            {
+              "label": "Финиш",
+              "value": "Transcendent Alloy"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Подготовка базы ilvl 33–35",
+              "icon": "./assets/icons/focus.png",
+              "action": "Возьмите Focus с ilvl строго от 33 до 35 (ниже 33 не роллится +1 All Spell, выше 35 не работает Sanguar Thread).",
+              "costLabel": "Дёшево"
+            },
+            {
+              "num": 2,
+              "title": "4× Sanguar Thread и Reforge",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "Примените 4× Sanguar Thread и выполните Reforge: до 4 модов поднимаются на +1 тир и становятся Fractured.",
+              "costLabel": "Средний расход"
+            },
+            {
+              "num": 3,
+              "title": "Проверка more Spell Damage",
+              "icon": "./assets/icons/chaos.png",
+              "action": "Проверьте наличие (20-21)% more Spell Damage и высокого ES. При удачном Fractured +1 All Spell доведите префиксы.",
+              "costLabel": "По ситуации"
+            },
+            {
+              "num": 4,
+              "title": "Финиш Transcendent Alloy",
+              "icon": "./assets/icons/exalted-orb.png",
+              "action": "Закройте суффиксы через Transcendent Alloy. Убедитесь, что на предмете нет обычного Cast Speed (они конфликтуют).",
+              "costLabel": "Финиш"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Fractured +1 All Spell + (20-21)% more Spell Damage + ES + Transcendent Alloy."
+            },
+            {
+              "tone": "mid",
+              "label": "Тир A/B",
+              "text": "Fractured +1 All Spell без more Spell — продажа как полуфабрикат под перекрафт."
+            },
+            {
+              "tone": "stop",
+              "label": "Стоп",
+              "text": "База ilvl > 35: Sanguar Thread не сработает."
+            }
+          ]
+        },
+        {
+          "id": "sceptre-sanguar-path",
+          "title": "Rattling Sceptre (Sanguar Resin / ilvl 78+)",
+          "budgetLabel": "Средний (15–45 Div)",
+          "status": "active",
+          "summary": "Либо Sanguar Resin на ilvl 25–35 (+2 → Fractured +3 Minions), либо эндгейм ilvl 78+ под +4 Minions и Spirit с финишем The Runebinder's Alloy.",
+          "metrics": [
+            {
+              "label": "Sanguar база",
+              "value": "ilvl 25–35"
+            },
+            {
+              "label": "Потолок +Level",
+              "value": "+4 Minions (ilvl 78)"
+            },
+            {
+              "label": "Финиш",
+              "value": "Runebinder's Alloy"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Выбор базы Rattling Sceptre",
+              "icon": "./assets/icons/sceptre.png",
+              "action": "Для Sanguar-ветки берите Rattling Sceptre ilvl 25–35 с +2 Minions. Для эндгейма — ilvl 78+ (или 82 под T1 Spirit).",
+              "costLabel": "База"
+            },
+            {
+              "num": 2,
+              "title": "Reforge через Sanguar Resin",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "На базе ilvl ≤ 35 используйте именно Sanguar Resin (не Sanguine Iron): +2 Minions поднимается в Fractured +3 Minions.",
+              "costLabel": "Для ilvl ≤ 35"
+            },
+            {
+              "num": 3,
+              "title": "Добор Spirit и Allies Damage",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "На эндгейм-базах добивайте префиксы +4 Minions, % increased Spirit и Allies deal increased Damage.",
+              "costLabel": "Основной расход"
+            },
+            {
+              "num": 4,
+              "title": "Финиш The Runebinder's Alloy",
+              "icon": "./assets/icons/exalted-orb.png",
+              "action": "Завершите крафт через The Runebinder's Alloy (Puppet Master), чтобы усилить билд приспешников.",
+              "costLabel": "Финиш"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "ilvl 78+: +4 Minions + высокий Spirit + Allies Damage + Runebinder's Alloy."
+            },
+            {
+              "tone": "mid",
+              "label": "Тир A",
+              "text": "ilvl ≤ 35: Fractured +3 Minions с Sanguar Resin — быстрый вход в мету миньонов."
+            },
+            {
+              "tone": "stop",
+              "label": "Стоп",
+              "text": "Не ищите +5 Minions — в 1.0.1 этот тир отключён."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/focus.png",
+          "en": "Sanguar Thread & Sanguar Resin (Wildwood 1.0.1)",
+          "ru": "Sanguar Thread и Sanguar Resin (Диколесье 1.0.1)",
+          "where": "Контент Sanguar Wildwood и трейд-биржа валюты",
+          "advice": "Откладывайте белые и синие Focus (ilvl 33–35) и Rattling Sceptre (ilvl 25–35) — обычные фильтры их прячут, а под Sanguar они востребованы."
+        },
+        {
+          "icon": "./assets/icons/sceptre.png",
+          "en": "High-ilvl Rattling Sceptre bases (ilvl 78–82+)",
+          "ru": "Базы Rattling Sceptre (ilvl 78–82+)",
+          "where": "Эндгейм-карты T15–T16",
+          "advice": "Подбирайте базы ilvl 78+ под +4 Minions и ilvl 82+ под T1 61–65% increased Spirit."
+        }
+      ]
+    },
+    {
+      "id": "tablets-helms-prep",
+      "legacyIds": [
+        "tablets-precursor-roll",
+        "helmet-es-well-of-souls",
+        "base-prep-other-bases"
+      ],
+      "title": "Таблички, ES-шлемы и Base-Prepping",
+      "titleEn": "Precursor Tablets, ES Helmets & Base-Prepping",
+      "category": "atlas-other",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "active",
+      "icon": "./assets/icons/precursor-tablet.png",
+      "summary": "Низкобюджетный рабочий блок: прокрутка Precursor Tablets под Rare Monsters и Ritual Defer Cost, блокировка Max Life на ES-шлемах 2S в Well of Souls и подготовка заготовок прочих ходовых баз (Bows, Crossbows, Wands, Staves, Amulets, Boots).",
+      "searchTags": [
+        "tablets",
+        "таблички",
+        "precursor tablet",
+        "ritual",
+        "defer cost",
+        "crisis fragments",
+        "es helmet",
+        "шлем",
+        "well of souls",
+        "base prep",
+        "base-prepping",
+        "bows",
+        "crossbows",
+        "wands",
+        "staves",
+        "amulets",
+        "boots"
+      ],
+      "sources": [
+        "ModItem.lua (1.0.1)",
+        "poe.ninja (1.0.1)",
+        "Патчноуты PoE 2 1.0 / 1.0.1"
+      ],
+      "evLink": null,
+      "evergreenNote": "Заготовки через Transmute/Aug и прокрутка табличек дают стабильный поток валюты без заморозки большого банка. На ES-шлемах блокируйте Max Life до раскрытия в Well of Souls.",
+      "leaguePriceNote": "В 1.0.0 % Waystones found на табличках перестал бустить Crisis Fragments, а общего % Quantity на табличках нет. Выбирайте Rare Monsters, Pack Size, Rarity и Defer Cost.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Precursor Tablets",
+            "value": "Breach / Ritual / Overseer",
+            "note": "Ищите Rare Monsters (25–35%), Pack Size (5–7%), Rarity (8–12%) и Defer Cost для Ritual (≥56%)."
+          },
+          {
+            "label": "ES-шлемы",
+            "value": "2S ES Helmet ilvl 78+",
+            "note": "1S шлемы к 20-му дню неликвидны. Под высокий ES нужна база 2S и блокировка Max Life в Well of Souls."
+          },
+          {
+            "label": "Base-Prepping",
+            "value": "Bows/Xbows 3S, Boots 2S, Amulets 75+",
+            "note": "Ловите по 1 ключевому T1-моду (Additional Projectile, +4/+5, 35% MS, more Spell, +3 Skills) и продавайте заготовкой."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "subTabs": [
+        {
+          "id": "tablets",
+          "label": "Precursor Tablets",
+          "icon": "./assets/icons/precursor-tablet.png",
+          "summary": "Rare Monsters (25–35%), Pack Size (5–7%), Rarity (8–12%), Defer Cost ≥56% для Ritual. Общего % Quantity нет; Waystones больше не бустит Crisis Fragments."
+        },
+        {
+          "id": "helms",
+          "label": "ES Helmets 2S",
+          "icon": "./assets/icons/es-helmet.png",
+          "summary": "Блокировка Max Life перед раскрытием в Well of Souls, чтобы повысить шанс на высокие ES-префиксы и +2 Minions."
+        },
+        {
+          "id": "prep",
+          "label": "Base-Prepping",
+          "icon": "./assets/icons/orb-of-transmutation.png",
+          "summary": "Подготовка баз на продажу: Bows 3S, Crossbows 3S, Wands, Staves, Amulets 75+, Boots 2S."
+        }
+      ],
+      "mods": [
+        {
+          "subTab": "tablets",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "(25-35)% increased Rare Monsters",
+          "ru": "(25-35)% увеличение числа редких монстров",
+          "who": "Любой мап-фарм",
+          "ilvl": null
+        },
+        {
+          "subTab": "tablets",
+          "slot": "prefix",
+          "tier": "A",
+          "en": "(5-7)% increased Pack Size",
+          "ru": "(5-7)% увеличение размера паков",
+          "who": "Мап-фарм, Breach, Delirium",
+          "ilvl": null
+        },
+        {
+          "subTab": "tablets",
+          "slot": "suffix",
+          "tier": "A",
+          "en": "(8-12)% increased Rarity of Items found",
+          "ru": "(8-12)% повышение редкости предметов",
+          "who": "Универсальный фарм",
+          "ilvl": null
+        },
+        {
+          "subTab": "tablets",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "Defer Cost reduced (≥56% total on Ritual)",
+          "ru": "Снижение стоимости отложенной покупки (≥56% для Ritual)",
+          "who": "Фарм Ritual",
+          "ilvl": null
+        },
+        {
+          "subTab": "helms",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "+(61-73) to maximum Energy Shield / (92-100)% increased ES",
+          "ru": "+(61-73) к макс. энергощиту / (92-100)% увеличение ES",
+          "who": "ES-билды, Infernalist, Lich",
+          "ilvl": "60 / 65"
+        },
+        {
+          "subTab": "helms",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "+2 to Level of all Minion Skills",
+          "ru": "+2 к уровню всех умений приспешников",
+          "who": "Миньонеры",
+          "ilvl": "41"
+        },
+        {
+          "subTab": "prep",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "Bow 3S: +4 Projectile (ilvl 81) + Additional Projectile (ilvl 82)",
+          "ru": "Луки 3S: +4 к снарядам (ilvl 81) + доп. снаряд (ilvl 82)",
+          "who": "Deadeye, лучники",
+          "ilvl": "81–82"
+        },
+        {
+          "subTab": "prep",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "Crossbow 3S: +5 Projectile Skills",
+          "ru": "Арбалеты 3S: +5 к умениям снарядов",
+          "who": "Tactician, арбалетчики",
+          "ilvl": "81"
+        },
+        {
+          "subTab": "prep",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "Wand: +4 Ele / +3 All Spell + (52-57)% more Spell Damage",
+          "ru": "Жезл: +4 стихии / +3 всех чар + (52-57)% больше урона чар",
+          "who": "Кастеры",
+          "ilvl": "60 / 75 / 80"
+        },
+        {
+          "subTab": "prep",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "Staff: +5 Ele / +4 All Spell + (88-99)% more Spell Damage",
+          "ru": "Посох: +5 стихии / +4 всех чар + (88-99)% больше урона чар",
+          "who": "Двуручные кастеры",
+          "ilvl": "78 / 80"
+        },
+        {
+          "subTab": "prep",
+          "slot": "suffix",
+          "tier": "S",
+          "en": "Amulet ilvl 75+: +3 Skills / T1 Spirit (47-50)",
+          "ru": "Амулет ilvl 75+: +3 к умениям / T1 Дух (47-50)",
+          "who": "Все эндгейм-билды",
+          "ilvl": "54 / 75"
+        },
+        {
+          "subTab": "prep",
+          "slot": "prefix",
+          "tier": "S",
+          "en": "Boots 2S ilvl 82+: 35% increased Movement Speed",
+          "ru": "Ботинки 2S ilvl 82+: 35% скорости передвижения",
+          "who": "Все билды",
+          "ilvl": "82"
+        }
+      ],
+      "traps": [
+        {
+          "en": "% increased Quantity of Items found on Tablets",
+          "ru": "Поиск общего % Quantity на табличках",
+          "reason": "На Precursor Tablets нет общего % Quantity — не тратьте валюту на попытку его поймать."
+        },
+        {
+          "en": "% increased Waystones found for Crisis Fragments",
+          "ru": "% Waystones found ради Crisis Fragments",
+          "reason": "С патча 1.0.0 мод % Waystones found на табличках больше НЕ увеличивает выпадение Crisis Fragments."
+        },
+        {
+          "en": "1S ES Helmets for late-league crafting",
+          "ru": "1S ES-шлемы к 20-му дню лиги",
+          "reason": "1-сокетные шлемы полностью проигрывают 2S-базам и плохо продаются."
+        },
+        {
+          "en": "Crafting Bow/Boots/Amulet bases below required ilvl",
+          "ru": "Подготовка баз ниже нужного ilvl",
+          "reason": "Bows/Crossbows требуют ilvl 81–82, Boots 35% MS — ilvl 82, Amulets +3 — ilvl 75. Ниже потолочный мод не откроется."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": "tablets",
+          "rarity": "magic",
+          "name": "Bountiful Precursor Tablet of Ritual",
+          "base": "Precursor Tablet",
+          "badge": "Тир S · Мап-фарм",
+          "priceHint": "Стабильный быстрый сбыт пачками",
+          "mods": [
+            {
+              "en": "32% increased Rare Monsters",
+              "ru": "32% увеличение числа редких монстров",
+              "kind": "explicit"
+            },
+            {
+              "en": "Defer Cost reduced (target ≥56% on Ritual)",
+              "ru": "Снижение стоимости отложения (цель ≥56% на Ritual)",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "helms",
+          "rarity": "rare",
+          "name": "Spirit Crown",
+          "base": "ES Helmet (2S, ilvl 78+)",
+          "badge": "Тир A/S · Well of Souls",
+          "priceHint": "Высокий ES + +2 Minions / Rarity",
+          "mods": [
+            {
+              "en": "+70 to maximum Energy Shield",
+              "ru": "+70 к максимальному энергощиту",
+              "kind": "explicit"
+            },
+            {
+              "en": "96% increased Energy Shield",
+              "ru": "96% увеличение энергощита",
+              "kind": "explicit"
+            },
+            {
+              "en": "+2 to Level of all Minion Skills",
+              "ru": "+2 к уровню всех умений приспешников",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "prep",
+          "rarity": "magic",
+          "name": "Prepared High-ilvl Base",
+          "base": "Bow 3S / Boots 2S / Amulet 75+ / Wand",
+          "badge": "Тир A · Быстрая продажа крафтерам",
+          "priceHint": "Продавайте сразу после 1 ключевого T1-мода",
+          "mods": [
+            {
+              "en": "35% increased Movement Speed (Boots ilvl 82)",
+              "ru": "35% скорости передвижения (ботинки ilvl 82)",
+              "kind": "explicit"
+            },
+            {
+              "en": "OR +4/+5 Projectile (Bows/Xbows 3S ilvl 81)",
+              "ru": "ИЛИ +4/+5 к снарядам (луки/арбалеты 3S ilvl 81)",
+              "kind": "explicit"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "tablets-roll-path",
+          "title": "Прокрутка Precursor Tablets",
+          "budgetLabel": "Низкий (1–5 Div)",
+          "status": "active",
+          "summary": "Быстрый отбор табличек под Rare Monsters (25–35%), Pack Size (5–7%), Rarity (8–12%) и Defer Cost для Ritual.",
+          "metrics": [
+            {
+              "label": "Цель Rare Monsters",
+              "value": "25–35%"
+            },
+            {
+              "label": "Цель Ritual Defer",
+              "value": "≥56%"
+            },
+            {
+              "label": "Waystones/Crisis",
+              "value": "Не работает"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Накопление белых/синих табличек",
+              "icon": "./assets/icons/precursor-tablet.png",
+              "action": "Собирайте Precursor Tablets на картах. Не путайте цели: общего % Quantity нет, а % Waystones не бустит Crisis Fragments.",
+              "costLabel": "Самофарм"
+            },
+            {
+              "num": 2,
+              "title": "Прокрутка на целевые статы",
+              "icon": "./assets/icons/orb-of-transmutation.png",
+              "action": "Прокрутите пачку на Rare Monsters (25–35%), Pack Size (5–7%), Rarity (8–12%) или Defer Cost (≥56% суммарно для Ritual).",
+              "costLabel": "Дёшево"
+            },
+            {
+              "num": 3,
+              "title": "Сбыт пачками или в свой атлас",
+              "icon": "./assets/icons/divine.png",
+              "action": "Отложите лучшие себе под фарм, остальные выставляйте пачками.",
+              "costLabel": "Окупаемость"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Rare Monsters 25–35% + Pack Size/Rarity или высокий Defer Cost на Ritual."
+            },
+            {
+              "tone": "stop",
+              "label": "Стоп",
+              "text": "Не оставляйте % Waystones found ради Crisis Fragments — в 1.0.0 это отключено."
+            }
+          ]
+        },
+        {
+          "id": "helms-well-path",
+          "title": "ES Helmets 2S через Well of Souls",
+          "budgetLabel": "Средний (5–15 Div)",
+          "status": "active",
+          "summary": "Блокировка Max Life перед раскрытием в Well of Souls чистит пул префиксов под высокий ES.",
+          "metrics": [
+            {
+              "label": "Сокеты",
+              "value": "Только 2S"
+            },
+            {
+              "label": "Блок",
+              "value": "Max Life"
+            },
+            {
+              "label": "Бонус-суффикс",
+              "value": "+2 Minions"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Отбор 2S ES-базы",
+              "icon": "./assets/icons/es-helmet.png",
+              "action": "Используйте только 2S ES-шлемы ilvl 78+ (1S не окупаются).",
+              "costLabel": "База"
+            },
+            {
+              "num": 2,
+              "title": "Блокировка Max Life перед раскрытием",
+              "icon": "./assets/icons/preserved-cranium.png",
+              "action": "Перед раскрытием в Well of Souls заблокируйте Max Life, чтобы убрать жизнь из пула префиксов и повысить шанс ES.",
+              "costLabel": "Ключевой трюк"
+            },
+            {
+              "num": 3,
+              "title": "Оценка ES и +2 Minions",
+              "icon": "./assets/icons/exalted-orb.png",
+              "action": "При поимке высоких ES-префиксов (Flat + % ES) и +2 Minions или Rarity доводите суффиксы.",
+              "costLabel": "Финиш"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "2S ES-шлем с двойным высоким ES и +2 Minions / Rarity."
+            },
+            {
+              "tone": "stop",
+              "label": "Стоп",
+              "text": "Не тратьте ресурсы на 1S-шлемы."
+            }
+          ]
+        },
+        {
+          "id": "base-prep-path",
+          "title": "Base-Prepping прочих баз (Bows, Xbows, Wands, Staves, Amulets, Boots)",
+          "budgetLabel": "Низкий (2–10 Div)",
+          "status": "active",
+          "summary": "Поточный выпуск Magic-заготовок с одним ключевым T1-модом для продажи крафтерам без глубокого риска.",
+          "metrics": [
+            {
+              "label": "Bows / Xbows",
+              "value": "3S, ilvl 81–82"
+            },
+            {
+              "label": "Wands / Staves",
+              "value": "ilvl 78–80+"
+            },
+            {
+              "label": "Amulets / Boots",
+              "value": "75+ / 2S 82+"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Сортировка белых баз по ilvl",
+              "icon": "./assets/icons/orb-of-transmutation.png",
+              "action": "Bows 3S (ilvl 81–82), Crossbows 3S (ilvl 81), Wands/Staves (ilvl 78–80+), Amulets (ilvl 75+), Boots 2S (ilvl 82+).",
+              "costLabel": "Бесплатно / дёшево"
+            },
+            {
+              "num": 2,
+              "title": "Transmute + Augment",
+              "icon": "./assets/icons/orb-of-augmentation.png",
+              "action": "Кидайте Transmute и Augment в поисках 1 ключевого T1: +4/+5 Proj, Additional Projectile, more Spell, +3 Skills, T1 Spirit или 35% MS.",
+              "costLabel": "Минимальный расход"
+            },
+            {
+              "num": 3,
+              "title": "Мгновенный слив заготовки",
+              "icon": "./assets/icons/regal-orb.png",
+              "action": "Не рискуйте Annul/Fracture без расчёта: продавайте готовую Magic-заготовку крафтерам за быстрые Div.",
+              "costLabel": "Кэшфлоу"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир A/S",
+              "text": "Пойманный потолочный T1-мод на базе правильного ilvl и числа сокетов."
+            },
+            {
+              "tone": "mid",
+              "label": "Отвал",
+              "text": "Проходной мусорный мод — сразу в продажу вендору или перековку 3-к-1."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/precursor-tablet.png",
+          "en": "Precursor Tablets (all atlas mechanics)",
+          "ru": "Таблички Precursor (все механики атласа)",
+          "where": "Дроп на картах T15–T16",
+          "advice": "Крутите на Rare Monsters, Pack Size, Rarity и Defer Cost."
+        },
+        {
+          "icon": "./assets/icons/es-helmet.png",
+          "en": "2S ES Helmets & high-ilvl crafting bases",
+          "ru": "2S ES-шлемы и базы высокого ilvl",
+          "where": "T15–T16 карты и трейд",
+          "advice": "Держите строгий фильтр по сокетам (2S/3S) и ilvl (75+/81+/82+)."
+        }
+      ]
+    },
+    {
+      "id": "uniques-catalysts",
+      "legacyIds": [
+        "uniques-vaal-flip-socket",
+        "catalysts-3to1-reforge"
+      ],
+      "title": "Vaal-флип уников и 3-к-1 катализаторы",
+      "titleEn": "Vaal Unique Flip (+1 Socket) & 3-to-1 Catalysts",
+      "category": "atlas-other",
+      "budgetTier": "low",
+      "budgetLabel": "До 15 Div",
+      "status": "caution",
+      "icon": "./assets/icons/vaal-orb.png",
+      "summary": "Два побочных хайдаут-метода с повышенным риском: Vaal-флип конкретных уников на +1 сокет (с жёстким чёрным списком) и непроверенная гипотеза перековки 3× Refined Adaptive Catalyst в случайный катализатор.",
+      "searchTags": [
+        "vaal",
+        "vaal orb",
+        "флип",
+        "уники",
+        "svalinn",
+        "hallowed monarch",
+        "chernobog",
+        "fallen formation",
+        "catalysts",
+        "катализаторы",
+        "3-to-1",
+        "3-к-1",
+        "refined adaptive",
+        "refined necrotic",
+        "гипотеза"
+      ],
+      "sources": [
+        "poe.ninja (1.0.1)",
+        "Внутренняя проверка лиги 1.0.1"
+      ],
+      "evLink": null,
+      "evergreenNote": "Vaal-флип уников работает только на предметах с большим скачком цены за +1 сокет. Не корраптите уники, которые теряют стоимость при брике или имеют дешёвый сокет.",
+      "leaguePriceNote": "Внимание: 3-к-1 Refined Catalysts помечен как гипотеза — серверные веса GGG не доказаны, а ~65% расчётного профита держится на одном дорогом Refined Necrotic.",
+      "bases": {
+        "cards": [
+          {
+            "label": "Цели Vaal (+1 сокет)",
+            "value": "Svalinn, The Hallowed Monarch",
+            "note": "Также проверяйте Chernobog's Pillar и The Fallen Formation."
+          },
+          {
+            "label": "Чёрный список Vaal",
+            "value": "The Vertex, Windscream, Blood Price",
+            "note": "Также исключены Constricting Command, Blueflame Bracers, The Flame of Hope."
+          },
+          {
+            "label": "Катализаторы (гипотеза)",
+            "value": "3× Refined Adaptive → 1 из 12",
+            "note": "Серверные веса не доказаны; не масштабировать без малого теста."
+          }
+        ],
+        "recycleCallout": null
+      },
+      "subTabs": [
+        {
+          "id": "vaal-uniques",
+          "label": "Vaal-флип уников",
+          "icon": "./assets/icons/vaal-orb.png",
+          "summary": "Флип целевых уников (Svalinn, The Hallowed Monarch, Chernobog's Pillar, The Fallen Formation) на +1 сокет. Жёсткий чёрный список в ловушках."
+        },
+        {
+          "id": "catalysts",
+          "label": "3-к-1 Catalysts (гипотеза)",
+          "icon": "./assets/icons/reaver-catalyst.png",
+          "summary": "Гипотеза: 3× Refined Adaptive → случайный из 12. ~65% расчётного профита идёт от одного Refined Necrotic; веса GGG не доказаны."
+        }
+      ],
+      "mods": [
+        {
+          "subTab": "vaal-uniques",
+          "slot": "corrupted",
+          "tier": "S",
+          "en": "Svalinn (+1 Socket corruption)",
+          "ru": "Svalinn (осквернение на +1 сокет)",
+          "who": "Целевой флип на +1 сокет",
+          "ilvl": null
+        },
+        {
+          "subTab": "vaal-uniques",
+          "slot": "corrupted",
+          "tier": "S",
+          "en": "The Hallowed Monarch (+1 Socket corruption)",
+          "ru": "The Hallowed Monarch (осквернение на +1 сокет)",
+          "who": "Целевой флип на +1 сокет",
+          "ilvl": null
+        },
+        {
+          "subTab": "vaal-uniques",
+          "slot": "corrupted",
+          "tier": "A",
+          "en": "Chernobog's Pillar (+1 Socket corruption)",
+          "ru": "Chernobog's Pillar (осквернение на +1 сокет)",
+          "who": "Целевой флип на +1 сокет",
+          "ilvl": null
+        },
+        {
+          "subTab": "vaal-uniques",
+          "slot": "corrupted",
+          "tier": "A",
+          "en": "The Fallen Formation (+1 Socket corruption)",
+          "ru": "The Fallen Formation (осквернение на +1 сокет)",
+          "who": "Целевой флип на +1 сокет",
+          "ilvl": null
+        },
+        {
+          "subTab": "catalysts",
+          "slot": "implicit",
+          "tier": "B",
+          "en": "3× Refined Adaptive Catalyst → 1 random Refined (12 pool, unverified weights)",
+          "ru": "3× Refined Adaptive → 1 случайный из 12 (веса не доказаны)",
+          "who": "Только малый тест (гипотеза)",
+          "ilvl": null
+        },
+        {
+          "subTab": "catalysts",
+          "slot": "implicit",
+          "tier": "A",
+          "en": "Refined Necrotic Catalyst (drives ~65% of modeled EV)",
+          "ru": "Refined Necrotic Catalyst (даёт ~65% расчётного профита)",
+          "who": "Миньонеры / Solar Amulet +4",
+          "ilvl": null
+        }
+      ],
+      "traps": [
+        {
+          "en": "The Vertex",
+          "ru": "The Vertex (чёрный список Vaal-флипа)",
+          "reason": "Плохой риск/награда под осквернение на +1 сокет."
+        },
+        {
+          "en": "Constricting Command",
+          "ru": "Constricting Command (чёрный список Vaal-флипа)",
+          "reason": "В чёрном списке уников для Vaal-флипа."
+        },
+        {
+          "en": "Windscream",
+          "ru": "Windscream (чёрный список Vaal-флипа)",
+          "reason": "В чёрном списке уников для Vaal-флипа."
+        },
+        {
+          "en": "Blood Price",
+          "ru": "Blood Price (чёрный список Vaal-флипа)",
+          "reason": "В чёрном списке уников для Vaal-флипа."
+        },
+        {
+          "en": "Blueflame Bracers",
+          "ru": "Blueflame Bracers (чёрный список Vaal-флипа)",
+          "reason": "В чёрном списке уников для Vaal-флипа."
+        },
+        {
+          "en": "The Flame of Hope",
+          "ru": "The Flame of Hope (чёрный список Vaal-флипа)",
+          "reason": "В чёрном списке уников для Vaal-флипа."
+        },
+        {
+          "en": "Scaling 3-to-1 Refined Adaptive Catalysts blindly",
+          "ru": "Масштабирование 3-к-1 Refined Catalysts без теста",
+          "reason": "Серверные веса GGG не доказаны. Если вес Refined Necrotic ниже среднего (1/12), математика уйдёт в минус."
+        }
+      ],
+      "tooltips": [
+        {
+          "subTab": "vaal-uniques",
+          "rarity": "unique",
+          "name": "Svalinn",
+          "base": "Crucible Tower Shield (Corrupted)",
+          "badge": "Осторожно · Дисперсия Vaal",
+          "priceHint": "Только при достаточной разнице цены за +1 сокет",
+          "mods": [
+            {
+              "en": "+1 Socket (Corrupted outcome)",
+              "ru": "+1 сокет (удачный исход осквернения)",
+              "kind": "corrupted"
+            },
+            {
+              "en": "Targets: Svalinn, Hallowed Monarch, Chernobog's Pillar, Fallen Formation",
+              "ru": "Цели: Svalinn, Hallowed Monarch, Chernobog's Pillar, Fallen Formation",
+              "kind": "explicit"
+            }
+          ]
+        },
+        {
+          "subTab": "catalysts",
+          "rarity": "rare",
+          "name": "3× Refined Adaptive → 1 Refined",
+          "base": "Reforge Bench (Hypothesis)",
+          "badge": "Гипотеза · Веса не доказаны",
+          "priceHint": "~65% расчётного EV от одного Refined Necrotic",
+          "mods": [
+            {
+              "en": "Input: 3× Refined Adaptive Catalyst",
+              "ru": "Вход: 3× Refined Adaptive Catalyst",
+              "kind": "explicit"
+            },
+            {
+              "en": "Output: 1 random of 12 Refined Catalysts (unverified GGG weights)",
+              "ru": "Выход: 1 случайный из 12 Refined Catalysts (веса GGG не доказаны)",
+              "kind": "explicit"
+            }
+          ]
+        }
+      ],
+      "paths": [
+        {
+          "id": "vaal-unique-flip-path",
+          "title": "Vaal-флип уников на +1 сокет",
+          "budgetLabel": "Низкий–средний (5–15 Div)",
+          "status": "caution",
+          "summary": "Покупка целевых уников из короткого белого списка и осквернение Vaal Orb ради +1 сокета. Высокая дисперсия.",
+          "metrics": [
+            {
+              "label": "Белый список",
+              "value": "4 уника"
+            },
+            {
+              "label": "Чёрный список",
+              "value": "6 уников"
+            },
+            {
+              "label": "Риск",
+              "value": "Высокая дисперсия"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Сверка со списком разрешённых уников",
+              "icon": "./assets/icons/vaal-orb.png",
+              "action": "Покупайте только Svalinn, The Hallowed Monarch, Chernobog's Pillar или The Fallen Formation. Проверьте чёрный список перед покупкой.",
+              "costLabel": "Оценка спреда"
+            },
+            {
+              "num": 2,
+              "title": "Осквернение через Vaal Orb",
+              "icon": "./assets/icons/vaal-orb.png",
+              "action": "Примените Vaal Orb (предварительно сделав 20% Quality / нужные сокеты по базе).",
+              "costLabel": "Риск брика"
+            },
+            {
+              "num": 3,
+              "title": "Фиксация результата",
+              "icon": "./assets/icons/divine.png",
+              "action": "Удачный +1 сокет выставляйте по верху рынка; при поломке или пустом ролле сразу фиксируйте убыток.",
+              "costLabel": "Продажа"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S",
+              "text": "Выпал +1 сокет на целевом унике."
+            },
+            {
+              "tone": "mid",
+              "label": "Без изменений",
+              "text": "Осквернение без бонуса — слив по себестоимости или ниже."
+            },
+            {
+              "tone": "stop",
+              "label": "Стоп",
+              "text": "Никогда не кидайте Vaal в чёрный список: The Vertex, Constricting Command, Windscream, Blood Price, Blueflame Bracers, The Flame of Hope."
+            }
+          ]
+        },
+        {
+          "id": "catalysts-3to1-path",
+          "title": "3-к-1 Refined Catalysts (гипотеза)",
+          "budgetLabel": "Только малый тест",
+          "status": "hypothesis",
+          "summary": "Гипотеза перековки 3× Refined Adaptive в случайный из 12 Refined Catalysts. Веса выпадения не подтверждены.",
+          "metrics": [
+            {
+              "label": "Пул",
+              "value": "12 Refined Catalysts"
+            },
+            {
+              "label": "Драйвер EV",
+              "value": "~65% от Refined Necrotic"
+            },
+            {
+              "label": "Статус",
+              "value": "Не доказано"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Малая тестовая партия",
+              "icon": "./assets/icons/reaver-catalyst.png",
+              "action": "Закупите минимальное число Refined Adaptive для проверки — не выделяйте крупный бюджет.",
+              "costLabel": "Тест"
+            },
+            {
+              "num": 2,
+              "title": "Перековка 3-к-1",
+              "icon": "./assets/icons/flesh-catalyst.png",
+              "action": "Соберите 3× Refined Adaptive в случайный Refined Catalyst и запишите точный выход.",
+              "costLabel": "Риск весов"
+            },
+            {
+              "num": 3,
+              "title": "Оценка реального веса Refined Necrotic",
+              "icon": "./assets/icons/divine.png",
+              "action": "Если Refined Necrotic падает заметно реже 1/12, остановите эксперимент.",
+              "costLabel": "Аудит"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Плюс при честных весах",
+              "text": "Выпал Refined Necrotic (~65% всего расчётного профита)."
+            },
+            {
+              "tone": "stop",
+              "label": "Стоп",
+              "text": "Не масштабировать без подтверждённой выборки и доказанных весов GGG."
+            }
+          ]
+        }
+      ],
+      "farmingSources": [
+        {
+          "icon": "./assets/icons/vaal-orb.png",
+          "en": "Vaal Orbs & target uniques",
+          "ru": "Vaal Orb и целевые уники",
+          "where": "Дроп на картах и трейд",
+          "advice": "Проверяйте актуальный спред между чистым уником и версией +1 сокет перед серией."
+        },
+        {
+          "icon": "./assets/icons/reaver-catalyst.png",
+          "en": "Refined Catalysts (Breach)",
+          "ru": "Refined Catalysts (Breach)",
+          "where": "Контент Breach и биржа валюты",
+          "advice": "Не вкладывайтесь в 3-к-1 перековку крупным банком, пока гипотеза о равных весах не подтверждена."
+        }
+      ]
+    }
+  ],
+  "idCheatsheet": {
+    "patchNote": "Актуальность: 1.0.1 Conquerors of Wraeclast (проверено по ModItem.lua, ModVeiled.lua, ModJewel.lua, Bases/*.lua и срезу poe.ninja 1.0.1).",
+    "corrections101": [
+      {
+        "slot": "Wand / Staff / Focus",
+        "title": "Кастерские +Level перенесены в ПРЕФИКСЫ и порезаны",
+        "detail": "Wand: макс +4 профильной стихии/физ/хаос (Prefix, ilvl 75) и +3 All Spell (Prefix, ilvl 60), НЕ +5. Staff: макс +5 профильной (Prefix, ilvl 78) и +4 All Spell (Prefix, ilvl 78), НЕ +7. Focus: макс +1 All Spell (Prefix, ilvl 33), НЕ +2 (доп. +1 Minion — только Desecrated Prefix ilvl 65)."
+      },
+      {
+        "slot": "Quiver",
+        "title": "На колчанах макс +1 Projectile Skills",
+        "detail": "Потолок в ModItem.lua — +1 Projectile Skills (Suffix, ilvl 5), а НЕ +2."
+      },
+      {
+        "slot": "Gloves",
+        "title": "На перчатках только +2 Melee Skills",
+        "detail": "Роллится только +2 Melee Skills (Suffix, ilvl 41). Мода +2 Projectile на перчатках в ModItem.lua нет."
+      },
+      {
+        "slot": "Belts",
+        "title": "Charm Slots убран из эксплиситов в имплисит",
+        "detail": "AdditionalCharm1/2 имеют weightVal = 0. Теперь Has (1-3) Charm Slot — это имплисит всех обычных поясов (FourBelt1–FourBelt11). Смотрите на 3 Charm Slots в шапке базы."
+      },
+      {
+        "slot": "Wand / Staff / Focus",
+        "title": "Кастерское оружие перешло на more Spell Damage",
+        "detail": "Вместо старого % increased Spell Damage в префиксе роллится more Spell Damage: Wand 52–57% (ilvl 80), Staff 88–99% (ilvl 80), Focus 20–21% (ilvl 55)."
+      },
+      {
+        "slot": "Jewels",
+        "title": "Базовый Crit Chance убран с самоцветов",
+        "detail": "В ModJewel.lua базовый Crit Chance вырезан (w=0) на всех самоцветах (в т.ч. Emerald). Остался только Crit Damage Bonus (12–18%, Suffix)."
+      }
+    ],
+    "evergreenSlots": [
+      {
+        "slot": "Greatsword / 2H Mace",
+        "slotEn": "2H Melee (Greatsword / 2H Mace / Quarterstaff)",
+        "icon": "./assets/icons/greatsword.png",
+        "levelCap": "+5 Melee (Suffix, ilvl 81; T2 +4 на ilvl 55)",
+        "flatRule": "Король — Flat Phys (T1 ilvl 75: 34-51..58-86), умножается на локальный % Phys + Hybrid % Phys. Один слабый Flat Ele на Phys-пушке — мусор.",
+        "hooks": [
+          {
+            "en": "(170-179)% increased Physical Damage",
+            "ru": "(170-179)% увеличение физ. урона (Prefix, ilvl 82)"
+          },
+          {
+            "en": "Hybrid (75-79)% Phys / Accuracy",
+            "ru": "Гибрид (75-79)% физ. урона / меткости (Prefix, ilvl 81)"
+          },
+          {
+            "en": "Adds 34-51 to 58-86 Physical Damage",
+            "ru": "Flat Phys 34-51..58-86 (Prefix, ilvl 75)"
+          },
+          {
+            "en": "+5 Melee (ilvl 81) / AS (26-28)% (ilvl 77)",
+            "ru": "+5 Melee (ilvl 81) / скорость атаки (26-28)% (ilvl 77)"
+          }
+        ],
+        "redFlags": "ilvl < 81 (нет +5 и T1 Hybrid) / < 82 (нет T1 %Phys); 1 сокет на белой базе; смешанные низкие элем-роллы без T1 Phys."
+      },
+      {
+        "slot": "Spear (1H)",
+        "slotEn": "Spear (1H)",
+        "icon": "./assets/icons/greatsword.png",
+        "levelCap": "+4 Melee ИЛИ +4 Projectile (Suffix, ilvl 81)",
+        "flatRule": "Ценится и Flat Phys (26-39..44-66, ilvl 75), и T1 Flat Ele (ilvl 81) под элем-билды.",
+        "hooks": [
+          {
+            "en": "(170-179)% increased Physical Damage",
+            "ru": "(170-179)% увеличение физ. урона (ilvl 82)"
+          },
+          {
+            "en": "+4 Melee or Projectile Skills",
+            "ru": "+4 к умениям ближнего боя или снарядов (ilvl 81)"
+          },
+          {
+            "en": "AS (26-28)% (ilvl 77) / Crit (57-66)% (ilvl 73)",
+            "ru": "Скорость атаки (26-28)% (ilvl 77) / Крит (57-66)% (ilvl 73)"
+          }
+        ],
+        "redFlags": "ilvl < 81, низкий базовый DPS, 1H база без T1 Phys/Ele + AS."
+      },
+      {
+        "slot": "Bow",
+        "slotEn": "Bow",
+        "icon": "./assets/icons/greatsword.png",
+        "levelCap": "+4 Projectile (Suffix, ilvl 81; T2 +3 на ilvl 55)",
+        "flatRule": "Flat Phys (ilvl 75) для Phys-луков, либо T1 Flat Ele (ilvl 81) для три-элем (Ice Shot / Lightning Arrow).",
+        "hooks": [
+          {
+            "en": "+(175-200)% Surpassing chance for additional Projectile",
+            "ru": "+(175-200)% шанс на дополнительный снаряд (Suffix, ilvl 82)"
+          },
+          {
+            "en": "+4 to Level of all Projectile Skills",
+            "ru": "+4 к умениям снарядов (Suffix, ilvl 81)"
+          },
+          {
+            "en": "(170-179)% increased Physical Damage",
+            "ru": "(170-179)% увеличение физ. урона (Prefix, ilvl 82)"
+          },
+          {
+            "en": "AS (17-19)% (ilvl 37) / Crit (ilvl 73)",
+            "ru": "Скорость атаки (17-19)% (ilvl 37) / Крит (ilvl 73)"
+          }
+        ],
+        "redFlags": "ilvl < 81–82 (нет +4 и доп. снаряда / T1 %Phys); нет ни высокого Phys, ни три-элем."
+      },
+      {
+        "slot": "Crossbow",
+        "slotEn": "Crossbow",
+        "icon": "./assets/icons/greatsword.png",
+        "levelCap": "+5 Projectile (Suffix, ilvl 81; T2 +4 на ilvl 55)",
+        "flatRule": "Flat Phys (34-51..58-86, ilvl 75) или T1 Flat Ele (ilvl 81) в связке с % Phys.",
+        "hooks": [
+          {
+            "en": "+5 to Level of all Projectile Skills",
+            "ru": "+5 к умениям снарядов (Suffix, ilvl 81)"
+          },
+          {
+            "en": "(170-179)% increased Physical Damage",
+            "ru": "(170-179)% увеличение физ. урона (Prefix, ilvl 82)"
+          },
+          {
+            "en": "AS (17-19)% (ilvl 37) / Crit (ilvl 73)",
+            "ru": "Скорость атаки (17-19)% (ilvl 37) / Крит (ilvl 73)"
+          }
+        ],
+        "redFlags": "ilvl < 81–82, низкие префиксы урона."
+      },
+      {
+        "slot": "Wand",
+        "slotEn": "Wand",
+        "icon": "./assets/icons/focus.png",
+        "levelCap": "+4 Ele/Phys/Chaos Spell (Prefix, ilvl 75); +3 All Spell (Prefix, ilvl 60)",
+        "flatRule": "Не ищите Flat Phys/Ele к атакам — кастерам нужен more Spell Damage и Gain as Extra.",
+        "hooks": [
+          {
+            "en": "(52-57)% more Spell Damage",
+            "ru": "(52-57)% больше урона от чар (Prefix, ilvl 80)"
+          },
+          {
+            "en": "Gain (28-30)% of Damage as Extra Elemental",
+            "ru": "Доп. стихийный урон (28-30)% (Prefix, ilvl 80)"
+          },
+          {
+            "en": "Cast Speed (28-30)% (ilvl 80) / Spell Crit (60-73)% (ilvl 76)",
+            "ru": "Скорость чар (28-30)% (80) / Крит чар (60-73)% (76)"
+          },
+          {
+            "en": "20% chance for +2 Spell Projectiles",
+            "ru": "20% шанс на +2 снаряда чар (Suffix, ilvl 78)"
+          }
+        ],
+        "redFlags": "ilvl < 75 (нет +4) / < 80 (нет T1 more Spell / Extra / Cast Speed); нет +Level и нет more Spell."
+      },
+      {
+        "slot": "Staff (Caster)",
+        "slotEn": "Staff (Caster)",
+        "icon": "./assets/icons/sceptre.png",
+        "levelCap": "+5 Ele/Phys/Chaos Spell (Prefix, ilvl 78); +4 All Spell (Prefix, ilvl 78)",
+        "flatRule": "Кастерский слот: оценивайте по +Level, more Spell Damage и Cast Speed.",
+        "hooks": [
+          {
+            "en": "(88-99)% more Spell Damage",
+            "ru": "(88-99)% больше урона от чар (Prefix, ilvl 80)"
+          },
+          {
+            "en": "Gain (55-60)% as Extra Elemental",
+            "ru": "Доп. стихийный урон (55-60)% (Prefix, ilvl 80)"
+          },
+          {
+            "en": "Cast Speed (43-48)% (ilvl 80) / Spell Crit (90-109)% (ilvl 76)",
+            "ru": "Скорость чар (43-48)% (80) / Крит чар (90-109)% (76)"
+          }
+        ],
+        "redFlags": "ilvl < 78–80; посох без +4/+5 и высокого more Spell проигрывает связке Wand + Focus."
+      },
+      {
+        "slot": "Sceptre",
+        "slotEn": "Sceptre",
+        "icon": "./assets/icons/sceptre.png",
+        "levelCap": "+4 Minion (Prefix, ilvl 78; +3 ilvl 55, +2 ilvl 25)",
+        "flatRule": "Оценивайте по % Spirit, +Minion и урону/скорости союзников.",
+        "hooks": [
+          {
+            "en": "(61-65)% increased Spirit",
+            "ru": "(61-65)% увеличение Духа (Prefix, ilvl 82)"
+          },
+          {
+            "en": "Hybrid Spirit (35-38)%",
+            "ru": "Гибрид Духа (35-38)% (Prefix, ilvl 70)"
+          },
+          {
+            "en": "Allies in your Presence deal (105-119)% increased Damage",
+            "ru": "Урон союзников в присутствии (105-119)% (Prefix, ilvl 82)"
+          },
+          {
+            "en": "Minions have (46-50)% increased maximum Life",
+            "ru": "Макс. здоровье приспешников (46-50)% (Suffix, ilvl 80)"
+          }
+        ],
+        "redFlags": "Эндгейм-скипетр без % Spirit и +3/+4 Minion (исключение: базы ilvl ≤ 35 под Sanguar Resin)."
+      },
+      {
+        "slot": "Focus",
+        "slotEn": "Focus",
+        "icon": "./assets/icons/focus.png",
+        "levelCap": "+1 All Spell (Prefix, ilvl 33); Desecrated +1 Minion (Prefix, ilvl 65)",
+        "flatRule": "Оценивайте по +1 Spell, more Spell Damage, ES и Cast Speed.",
+        "hooks": [
+          {
+            "en": "(20-21)% more Spell Damage",
+            "ru": "(20-21)% больше урона от чар (Prefix, ilvl 55)"
+          },
+          {
+            "en": "Flat ES (81-90) (ilvl 70) / % ES (92-100)% (ilvl 65)",
+            "ru": "Flat ES (81-90) (70) / % ES (92-100)% (65)"
+          },
+          {
+            "en": "Cast Speed (25-27)% (ilvl 70) / Spell Crit (54-59)% (ilvl 59)",
+            "ru": "Скорость чар (25-27)% (70) / Крит чар (54-59)% (59)"
+          }
+        ],
+        "redFlags": "Низкий ES + нет +1 Spell / more Spell / Cast Speed (исключение: ilvl ≤ 35 под Sanguar Thread)."
+      },
+      {
+        "slot": "Quiver",
+        "slotEn": "Quiver",
+        "icon": "./assets/icons/greatsword.png",
+        "levelCap": "+1 Projectile (Suffix, ilvl 5)",
+        "flatRule": "Flat Phys (ilvl 75) и Flat Ele (до T8 ilvl 65) — сильный парный префикс к главному Damage with Bow Skills.",
+        "hooks": [
+          {
+            "en": "Damage with Bow Skills (41-45)%",
+            "ru": "Урон умениями луков (41-45)% (Prefix, ilvl 81)"
+          },
+          {
+            "en": "Projectile Speed (36-40)%",
+            "ru": "Скорость снарядов (36-40)% (Prefix, ilvl 82)"
+          },
+          {
+            "en": "+1 Projectile (ilvl 5) / AS (14-16)% (ilvl 60)",
+            "ru": "+1 снаряд (5) / Скорость атаки (14-16)% (60)"
+          }
+        ],
+        "redFlags": "Нет Bow Dmg + нет T1–T2 Flat Dmg + нет AS/+1 Proj; проходные колчаны к 20-му дню неликвидны."
+      },
+      {
+        "slot": "Gloves",
+        "slotEn": "Gloves",
+        "icon": "./assets/icons/massive-mitts.png",
+        "levelCap": "+2 Melee (Suffix, ilvl 41)",
+        "flatRule": "Главный атакующий префикс: Flat Phys (12-19..22-32, ilvl 75) — самый универсальный под мету; Flat Ele ценится в паре 2×Flat или с Life/Rarity.",
+        "hooks": [
+          {
+            "en": "Flat Phys / Ele to Attacks (T1 ilvl 75)",
+            "ru": "Flat Phys / Ele к атакам (T1, Prefix, ilvl 75)"
+          },
+          {
+            "en": "AS (14-16)% (ilvl 60) / Crit (30-34)% (ilvl 58)",
+            "ru": "Скорость атаки (14-16)% (60) / Крит (30-34)% (58)"
+          },
+          {
+            "en": "Rarity (15-18)% (ilvl 40) / Chaos Res (24-27)% (ilvl 81)",
+            "ru": "Редкость (15-18)% (40) / Сопр. хаосу (24-27)% (81)"
+          }
+        ],
+        "redFlags": "1S база на эндгейм-крафт; отсутствие Life/ES и атакующих модов."
+      },
+      {
+        "slot": "Boots",
+        "slotEn": "Boots",
+        "icon": "./assets/icons/sandsworn-sandals.png",
+        "levelCap": "Нет",
+        "flatRule": "Атакующего Flat урона нет: главный стат — строго 35% Movement Speed (ilvl 82).",
+        "hooks": [
+          {
+            "en": "35% increased Movement Speed (T2 30% on ilvl 65)",
+            "ru": "35% скорости передвижения (ilvl 82; T2 30% на ilvl 65)"
+          },
+          {
+            "en": "Life (140-159) (ilvl 60) / Flat & % ES (ilvl 54/65)",
+            "ru": "Здоровье (140-159) (60) / Flat и % ES (54/65)"
+          },
+          {
+            "en": "Chaos Res (24-27)% (ilvl 81) / Ele Res (41-45)% (ilvl 82)",
+            "ru": "Сопр. хаосу (24-27)% (81) / Стихии (41-45)% (82)"
+          }
+        ],
+        "redFlags": "Нет MS или MS < 30% — мгновенный мусор (даже с 3×T1 резистами); ilvl < 82 не ловит 35% MS."
+      },
+      {
+        "slot": "Helmets & Body Armour",
+        "slotEn": "Helmet & Body Armour",
+        "icon": "./assets/icons/es-helmet.png",
+        "levelCap": "Helmet: +2 Minion (Suffix, ilvl 41); Body Armour: нет",
+        "flatRule": "Защитные слоты: на тушке главный дорогой стат — T1 Spirit 57–61 (ilvl 78), на шлеме — двойной Rarity или высокий ES + +2 Minions.",
+        "hooks": [
+          {
+            "en": "Body: T1 Spirit (57-61) (ilvl 78) / Life (225-250) (ilvl 80)",
+            "ru": "Тушка: T1 Дух (57-61) (78) / Здоровье (225-250) (80)"
+          },
+          {
+            "en": "Helmet: Double Rarity (P 16-19% + S 15-18%)",
+            "ru": "Шлем: двойной Rarity (префикс 16-19% + суффикс 15-18%)"
+          },
+          {
+            "en": "Helmet: Flat ES (61-73) + % ES (92-100)% + Hybrid ES",
+            "ru": "Шлем: Flat ES (61-73) + % ES (92-100)% + гибридный ES"
+          }
+        ],
+        "redFlags": "1S шлемы к 20-му дню; низкая база защиты без T1 Spirit, Life/ES, двойного Rarity или +2 Minion."
+      },
+      {
+        "slot": "Rings",
+        "slotEn": "Ring",
+        "icon": "./assets/icons/prismatic-ring.png",
+        "levelCap": "Нет",
+        "flatRule": "Flat Phys (12-19..22-32, ilvl 75) — самый универсальный и дорогой атакующий префикс; Flat Ele ценится в паре 2×Flat или Flat + Life/Rarity.",
+        "hooks": [
+          {
+            "en": "Double Rarity (Prefix 16-19% + Suffix 15-18%)",
+            "ru": "Двойной Rarity (префикс 16-19% + суффикс 15-18%)"
+          },
+          {
+            "en": "Flat Phys / Ele to Attacks (T1 ilvl 75)",
+            "ru": "Flat Phys / Ele к атакам (T1, Prefix, ilvl 75)"
+          },
+          {
+            "en": "All Res (15-16)% (ilvl 68) / Ele Res (41-45)% (ilvl 82)",
+            "ru": "Все сопр. (15-16)% (68) / Стихии (41-45)% (82)"
+          },
+          {
+            "en": "Life (120-139) (ilvl 54) / Cast Speed (19-20)% (ilvl 60)",
+            "ru": "Здоровье (120-139) (54) / Скорость чар (19-20)% (60)"
+          }
+        ],
+        "redFlags": "Кольцо без Life/Mana/ES, без двойного Rarity и без T1–T2 Flat Dmg / высоких резистов."
+      },
+      {
+        "slot": "Amulets",
+        "slotEn": "Amulet",
+        "icon": "./assets/icons/solar-amulet.png",
+        "levelCap": "+3 Melee/Minion/Proj/Spell/Trap (Suffix, ilvl 75); Desecrated +1 All (Suffix, ilvl 65)",
+        "flatRule": "В ModItem.lua НЕТ плоского урона к атакам на амулетах (Adds ... Damage to Attacks не роллится).",
+        "hooks": [
+          {
+            "en": "T1 Spirit (47-50) (Prefix, ilvl 54)",
+            "ru": "T1 Дух (47-50) (Prefix, ilvl 54)"
+          },
+          {
+            "en": "+3 Skills (ilvl 75; Melee/Spell/Minion upgrade to +4 via Breach)",
+            "ru": "+3 к умениям (ilvl 75; Melee/Spell/Minion апаются до +4)"
+          },
+          {
+            "en": "Double Rarity (P 16-19% + S 15-18%)",
+            "ru": "Двойной Rarity (префикс 16-19% + суффикс 15-18%)"
+          },
+          {
+            "en": "Max ES (80-89) (ilvl 80) / All Attr (23-24) (ilvl 82)",
+            "ru": "Макс. ES (80-89) (80) / Все атрибуты (23-24) (82)"
+          }
+        ],
+        "redFlags": "ilvl < 75 (нет +3 Skills); амулет без +2/+3, Spirit, двойного Rarity и T1 ES/Life."
+      },
+      {
+        "slot": "Belts",
+        "slotEn": "Belt",
+        "icon": "./assets/icons/headhunter.png",
+        "levelCap": "Нет",
+        "flatRule": "Смотрите сразу в имплисит: Has 3 Charm Slots (Bases/belt.lua, ролл 1–3).",
+        "hooks": [
+          {
+            "en": "Implicit: Has 3 Charm Slots",
+            "ru": "Имплисит: Has 3 Charm Slots (ролл 1–3)"
+          },
+          {
+            "en": "Life (160-179) (ilvl 65) / Charm Duration (28-33)% (ilvl 75)",
+            "ru": "Здоровье (160-179) (65) / Длительность чармов (28-33)% (75)"
+          },
+          {
+            "en": "Str (34-36) (ilvl 81) / Chaos Res (24-27)% (ilvl 81)",
+            "ru": "Сила (34-36) (81) / Сопр. хаосу (24-27)% (81)"
+          }
+        ],
+        "redFlags": "1–2 Charm Slots на имплисите; простые пояса 1–5 Div (завалены дропом, конкуренция с Headhunter)."
+      },
+      {
+        "slot": "Jewels",
+        "slotEn": "Jewels (Sapphire / Emerald / Ruby)",
+        "icon": "./assets/icons/sapphire.png",
+        "levelCap": "Нет",
+        "flatRule": "Базовый Crit Chance вырезан (w=0) в ModJewel.lua — ценится только Crit Damage Bonus (12–18%).",
+        "hooks": [
+          {
+            "en": "Sapphire: (17-18)% increased maximum Energy Shield",
+            "ru": "Sapphire: топ-ролл (17-18)% увеличения макс. ES"
+          },
+          {
+            "en": "Sapphire: Spell/Ele Dmg (8-12)% / Mana on Kill (1-2)% / Cast Speed (2-4)%",
+            "ru": "Sapphire: урон чар/стихий (8-12)%, мана за убийство (1-2)%, скорость чар (2-4)%"
+          },
+          {
+            "en": "Emerald: Dmg vs Rare/Unique (12-18)% / Quiver Effect (4-6)% / AS (2-4)%",
+            "ru": "Emerald: урон по редким/уникам (12-18)%, эффект колчана (4-6)%, AS (2-4)%"
+          },
+          {
+            "en": "Ruby: Attack/Melee/Ele Dmg (8-12)% / Armour (12-18)% / Life Regen (6-9)%",
+            "ru": "Ruby: урон атак/ближнего боя (8-12)%, броня (12-18)%, реген (6-9)%"
+          }
+        ],
+        "redFlags": "Не тратьте время на поиск Crit Chance на джевелах — мод вырезан в 1.0."
+      }
+    ],
+    "leagueMeta": {
+      "league": "Conquerors of Wraeclast (1.0.1)",
+      "topBuilds": [
+        {
+          "name": "Master-at-Arms (Duelist) — ~21–23%",
+          "demand": "Cyclone (+28% в 1.0.1) и Worldcutter (+15%): огромный спрос на 2H Greatswords и Phys/Life/Armour."
+        },
+        {
+          "name": "Acolyte of Chayula (Monk/Shadow) — ~10–12%",
+          "demand": "Phys/Chaos-гибриды, Chaos/Temporalis/Autobomber."
+        },
+        {
+          "name": "Infiltrator / Assassin (Shadow)",
+          "demand": "Trap/Mine, Impale/Lightning Traps, Poison."
+        },
+        {
+          "name": "Titan (Warrior)",
+          "demand": "Earthshatter / Sunder / Giant's Blood → 2H Maces (Giant Maul, Massive Greathammer, Tawhoan Greatclub) и Armour/Life."
+        },
+        {
+          "name": "Infernalist / Lich (Witch)",
+          "demand": "Arc/Comet манастакеры + миньоны → ES-базы, Mnemonic Ring, Solar Amulet, Rattling Sceptre, Focus."
+        },
+        {
+          "name": "Deadeye (Ranger) / Ritualist / Tactician",
+          "demand": "Ice Shot, Gas Arrow, Crossbows, high-XP пушеры."
+        }
+      ],
+      "hotBases": [
+        {
+          "icon": "./assets/icons/greatsword.png",
+          "base": "Greatswords 2S/3S ilvl 82+",
+          "why": "Флагман 1.0.1 под Master-at-Arms; чистые базы и заготовки с T1 Phys улетают крафтерам."
+        },
+        {
+          "icon": "./assets/icons/massive-mitts.png",
+          "base": "Massive Mitts 2S (ilvl 80–82+)",
+          "why": "№1 конвейер перчаток (Horror + Dextral Necromancy + Preserved Rib); также Vaal/Titan Mitts."
+        },
+        {
+          "icon": "./assets/icons/sandsworn-sandals.png",
+          "base": "Sandsworn Sandals & Fortress Sabatons 2S (ilvl 82+)",
+          "why": "Главные базы сапог под 35% MS + ES/Life и бюджетный Immune to Chill через Bloodvial of Eldra."
+        },
+        {
+          "icon": "./assets/icons/solar-amulet.png",
+          "base": "Solar Amulet ilvl 75+",
+          "why": "Топовая база под крафт Fractured T1 Spirit + +3 → +4 Melee/Spell/Minion через Breach + Catalyst."
+        },
+        {
+          "icon": "./assets/icons/focus.png",
+          "base": "Focus & Rattling Sceptre ilvl ≤ 35",
+          "why": "Уникальная ниша 1.0.1: Sanguar Thread и Sanguar Resin (max ilvl 35) → Reforge +1 тир + Fractured."
+        },
+        {
+          "icon": "./assets/icons/prismatic-ring.png",
+          "base": "Gold / Mnemonic / Prismatic Rings",
+          "why": "50%+ Rarity, манастакеры (MoM), 6-модовые кольца через Sovereign Alloy."
+        },
+        {
+          "icon": "./assets/icons/sapphire.png",
+          "base": "Sapphire (17–18% ES) & Emerald",
+          "why": "Самый ликвидный пул самоцветов 1.0.1 (также Ruby под Armour/Melee)."
+        },
+        {
+          "icon": "./assets/icons/massive-greathammer.png",
+          "base": "2H Maces (Giant Maul, ilvl 82)",
+          "why": "Спрос от Titan (Earthshatter / Sunder / Giant's Blood)."
+        }
+      ],
+      "skipList": [
+        "Простые пояса и проходной редкий шмот за 1–5 Div — рынок перенасыщен дропом, маржа около нуля.",
+        "Узкий крит-шмот — после зачистки дерева в 1.0 крит-билды составляют ~15% ладдера и медленно продаются.",
+        "1S шлемы, проходные колчаны и Bloodmark на шлемы — полностью проигрывают 2S-базам.",
+        "Ботинки без 30–35% MS или ilvl < 82, пушки ilvl < 81, амулеты ilvl < 75.",
+        "Чистые 2S базы ботинок для крафта префиксов с нуля (0 Desecrated-префиксов, брать только готовые префиксы или продавать базу).",
+        "Ловушки на самоцветах: не ищите базовый Crit Chance (вырезан в 1.0).",
+        "Чёрный список уников для Vaal-флипа (+1 сокет): The Vertex, Constricting Command, Windscream, Blood Price, Blueflame Bracers, The Flame of Hope."
+      ]
+    }
+  }
+}

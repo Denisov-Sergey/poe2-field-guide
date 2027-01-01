@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "data/dossiers.schema.json",
+  "title": "PoE 2 Field Guide Dossiers Catalog v2",
+  "description": "JSON Schema for assembled data/dossiers.json, per-shard data/dossiers/<shard>.json files, and data/id-cheatsheet.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "categories",
+    "budgetTiers",
+    "statuses",
+    "dossiers",
+    "idCheatsheet"
+  ],
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/LabeledId"
+      }
+    },
+    "budgetTiers": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/LabeledId"
+      }
+    },
+    "statuses": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/LabeledId"
+      }
+    },
+    "dossiers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Dossier"
+      }
+    },
+    "idCheatsheet": {
+      "$ref": "#/$defs/IdCheatsheet"
+    }
+  },
+  "$defs": {
+    "Meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "league",
+        "patch",
+        "snapshotDate",
+        "dossierCount",
+        "pathCount",
+        "sources"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "2.0"
+        },
+        "league": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshotDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dossierCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pathCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "LabeledId": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "Shard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shard", "dossiers"],
+      "properties": {
+        "shard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dossiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Dossier"
+          }
+        }
+      }
+    },
+    "IconPath": {
+      "type": "string",
+      "pattern": "^\\./assets/icons/[a-z0-9][a-z0-9._-]*\\.png$",
+      "not": {
+        "enum": [
+          "./assets/icons/auric-gold.png",
+          "./assets/icons/omen-of-sinistral-exaltation.png",
+          "./assets/icons/omen-of-the-liege.png"
+        ]
+      }
+    },
+    "BaseCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "value", "note"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "RecycleCallout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "text", "icons"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 },
+        "icons": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/IconPath" }
+        }
+      }
+    },
+    "BasesBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cards", "recycleCallout"],
+      "properties": {
+        "cards": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/BaseCard" }
+        },
+        "recycleCallout": {
+          "oneOf": [
+            { "$ref": "#/$defs/RecycleCallout" },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "SubTab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "icon", "summary"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "label": { "type": "string", "minLength": 1 },
+        "icon": { "$ref": "#/$defs/IconPath" },
+        "summary": { "type": "string", "minLength": 1 }
+      }
+    },
+    "ModRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subTab", "slot", "tier", "en", "ru", "who", "ilvl"],
+      "properties": {
+        "subTab": { "type": ["string", "null"] },
+        "slot": {
+          "type": "string",
+          "enum": ["prefix", "suffix", "implicit", "corrupted"]
+        },
+        "tier": {
+          "type": "string",
+          "enum": ["S", "A", "B", "trap"]
+        },
+        "en": { "type": "string", "minLength": 1 },
+        "ru": { "type": "string", "minLength": 1 },
+        "who": { "type": "string", "minLength": 1 },
+        "ilvl": { "type": ["string", "null"] }
+      }
+    },
+    "TrapRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "ru", "reason"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "ru": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "TooltipMod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "ru", "kind"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "ru": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["implicit", "fractured", "explicit", "crafted", "corrupted"]
+        }
+      }
+    },
+    "Tooltip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["subTab", "rarity", "name", "base", "badge", "priceHint", "mods"],
+      "properties": {
+        "subTab": { "type": ["string", "null"] },
+        "rarity": {
+          "type": "string",
+          "enum": ["magic", "rare", "unique"]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "base": { "type": "string", "minLength": 1 },
+        "badge": { "type": "string", "minLength": 1 },
+        "priceHint": { "type": "string", "minLength": 1 },
+        "mods": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/TooltipMod" }
+        }
+      }
+    },
+    "CraftPathMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "value"],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CraftPathStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["num", "title", "icon", "action", "costLabel"],
+      "properties": {
+        "num": { "type": "integer", "minimum": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "icon": { "$ref": "#/$defs/IconPath" },
+        "action": { "type": "string", "minLength": 1 },
+        "costLabel": { "type": "string" }
+      }
+    },
+    "CraftPathOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tone", "label", "text"],
+      "properties": {
+        "tone": {
+          "type": "string",
+          "enum": ["good", "mid", "stop"]
+        },
+        "label": { "type": "string", "minLength": 1 },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    },
+    "CraftPath": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "budgetLabel",
+        "status",
+        "summary",
+        "metrics",
+        "steps",
+        "outcomes"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "budgetLabel": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["active", "caution", "hypothesis"]
+        },
+        "summary": { "type": "string", "minLength": 1 },
+        "metrics": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CraftPathMetric" }
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/CraftPathStep" }
+        },
+        "outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/CraftPathOutcome" }
+        }
+      }
+    },
+    "FarmingSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["icon", "en", "ru", "where", "advice"],
+      "properties": {
+        "icon": { "$ref": "#/$defs/IconPath" },
+        "en": { "type": "string", "minLength": 1 },
+        "ru": { "type": "string", "minLength": 1 },
+        "where": { "type": "string", "minLength": 1 },
+        "advice": { "type": "string", "minLength": 1 }
+      }
+    },
+    "Dossier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "legacyIds",
+        "title",
+        "titleEn",
+        "category",
+        "budgetTier",
+        "budgetLabel",
+        "status",
+        "icon",
+        "summary",
+        "searchTags",
+        "sources",
+        "evLink",
+        "evergreenNote",
+        "leaguePriceNote",
+        "bases",
+        "mods",
+        "traps",
+        "tooltips",
+        "paths",
+        "farmingSources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{2,48}$"
+        },
+        "legacyIds": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "titleEn": { "type": "string", "minLength": 1 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "jewels",
+            "gloves",
+            "boots",
+            "rings",
+            "amulets",
+            "weapons",
+            "offhand-sceptres",
+            "atlas-other"
+          ]
+        },
+        "budgetTier": {
+          "type": "string",
+          "enum": ["low", "mid", "high"]
+        },
+        "budgetLabel": { "type": "string", "minLength": 1 },
+        "status": {
+          "type": "string",
+          "enum": ["active", "caution", "hypothesis"]
+        },
+        "icon": { "$ref": "#/$defs/IconPath" },
+        "summary": { "type": "string", "minLength": 1 },
+        "searchTags": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "evLink": { "type": ["string", "null"] },
+        "evergreenNote": { "type": "string", "minLength": 1 },
+        "leaguePriceNote": { "type": "string", "minLength": 1 },
+        "bases": { "$ref": "#/$defs/BasesBlock" },
+        "subTabs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/SubTab" }
+        },
+        "mods": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/ModRow" }
+        },
+        "traps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/TrapRow" }
+        },
+        "tooltips": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Tooltip" }
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/CraftPath" }
+        },
+        "farmingSources": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/FarmingSource" }
+        }
+      }
+    },
+    "Correction101": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "title", "detail"],
+      "properties": {
+        "slot": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    },
+    "EvergreenHook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "ru"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "ru": { "type": "string", "minLength": 1 }
+      }
+    },
+    "EvergreenSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slot", "slotEn", "icon", "levelCap", "flatRule", "hooks", "redFlags"],
+      "properties": {
+        "slot": { "type": "string", "minLength": 1 },
+        "slotEn": { "type": "string", "minLength": 1 },
+        "icon": { "$ref": "#/$defs/IconPath" },
+        "levelCap": { "type": "string", "minLength": 1 },
+        "flatRule": { "type": "string", "minLength": 1 },
+        "hooks": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvergreenHook" }
+        },
+        "redFlags": { "type": "string", "minLength": 1 }
+      }
+    },
+    "TopBuild": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "demand"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "demand": { "type": "string", "minLength": 1 }
+      }
+    },
+    "HotBase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["icon", "base", "why"],
+      "properties": {
+        "icon": { "$ref": "#/$defs/IconPath" },
+        "base": { "type": "string", "minLength": 1 },
+        "why": { "type": "string", "minLength": 1 }
+      }
+    },
+    "LeagueMeta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["league", "topBuilds", "hotBases", "skipList"],
+      "properties": {
+        "league": { "type": "string", "minLength": 1 },
+        "topBuilds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/TopBuild" }
+        },
+        "hotBases": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/HotBase" }
+        },
+        "skipList": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "IdCheatsheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["patchNote", "corrections101", "evergreenSlots", "leagueMeta"],
+      "properties": {
+        "patchNote": { "type": "string", "minLength": 1 },
+        "corrections101": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/Correction101" }
+        },
+        "evergreenSlots": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/EvergreenSlot" }
+        },
+        "leagueMeta": { "$ref": "#/$defs/LeagueMeta" }
+      }
+    }
+  }
+}
