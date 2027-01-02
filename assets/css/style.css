@@ -38,6 +38,7 @@
   /* Dark PoE 2 inventory slots & header */
   --header-bg: #1a130e;
   --header-text: #efe2cb;
+  --header-h: 62px;
   --slot-bg: radial-gradient(circle at 35% 28%, #2d231c 0%, #16110e 70%, #0b0806 100%);
   --slot-border: #765836;
 
@@ -110,6 +111,8 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 900;
+  width: 100%;
+  max-width: 100vw;
   background: linear-gradient(180deg, #211812 0%, #16100c 100%);
   border-bottom: 2px solid #8a6432;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.42);
@@ -290,7 +293,7 @@ a:hover {
   border-radius: 12px;
   box-shadow: var(--shadow-folio), inset 0 0 0 4px rgba(255, 248, 232, 0.35), inset 0 0 0 5px rgba(105, 74, 46, 0.32);
   padding: 28px 34px 36px;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .parchment-page::before {
@@ -829,12 +832,24 @@ a:hover {
   color: var(--ink-muted);
 }
 
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .tab-panel {
   display: none;
 }
 
 .tab-panel.is-active {
   display: block;
+  animation: fadeSlideIn 160ms ease;
 }
 
 /* ==========================================================================
@@ -1331,9 +1346,19 @@ a:hover {
    ========================================================================== */
 .table-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1.5px solid var(--border-ink);
   border-radius: 9px;
-  background: var(--parchment-card-strong);
+  background-color: #fcf6e9;
+  background-image:
+    linear-gradient(to right, #fcf6e9, #fcf6e9),
+    linear-gradient(to right, #fcf6e9, #fcf6e9),
+    radial-gradient(farthest-side at 0 50%, rgba(35, 23, 15, 0.24), rgba(35, 23, 15, 0)),
+    radial-gradient(farthest-side at 100% 50%, rgba(35, 23, 15, 0.24), rgba(35, 23, 15, 0));
+  background-position: left center, right center, left center, right center;
+  background-repeat: no-repeat;
+  background-size: 20px 100%, 20px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
 }
 
 .data-table {
@@ -1572,6 +1597,147 @@ a:hover {
 }
 
 /* ==========================================================================
+   Unified Copy Toast & Undo Action
+   ========================================================================== */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 1150;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #251b14 0%, #17110d 100%);
+  color: #f6ead6;
+  border: 1.5px solid var(--brass-bright);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.copy-toast.is-visible,
+.copy-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+
+.copy-toast .toast-undo-btn {
+  appearance: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #d4a34f;
+  background: rgba(212, 163, 79, 0.18);
+  color: #f8dfa6;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.copy-toast .toast-undo-btn:hover,
+.copy-toast .toast-undo-btn:focus-visible {
+  background: #d4a34f;
+  border-color: #f2cf84;
+  color: #1b130d;
+}
+
+/* ==========================================================================
+   Universal Interactive Help-Tip (?) & Floating Popover
+   ========================================================================== */
+button.help-tip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0;
+  margin-left: 4px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 95, 18, 0.55);
+  background: rgba(163, 116, 50, 0.15);
+  color: #6e450c;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+
+button.help-tip:hover,
+button.help-tip:focus-visible,
+button.help-tip[aria-expanded="true"] {
+  background: #241a12;
+  border-color: var(--brass-bright);
+  color: #fff4df;
+}
+
+button.help-tip:active {
+  transform: scale(0.94);
+}
+
+button.help-tip.help-tip--dark {
+  background: rgba(212, 163, 79, 0.16);
+  border-color: rgba(212, 163, 79, 0.58);
+  color: #f3d28b;
+}
+
+button.help-tip.help-tip--dark:hover,
+button.help-tip.help-tip--dark:focus-visible,
+button.help-tip.help-tip--dark[aria-expanded="true"] {
+  background: #d4a34f;
+  border-color: #f6e0a8;
+  color: #1a120c;
+}
+
+#site-help-popover.help-popover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+  max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #241a13 0%, #16100c 100%);
+  border: 1.5px solid #d4a34f;
+  color: #f6ead6;
+  font-size: 12.8px;
+  font-weight: 500;
+  line-height: 1.48;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+}
+
+#site-help-popover.help-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
    Responsive Breakpoints (1024px, 768px, 520px — tested at 390px)
    ========================================================================== */
 @media (max-width: 1024px) {
@@ -1592,23 +1758,71 @@ a:hover {
   }
 }
 
+@keyframes navDrawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (max-width: 820px) {
+  .site-header {
+    width: 100%;
+    max-width: 100vw;
+  }
   .header-inner {
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .brand-link {
+    min-width: 0;
+  }
+  .header-controls {
+    order: 2;
+    margin-left: auto;
   }
   .nav-toggle {
     display: inline-flex;
+    order: 3;
+    flex-shrink: 0;
   }
   .main-nav {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
     flex-direction: column;
     align-items: stretch;
-    padding-top: 10px;
+    gap: 4px;
+    padding: 10px 14px 14px;
+    background: linear-gradient(180deg, #1e1610 0%, #140f0b 100%);
     border-top: 1px solid rgba(212, 163, 79, 0.25);
+    border-bottom: 2px solid #8a6432;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.56);
+    max-height: calc(100vh - var(--header-h, 62px));
+    overflow-y: auto;
+    z-index: 905;
   }
   .main-nav.is-open {
     display: flex;
+    animation: navDrawerSlideIn 150ms ease;
+  }
+  .main-nav .nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 10px 12px;
+    white-space: normal;
   }
   .league-select-wrap {
     display: none;
@@ -1675,5 +1889,19 @@ a:hover {
   }
   .unique-price {
     text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

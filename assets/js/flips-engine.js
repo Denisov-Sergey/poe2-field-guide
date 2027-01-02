@@ -59,6 +59,23 @@ export function getRuSubtitle(name, nameRu) {
 }
 
 /**
+ * Turn raw single-token PascalCase/camelCase IDs (e.g. "ConquerorsReforgeMaraketh")
+ * into readable space-separated words ("Conquerors Reforge Maraketh").
+ * Normal names with spaces, punctuation, or single words are returned unchanged.
+ */
+export function humanizeItemName(name) {
+  const raw = String(name ?? "").trim();
+  if (!raw) return "";
+  if (/^[A-Za-z][A-Za-z0-9]+$/.test(raw) && /[a-z0-9][A-Z]/.test(raw)) {
+    return raw
+      .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+      .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+      .trim();
+  }
+  return raw;
+}
+
+/**
  * Filter cross-currency flips by route, category, liquidity tier, gold intensity, and search query.
  */
 export function filterFlips(flips, options = {}) {
@@ -269,6 +286,7 @@ export function formatRelativeAge(hourIsoUtc, nowMs = Date.now()) {
 /**
  * Allow only safe local icon paths (./assets/icons/... without ..)
  * or trusted HTTPS CDNs (web.poecdn.com, cdn.poe2scout.com).
+ * Normalizes accidental double slashes after the origin (e.g. https://web.poecdn.com//gen/...).
  */
 export function safeIconUrl(url) {
   if (typeof url !== "string") return FALLBACK_ICON_URL;
@@ -282,8 +300,9 @@ export function safeIconUrl(url) {
     return trimmed;
   }
 
+  const normalized = trimmed.replace(/^(https?:\/\/[^/]+)\/\/+/, "$1/");
   try {
-    const parsed = new URL(trimmed);
+    const parsed = new URL(normalized);
     if (
       parsed.protocol === "https:" &&
       (parsed.hostname === "web.poecdn.com" || parsed.hostname === "cdn.poe2scout.com")

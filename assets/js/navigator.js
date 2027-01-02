@@ -77,10 +77,10 @@ function pluralRu(n, one, few, many) {
 function showToast(text) {
   if (!dom.toast) return;
   dom.toast.textContent = text;
-  dom.toast.classList.add("show");
+  dom.toast.classList.add("is-visible");
   if (toastTimer) window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
-    dom.toast.classList.remove("show");
+    dom.toast.classList.remove("is-visible");
   }, 1900);
 }
 

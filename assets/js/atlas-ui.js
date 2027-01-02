@@ -750,6 +750,15 @@ function renderBuildsBar() {
     const pillsFrag = document.createDocumentFragment();
     pillsFrag.appendChild(el("span", "atlas-bar-label", "Этап прокачки:"));
 
+    const stageHelpBtn = el("button", "help-tip", "?");
+    stageHelpBtn.type = "button";
+    stageHelpBtn.setAttribute("aria-label", "Справка: Этап прокачки");
+    stageHelpBtn.setAttribute(
+      "data-tip",
+      "1-я очередь (зелёный) — бери в первую очередь, 2-я очередь (янтарный) — разгон, Докачка (голубой) — закрытие дерева до 100%."
+    );
+    pillsFrag.appendChild(stageHelpBtn);
+
     const nodesMap = getCurrentNodesMap();
     for (let i = 0; i < stages.length; i++) {
       const stage = stages[i];
@@ -1631,7 +1640,10 @@ function renderMultiChoiceStrip() {
       renderBuildOutline();
       document
         .getElementById("atlas-canvas-wrap")
-        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        ?.scrollIntoView({
+          behavior: prefersReducedMotion() ? "auto" : "smooth",
+          block: "nearest"
+        });
     });
 
     frag.appendChild(card);

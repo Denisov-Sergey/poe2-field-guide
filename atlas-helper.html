@@ -77,6 +77,12 @@
           <div class="atlas-builds-row">
             <div class="atlas-builds-group">
               <span class="atlas-bar-label">Готовые сборки:</span>
+              <button
+                type="button"
+                class="help-tip"
+                aria-label="Справка: Готовые сборки"
+                data-tip="В PoE 2 1.0 дерево качается на 100%. Сборки отличаются порядком этапов и настройкой мульти-нод [1]/[2]/[3] под тип фарма и сложность билда."
+              >?</button>
               <div id="atlas-builds-list" class="atlas-builds-list"></div>
             </div>
             <div id="atlas-stepper-controls" class="atlas-stepper-controls is-hidden">
@@ -127,6 +133,12 @@
                   <button type="button" id="zoom-fit-btn" class="atlas-btn atlas-btn-sm" title="Вписать дерево целиком">По размеру</button>
                 </div>
                 <button type="button" id="tree-reset-btn" class="atlas-btn atlas-btn-sm atlas-btn-danger" title="Сбросить все очки этого дерева">Сбросить дерево</button>
+                <button
+                  type="button"
+                  class="help-tip help-tip--dark"
+                  aria-label="Справка: Сброс дерева"
+                  data-tip="Сбрасывает вложенные очки, выборы мульти-нод и закрывает активную сборку только для текущего дерева."
+                >?</button>
               </div>
             </div>
 
@@ -151,7 +163,7 @@
         <section id="atlas-multichoice-section" class="atlas-multichoice-section" aria-label="Шпаргалка мульти-нод дерева">
           <div class="atlas-section-head">
             <div>
-              <h2>Мульти-ноды этого дерева</h2>
+              <h2>Мульти-ноды этого дерева <button type="button" class="help-tip" aria-label="Справка: Мульти-ноды" data-tip="В одной мульти-ноде можно переключать варианты [1]/[2]/[3] в любой момент без перекачки дерева.">?</button></h2>
               <p class="atlas-section-sub">Нажмите на любую карточку, чтобы мгновенно центрировать дерево на узле и переключить вариант.</p>
             </div>
             <span id="multichoice-count-badge" class="badge badge-gold num">0 узлов</span>

@@ -212,10 +212,27 @@ html {
   border-color: var(--crimson);
 }
 
-.atlas-btn.is-active {
-  background: #23170f;
-  border-color: #b78538;
-  color: #f6e4c1;
+.atlas-btn.is-active,
+.atlas-btn.is-active:hover:not(:disabled),
+.atlas-btn.is-active:focus-visible,
+.atlas-btn.is-active:active {
+  background: linear-gradient(180deg, #2c2016 0%, #241a12 100%);
+  border-color: #d4a347;
+  color: #fff4df;
+  box-shadow: 0 2px 10px rgba(20, 13, 8, 0.34), inset 0 1px 0 rgba(255, 226, 165, 0.14);
+}
+
+.atlas-build-btn.is-active,
+.atlas-build-btn.is-active:hover:not(:disabled),
+.atlas-build-btn.is-active:focus-visible,
+.atlas-build-btn.is-active:active {
+  background: linear-gradient(180deg, #2c2016 0%, #241a12 100%);
+  border-color: #d4a347;
+  color: #fff4df;
+}
+
+.atlas-build-btn.is-active .atlas-build-btn-title {
+  color: #fff4df;
 }
 
 /* ---------- Builds & Step-by-Step Bar ---------- */
@@ -317,23 +334,26 @@ html {
 }
 
 .atlas-btn.is-active .atlas-diff-badge.is-diff-easy,
+.atlas-build-btn.is-active .atlas-diff-badge.is-diff-easy,
 .atlas-diff-badge.is-dark.is-diff-easy {
-  background: rgba(52, 211, 153, 0.2);
-  border-color: rgba(52, 211, 153, 0.65);
-  color: #a7f3d0;
+  background: rgba(52, 211, 153, 0.24);
+  border-color: rgba(52, 211, 153, 0.72);
+  color: #bbf7d0;
 }
 
 .atlas-btn.is-active .atlas-diff-badge.is-diff-medium,
+.atlas-build-btn.is-active .atlas-diff-badge.is-diff-medium,
 .atlas-diff-badge.is-dark.is-diff-medium {
-  background: rgba(245, 158, 11, 0.22);
-  border-color: rgba(245, 158, 11, 0.65);
-  color: #fde68a;
+  background: rgba(245, 158, 11, 0.26);
+  border-color: rgba(245, 158, 11, 0.72);
+  color: #fef08a;
 }
 
 .atlas-btn.is-active .atlas-diff-badge.is-diff-hard,
+.atlas-build-btn.is-active .atlas-diff-badge.is-diff-hard,
 .atlas-diff-badge.is-dark.is-diff-hard {
-  background: rgba(239, 98, 86, 0.24);
-  border-color: rgba(239, 98, 86, 0.68);
+  background: rgba(239, 98, 86, 0.28);
+  border-color: rgba(239, 98, 86, 0.74);
   color: #fecaca;
 }
 
@@ -351,10 +371,11 @@ html {
 }
 
 .atlas-btn.is-active .atlas-farm-badge,
+.atlas-build-btn.is-active .atlas-farm-badge,
 .atlas-farm-badge.is-dark {
-  background: rgba(255, 244, 224, 0.11);
-  border-color: rgba(212, 163, 79, 0.38);
-  color: #e9d9bd;
+  background: rgba(255, 244, 224, 0.14);
+  border-color: rgba(212, 163, 79, 0.48);
+  color: #f5e6cc;
 }
 
 .atlas-build-empty {
@@ -639,6 +660,11 @@ html {
 
 .atlas-search-input::placeholder {
   color: #9e8a71;
+}
+
+.atlas-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .atlas-search-input:focus {

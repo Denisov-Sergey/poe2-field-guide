@@ -35,6 +35,7 @@ import {
   formatGameAltMirror,
   detectInvertedRatioHint,
   getRuSubtitle,
+  humanizeItemName,
   computeLegTurnovers
 } from "./flips-engine.js";
 
@@ -129,6 +130,7 @@ const state = {
   search: "",
   selectedKey: null,
   closingOrderId: null,
+  lastDeletedOrder: null,
   calc: {
     name: "",
     nameRu: "",
@@ -225,11 +227,43 @@ function makeImg(src, alt, cls = "") {
   const img = document.createElement("img");
   img.src = safeIconUrl(src);
   img.alt = alt || "";
+  img.loading = "lazy";
+  img.decoding = "async";
   if (cls) img.className = cls;
   img.onerror = () => {
-    if (!img.src.endsWith("divine.png")) img.src = FALLBACK_ICON_URL;
+    const step = Number(img.dataset.fallbackStep || "0");
+    if (step === 0 && !img.src.endsWith("/chaos.png") && !img.src.endsWith("chaos.png")) {
+      img.dataset.fallbackStep = "1";
+      img.src = "./assets/icons/chaos.png";
+      return;
+    }
+    if (step <= 1 && !img.src.endsWith("/divine.png") && !img.src.endsWith("divine.png")) {
+      img.dataset.fallbackStep = "2";
+      img.src = FALLBACK_ICON_URL;
+      return;
+    }
+    img.hidden = true;
+    const parent = img.parentElement;
+    if (parent && !parent.querySelector(".flips-icon-fallback")) {
+      const badge = document.createElement("span");
+      badge.className = "flips-icon-fallback";
+      badge.setAttribute("aria-hidden", "true");
+      const letter = String(alt || "?").trim().charAt(0).toUpperCase() || "?";
+      badge.textContent = letter;
+      parent.appendChild(badge);
+    }
   };
   return img;
+}
+
+function makeHelpTip(ariaLabel, tipText, isDark = false) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = isDark ? "help-tip help-tip--dark" : "help-tip";
+  btn.setAttribute("aria-label", ariaLabel);
+  btn.setAttribute("data-tip", tipText);
+  btn.textContent = "?";
+  return btn;
 }
 
 function shortCur(cur) {
@@ -287,14 +321,37 @@ function makeOrderRouteBadge(buyCur, sellCur) {
 }
 
 let toastTimer = null;
-function showToast(message) {
+function showToast(message, options = {}) {
   if (!els.copyToast) return;
-  els.copyToast.textContent = message;
+  const { actionLabel = "", onAction = null, durationMs = 2200 } = options || {};
+  els.copyToast.textContent = "";
+
+  const msgSpan = document.createElement("span");
+  msgSpan.textContent = message;
+  els.copyToast.appendChild(msgSpan);
+
+  if (actionLabel && typeof onAction === "function") {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "toast-undo-btn";
+    btn.textContent = actionLabel;
+    btn.addEventListener("click", () => {
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+      els.copyToast.classList.remove("is-visible");
+      onAction();
+    });
+    els.copyToast.appendChild(btn);
+  }
+
   els.copyToast.classList.add("is-visible");
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     els.copyToast.classList.remove("is-visible");
-  }, 2200);
+    toastTimer = null;
+  }, durationMs);
 }
 
 async function copyItemName(name) {
@@ -343,13 +400,13 @@ function renderMetaAndRates(data) {
   }
 
   if (els.rateExPerDiv) els.rateExPerDiv.textContent = `${fmtNum(rates.exPerDiv, 1)} Ex`;
-  if (els.rateDivExVol) els.rateDivExVol.textContent = `Оборот: ${fmtVol(rates.divExVolDiv)} Div/ч`;
+  if (els.rateDivExVol) els.rateDivExVol.textContent = `Оборот пары: ${fmtVol(rates.divExVolDiv)} Div/ч`;
 
   if (els.rateChaosPerDiv) els.rateChaosPerDiv.textContent = `${fmtNum(rates.chaosPerDiv, 2)} Chaos`;
-  if (els.rateDivChaosVol) els.rateDivChaosVol.textContent = `Оборот: ${fmtVol(rates.divChaosVolDiv)} Div/ч`;
+  if (els.rateDivChaosVol) els.rateDivChaosVol.textContent = `Оборот пары: ${fmtVol(rates.divChaosVolDiv)} Div/ч`;
 
   if (els.rateExPerChaos) els.rateExPerChaos.textContent = `${fmtNum(rates.exPerChaos, 2)} Ex`;
-  if (els.rateChaosExVol) els.rateChaosExVol.textContent = `Оборот: ${fmtVol(rates.chaosExVolChaos)} Chaos/ч`;
+  if (els.rateChaosExVol) els.rateChaosExVol.textContent = `Оборот пары: ${fmtVol(rates.chaosExVolChaos)} Chaos/ч`;
 
   const triMain = Number(rates.triangleDivChaosExDivPct);
   if (els.rateTrianglePct) {
@@ -493,13 +550,14 @@ function renderAdvisor() {
     const titleWrap = document.createElement("div");
     titleWrap.className = "flips-slot-title-wrap";
 
+    const displayName = humanizeItemName(item.name || item.baseItemTypeId);
     const nameEl = document.createElement("div");
     nameEl.className = "flips-slot-name";
-    nameEl.textContent = item.name;
-    nameEl.title = item.name;
+    nameEl.textContent = displayName;
+    nameEl.title = displayName;
     titleWrap.appendChild(nameEl);
 
-    const ruEl = makeRuSubEl(item.name, item.nameRu);
+    const ruEl = makeRuSubEl(displayName, item.nameRu);
     if (ruEl) titleWrap.appendChild(ruEl);
 
     const roleRow = document.createElement("div");
@@ -520,7 +578,7 @@ function renderAdvisor() {
     const mTurnover = document.createElement("div");
     const slotUpm = computeTurnoverPerMinute(slot.narrowUnitsPerHour);
     const upmSuffix = slotUpm.unitsPerMin > 0 ? ` (${slotUpm.label})` : "";
-    mTurnover.textContent = `Оборот: ${fmtVol(slot.narrowUnitsPerHour)} шт/ч · ${fmtVol(slot.narrowDivPerHour)} Div/ч${upmSuffix}`;
+    mTurnover.textContent = `Рынок · Товар: ~${fmtVol(slot.narrowUnitsPerHour)} шт/ч${upmSuffix} · Обмен на: ~${fmtVol(slot.narrowDivPerHour)} Div/ч`;
     metrics.appendChild(mTurnover);
 
     const mBuy = document.createElement("div");
@@ -531,7 +589,7 @@ function renderAdvisor() {
     metrics.appendChild(mBuy);
 
     const mGold = document.createElement("div");
-    mGold.textContent = `Голда/+1 Div: ~${fmtGold(slot.goldPerDiv)} · Конс. ~+${fmtNum(slot.consSpreadPct, 1)}%`;
+    mGold.textContent = `Голда/+1 Div: ~${fmtGold(slot.goldPerDiv)} · Осторожный спред: ~+${fmtNum(slot.consSpreadPct, 1)}%`;
     metrics.appendChild(mGold);
 
     card.appendChild(metrics);
@@ -542,7 +600,7 @@ function renderAdvisor() {
 
     const profitEl = document.createElement("span");
     profitEl.className = "flips-slot-profit num";
-    profitEl.textContent = `+${fmtNum(slot.estDivPerHour, 2)} Div/ч`;
+    profitEl.textContent = `Твой доход: ~+${fmtNum(slot.estDivPerHour, 2)} Div/ч`;
     foot.appendChild(profitEl);
 
     const btn = document.createElement("button");
@@ -769,10 +827,11 @@ function loadItemIntoCalculator(item, isInPairTab, presetUnits = null) {
     const suggestedSellEx = exVwap > 0 ? exVwap * 1.15 : 0;
 
     state.selectedKey = `in-pair-ex:${item.baseItemTypeId}`;
+    const displayName = humanizeItemName(item.name || item.baseItemTypeId);
     state.calc = {
       ...state.calc,
-      name: item.name || item.baseItemTypeId,
-      nameRu: getRuSubtitle(item.name || item.baseItemTypeId, item.nameRu),
+      name: displayName,
+      nameRu: getRuSubtitle(displayName, item.nameRu),
       iconUrl,
       route: "in-pair",
       buyCurrency: "Ex",
@@ -799,10 +858,11 @@ function loadItemIntoCalculator(item, isInPairTab, presetUnits = null) {
     const route = item.route || (buyCur === sellCur ? "in-pair" : `${buyCur.toLowerCase()}-to-${sellCur.toLowerCase()}`);
 
     state.selectedKey = item.id || `${route}:${item.baseItemTypeId}`;
+    const displayName = humanizeItemName(item.name || item.baseItemTypeId);
     state.calc = {
       ...state.calc,
-      name: item.name || item.baseItemTypeId,
-      nameRu: getRuSubtitle(item.name || item.baseItemTypeId, item.nameRu),
+      name: displayName,
+      nameRu: getRuSubtitle(displayName, item.nameRu),
       iconUrl,
       route,
       buyCurrency: buyCur,
@@ -911,7 +971,7 @@ function updateFormatButtonsUI() {
   }
   if (els.calcBuyPriceLabel) {
     const fmtTag = shortRatioTag(c.buyFmt, "buy");
-    els.calcBuyPriceLabel.textContent = `Плотная стенка покупки (Competing · ${fmtTag})`;
+    els.calcBuyPriceLabel.textContent = `Плотная стенка конкурентов (покупка · ${fmtTag})`;
   }
 
   if (els.sellFmtCurPerItem) {
@@ -924,7 +984,7 @@ function updateFormatButtonsUI() {
   }
   if (els.calcSellPriceLabel) {
     const fmtTag = shortRatioTag(c.sellFmt, "sell");
-    els.calcSellPriceLabel.textContent = `Плотная стенка продажи (Competing · ${fmtTag})`;
+    els.calcSellPriceLabel.textContent = `Плотная стенка конкурентов (продажа · ${fmtTag})`;
   }
 
   if (els.calcStep1CurLabel) els.calcStep1CurLabel.textContent = buyCur;
@@ -947,7 +1007,7 @@ function updateVwapHintsUI() {
     const vwapBuyDisp = vwapBuyRate > 0
       ? formatGameAltMirror(vwapBuyRate, c.buyFmt, "buy", c.buyCurrency)
       : "—";
-    els.calcBuyHint.textContent = `Стенка из Competing (Alt) · VWAP: ${vwapBuyDisp}`;
+    els.calcBuyHint.textContent = `Стенка из Competing (Alt) · ср. цена: ${vwapBuyDisp}`;
   }
   if (els.calcSellHint) {
     const refVal = c.mode === "inpair" ? c.buyVwap : c.sellVwap;
@@ -957,7 +1017,7 @@ function updateVwapHintsUI() {
     const vwapSellDisp = vwapSellRate > 0
       ? formatGameAltMirror(vwapSellRate, c.sellFmt, "sell", activeSellCurrency)
       : "—";
-    els.calcSellHint.textContent = `Стенка из Competing (Alt) · VWAP: ${vwapSellDisp}`;
+    els.calcSellHint.textContent = `Стенка из Competing (Alt) · ср. цена: ${vwapSellDisp}`;
   }
 }
 
@@ -1040,10 +1100,21 @@ function syncCalculatorUI(resetInputs = false, presetUnits = null) {
   c.sellCurrency = activeSellCurrency;
 
   if (els.calcIcon) {
+    delete els.calcIcon.dataset.fallbackStep;
+    els.calcIcon.hidden = false;
+    const oldFallback = els.calcIcon.parentElement?.querySelector(".flips-icon-fallback");
+    if (oldFallback) oldFallback.remove();
     els.calcIcon.src = safeIconUrl(c.iconUrl);
     els.calcIcon.alt = c.name || "Выбранный предмет";
     els.calcIcon.onerror = () => {
-      if (!els.calcIcon.src.endsWith("divine.png")) els.calcIcon.src = FALLBACK_ICON_URL;
+      const step = Number(els.calcIcon.dataset.fallbackStep || "0");
+      if (step === 0 && !els.calcIcon.src.endsWith("chaos.png")) {
+        els.calcIcon.dataset.fallbackStep = "1";
+        els.calcIcon.src = "./assets/icons/chaos.png";
+      } else if (step <= 1 && !els.calcIcon.src.endsWith("divine.png")) {
+        els.calcIcon.dataset.fallbackStep = "2";
+        els.calcIcon.src = FALLBACK_ICON_URL;
+      }
     };
   }
   if (els.calcName && els.calcName.value !== c.name) {
@@ -1120,13 +1191,13 @@ function recalculateAndRenderKPIs() {
 
   if (els.calcMarketTurnover) {
     els.calcMarketTurnover.textContent = c.narrowUnitsPerHour > 0
-      ? `Рынок: ${fmtVol(c.narrowUnitsPerHour)} шт/ч (${fmtVol(c.narrowDivPerHour)} Div/ч)`
+      ? `Рынок: ~${fmtVol(c.narrowUnitsPerHour)} шт. предмета/ч (обмен на ~${fmtVol(c.narrowDivPerHour)} Div/ч)`
       : "Рынок: ручной лот или выбери предмет из снимка";
   }
   if (els.calcMarketUpm) {
     if (upmInfo.unitsPerMin > 0) {
       els.calcMarketUpm.hidden = false;
-      els.calcMarketUpm.textContent = `Оборот: ${upmInfo.label}`;
+      els.calcMarketUpm.textContent = `Скорость товара: ${upmInfo.label}`;
     } else {
       els.calcMarketUpm.hidden = true;
       els.calcMarketUpm.textContent = "";
@@ -1146,20 +1217,23 @@ function recalculateAndRenderKPIs() {
     const leg = c.legTurnovers;
     const hasBuy = leg && leg.buyUnitsPerHour > 0;
     const hasSell = leg && leg.sellUnitsPerHour > 0;
+    const legHelpText =
+      "Товар (шт/ч) — сколько штук самого предмета прошло в этом плече за час. Валюта (Ex/Chaos/Div в час) — на какую сумму валюты прошли сделки. Узкое место ограничивает скорость твоего круга.";
 
     if (c.mode === "inpair" && hasBuy && (!leg.buyCurrency || leg.buyCurrency === c.buyCurrency)) {
       els.calcMarketLegs.hidden = false;
       const row = document.createElement("div");
       row.className = "flips-market-leg-row";
       const lbl = document.createElement("strong");
-      lbl.textContent = `Оборот пары (${c.buyCurrency}):`;
+      lbl.textContent = `Стакан пары (${c.buyCurrency}):`;
       row.appendChild(lbl);
       const buyUpmLabel = computeTurnoverPerMinute(leg.buyUnitsPerHour).label;
       row.appendChild(
         document.createTextNode(
-          ` ${fmtVol(leg.buyUnitsPerHour)} шт. предмета/ч (${buyUpmLabel}) · ${fmtVol(leg.buyCurrencyVol)} ${c.buyCurrency}/ч (покупка и продажа делят один стакан)`
+          ` Товар: ${fmtVol(leg.buyUnitsPerHour)} шт/ч (${buyUpmLabel}) · Валюта: ${fmtVol(leg.buyCurrencyVol)} ${c.buyCurrency}/ч (покупка и продажа делят один стакан)`
         )
       );
+      row.appendChild(makeHelpTip("Пояснение: Товар и валюта в стакане", legHelpText));
       els.calcMarketLegs.appendChild(row);
     } else if (
       c.mode !== "inpair" &&
@@ -1168,6 +1242,7 @@ function recalculateAndRenderKPIs() {
       (!leg.sellCurrency || leg.sellCurrency === c.sellCurrency)
     ) {
       els.calcMarketLegs.hidden = false;
+      let addedTip = false;
       const appendLegRow = (labelText, unitsPerHour, curVol, curCode, isBottleneck) => {
         const row = document.createElement("div");
         row.className = `flips-market-leg-row${isBottleneck ? " is-bottleneck" : ""}`;
@@ -1177,7 +1252,7 @@ function recalculateAndRenderKPIs() {
         const upmLbl = computeTurnoverPerMinute(unitsPerHour).label;
         row.appendChild(
           document.createTextNode(
-            ` ${fmtVol(unitsPerHour)} шт. предмета/ч (${upmLbl}) · ${fmtVol(curVol)} ${curCode}/ч`
+            ` Товар: ${fmtVol(unitsPerHour)} шт/ч (${upmLbl}) · Валюта: ${fmtVol(curVol)} ${curCode}/ч`
           )
         );
         if (isBottleneck) {
@@ -1185,6 +1260,10 @@ function recalculateAndRenderKPIs() {
           tag.className = "flips-leg-bottleneck";
           tag.textContent = "Узкое место";
           row.appendChild(tag);
+        }
+        if (!addedTip) {
+          row.appendChild(makeHelpTip("Пояснение: Товар и валюта по плечам", legHelpText));
+          addedTip = true;
         }
         els.calcMarketLegs.appendChild(row);
       };
@@ -1604,13 +1683,14 @@ function renderOrders() {
     const titleWrap = document.createElement("div");
     titleWrap.className = "flips-order-title-wrap";
 
+    const ordDisplayName = humanizeItemName(ord.name);
     const title = document.createElement("div");
     title.className = "flips-order-title";
-    title.textContent = ord.name;
-    title.title = ord.name;
+    title.textContent = ordDisplayName;
+    title.title = ordDisplayName;
     titleWrap.appendChild(title);
 
-    const ordRuEl = makeRuSubEl(ord.name, ord.nameRu);
+    const ordRuEl = makeRuSubEl(ordDisplayName, ord.nameRu);
     if (ordRuEl) titleWrap.appendChild(ordRuEl);
 
     top.appendChild(titleWrap);
@@ -1623,10 +1703,30 @@ function renderOrders() {
     delBtn.textContent = "×";
     delBtn.title = "Удалить ордер";
     delBtn.addEventListener("click", () => {
+      const idx = state.persisted.orders.findIndex((o) => o.id === ord.id);
+      if (idx === -1) return;
+      state.lastDeletedOrder = { order: { ...ord }, index: idx };
       state.persisted.orders = state.persisted.orders.filter((o) => o.id !== ord.id);
       if (state.closingOrderId === ord.id) state.closingOrderId = null;
       savePersisted();
       renderOrders();
+      showToast("Ордер удалён", {
+        durationMs: 5000,
+        actionLabel: "Отменить",
+        onAction: () => {
+          const snapshot = state.lastDeletedOrder;
+          if (!snapshot || !snapshot.order) return;
+          if (!state.persisted.orders.some((o) => o.id === snapshot.order.id)) {
+            const next = state.persisted.orders.slice();
+            const insertAt = Math.min(Math.max(0, snapshot.index), next.length);
+            next.splice(insertAt, 0, snapshot.order);
+            state.persisted.orders = next;
+            savePersisted();
+            renderOrders();
+          }
+          state.lastDeletedOrder = null;
+        }
+      });
     });
     top.appendChild(delBtn);
     card.appendChild(top);
@@ -1861,10 +1961,10 @@ function createIconCell(item, isInPair) {
   const wrap = document.createElement("div");
   wrap.className = "flips-item-cell";
 
+  const displayName = humanizeItemName(item.name || item.baseItemTypeId);
   const slot = document.createElement("span");
   slot.className = "inv-slot inv-slot-sm";
-  const img = makeImg(item.iconUrl, item.name);
-  img.loading = "lazy";
+  const img = makeImg(item.iconUrl, displayName);
   slot.appendChild(img);
 
   const textWrap = document.createElement("div");
@@ -1874,22 +1974,22 @@ function createIconCell(item, isInPair) {
   nameRow.className = "flips-item-name";
 
   const nameSpan = document.createElement("span");
-  nameSpan.textContent = item.name || item.baseItemTypeId;
+  nameSpan.textContent = displayName;
   nameRow.appendChild(nameSpan);
 
   const copyBtn = document.createElement("button");
   copyBtn.type = "button";
   copyBtn.className = "flips-copy-btn";
   copyBtn.textContent = "Копировать";
-  copyBtn.title = `Скопировать "${item.name}" для Ctrl+V в игре`;
+  copyBtn.title = `Скопировать "${displayName}" для Ctrl+V в игре`;
   copyBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    copyItemName(item.name || item.baseItemTypeId);
+    copyItemName(displayName);
   });
   nameRow.appendChild(copyBtn);
   textWrap.appendChild(nameRow);
 
-  const itemRuEl = makeRuSubEl(item.name || item.baseItemTypeId, item.nameRu);
+  const itemRuEl = makeRuSubEl(displayName, item.nameRu);
   if (itemRuEl) textWrap.appendChild(itemRuEl);
 
   // Route currency icons mini-strip
@@ -1931,6 +2031,55 @@ function createStackedCell(primaryText, subText, primaryClass = "flips-cell-prim
   return td;
 }
 
+function createTurnoverCell(item, isInPair) {
+  const td = document.createElement("td");
+  td.className = "num flips-col-turnover";
+  td.setAttribute("data-label", "Оборот / час");
+
+  const uph = narrowUnitsPerHour(item);
+  const upm = computeTurnoverPerMinute(uph);
+  const legs = computeLegTurnovers(item);
+
+  const itemsLine = document.createElement("div");
+  itemsLine.className = "flips-turn-items";
+  itemsLine.textContent = uph > 0 ? `Товар: ${fmtVol(uph)} шт/ч` : "Товар: — шт/ч";
+  td.appendChild(itemsLine);
+
+  if (upm.unitsPerMin > 0) {
+    const rateLine = document.createElement("div");
+    rateLine.className = "flips-turn-rate";
+    rateLine.textContent = upm.label;
+    td.appendChild(rateLine);
+  }
+
+  const legsWrap = document.createElement("div");
+  legsWrap.className = "flips-turn-legs";
+
+  const addLegLine = (prefix, vol, cur, isNarrow) => {
+    const row = document.createElement("div");
+    row.className = "flips-turn-leg";
+    row.textContent = `${prefix}: ${fmtVol(vol)} ${cur}/ч`;
+    if (isNarrow) {
+      const narrow = document.createElement("span");
+      narrow.className = "flips-turn-narrow";
+      narrow.textContent = " (узкое)";
+      row.appendChild(narrow);
+    }
+    legsWrap.appendChild(row);
+  };
+
+  if (isInPair) {
+    addLegLine("Ex", item.exVolPerHour, "Ex", legs.bottleneckLeg === "buy");
+    addLegLine("Div", item.divVolPerHour, "Div", legs.bottleneckLeg === "sell");
+  } else {
+    addLegLine("Покупка", item.buyVolPerHour, item.buyCurrency || "", legs.bottleneckLeg === "buy");
+    addLegLine("Продажа", item.sellVolPerHour, item.sellCurrency || "", legs.bottleneckLeg === "sell");
+  }
+
+  td.appendChild(legsWrap);
+  return td;
+}
+
 function renderTable() {
   if (!els.tbody) return;
   if (!state.data) {
@@ -1947,10 +2096,10 @@ function renderTable() {
 
   const isInPair = state.activeRoute === "in-pair-ex";
 
-  if (els.thBuyCol) els.thBuyCol.textContent = isInPair ? "Цена в Ex (VWAP)" : "Покупка (VWAP)";
-  if (els.thSellCol) els.thSellCol.textContent = isInPair ? "Цена в Div (VWAP)" : "Продажа (VWAP)";
-  if (els.thSpreadCol) {
-    els.thSpreadCol.textContent = isInPair ? "Ex → Div спред" : "Спред (ориентир / VWAP)";
+  if (els.thBuyLabel) els.thBuyLabel.textContent = isInPair ? "Цена в Ex (ср. цена)" : "Покупка (ср. цена)";
+  if (els.thSellLabel) els.thSellLabel.textContent = isInPair ? "Цена в Div (ср. цена)" : "Продажа (ср. цена)";
+  if (els.thSpreadLabel) {
+    els.thSpreadLabel.textContent = isInPair ? "Спред Ex → Div" : "Спред (запас %)";
   }
 
   let rows;
@@ -2003,11 +2152,14 @@ function renderTable() {
 
     // 1. Item + Icon + Copy + Route Currency Icons
     const tdItem = document.createElement("td");
+    tdItem.className = "flips-col-item";
     tdItem.appendChild(createIconCell(item, isInPair));
     tr.appendChild(tdItem);
 
     // 2. Category
     const tdCat = document.createElement("td");
+    tdCat.className = "flips-col-cat";
+    tdCat.setAttribute("data-label", "Категория");
     const catBadge = document.createElement("span");
     catBadge.className = "badge";
     catBadge.textContent = item.categoryLabel || item.category || "—";
@@ -2017,7 +2169,10 @@ function renderTable() {
     // 3. Buy Price
     const buyVal = isInPair ? item.exVwap : item.buyVwap;
     const buyCur = isInPair ? "Ex" : (item.buyCurrency || "");
-    tr.appendChild(createStackedCell(`${fmtPrice(buyVal)} ${buyCur}`.trim(), ""));
+    const tdBuy = createStackedCell(`${fmtPrice(buyVal)} ${buyCur}`.trim(), "");
+    tdBuy.classList.add("flips-col-buy");
+    tdBuy.setAttribute("data-label", isInPair ? "Цена в Ex" : "Покупка (ср.)");
+    tr.appendChild(tdBuy);
 
     // 4. Sell Price + unitsPerDiv
     const sellVal = isInPair ? item.divVwap : item.sellVwap;
@@ -2025,53 +2180,38 @@ function renderTable() {
     const unitsSub = Number.isFinite(item.unitsPerDiv) && item.unitsPerDiv > 0
       ? `≈ ${fmtNum(item.unitsPerDiv, 1)} шт = 1 Div`
       : "";
-    tr.appendChild(createStackedCell(`${fmtPrice(sellVal)} ${sellCur}`.trim(), unitsSub));
+    const tdSell = createStackedCell(`${fmtPrice(sellVal)} ${sellCur}`.trim(), unitsSub);
+    tdSell.classList.add("flips-col-sell");
+    tdSell.setAttribute("data-label", isInPair ? "Цена в Div" : "Продажа (ср.)");
+    tr.appendChild(tdSell);
 
     // 5. Spread
+    let tdSpread;
     if (isInPair) {
       const sp = Number(item.exToDivSpreadPct);
       const negCls = Number.isFinite(sp) && sp < 0 ? " is-neg" : "";
-      tr.appendChild(
-        createStackedCell(fmtPct(sp, true), "проверь стакан Alt", `flips-spread-main${negCls}`)
-      );
+      tdSpread = createStackedCell(fmtPct(sp, true), "проверь стакан Alt", `flips-spread-main${negCls}`);
     } else {
       const cons = Number(item.conservativeSpreadPct);
       const vwap = Number(item.spreadPct);
       const negCls = Number.isFinite(cons) && cons < 0 ? " is-neg" : "";
-      tr.appendChild(
-        createStackedCell(
-          `~${fmtPct(cons, true)}`,
-          `VWAP: ${fmtPct(vwap, true)}`,
-          `flips-spread-main${negCls}`
-        )
+      tdSpread = createStackedCell(
+        `~${fmtPct(cons, true)}`,
+        `по ср. цене: ${fmtPct(vwap, true)}`,
+        `flips-spread-main${negCls}`
       );
     }
+    tdSpread.classList.add("flips-col-spread");
+    tdSpread.setAttribute("data-label", "Спред");
+    tr.appendChild(tdSpread);
 
-    // 6. Hourly volumes + narrowUnitsPerHour (шт/ч)
-    const uph = narrowUnitsPerHour(item);
-    const uphLabel = uph > 0 ? `${fmtVol(uph)} шт/ч` : "";
-    if (isInPair) {
-      tr.appendChild(
-        createStackedCell(
-          `${fmtVol(item.exVolPerHour)} Ex/ч`,
-          `${fmtVol(item.divVolPerHour)} Div/ч`,
-          "flips-cell-primary",
-          uphLabel
-        )
-      );
-    } else {
-      tr.appendChild(
-        createStackedCell(
-          `${fmtVol(item.buyVolPerHour)} ${item.buyCurrency || ""}/ч`,
-          `${fmtVol(item.sellVolPerHour)} ${item.sellCurrency || ""}/ч`,
-          "flips-cell-primary",
-          uphLabel
-        )
-      );
-    }
+    // 6. Hourly turnover: clearly split item units (шт/ч) vs currency legs
+    tr.appendChild(createTurnoverCell(item, isInPair));
 
     // 7. Liquidity & Gold Intensity
     const tdStatus = document.createElement("td");
+    tdStatus.className = "flips-col-status";
+    tdStatus.setAttribute("data-label", "Ликвидность / Голда");
     const stack = document.createElement("div");
     stack.className = "flips-badges-stack";
     const liq = liquidityBadgeInfo(item.liquidityTier);
@@ -2089,6 +2229,7 @@ function renderTable() {
 
     // 8. Action button
     const tdAct = document.createElement("td");
+    tdAct.className = "flips-col-action";
     const calcBtn = document.createElement("button");
     calcBtn.type = "button";
     calcBtn.className = "btn btn-sm";
@@ -2556,6 +2697,9 @@ function cacheElements() {
   els.thBuyCol = $("th-buy-col");
   els.thSellCol = $("th-sell-col");
   els.thSpreadCol = $("th-spread-col");
+  els.thBuyLabel = $("th-buy-label");
+  els.thSellLabel = $("th-sell-label");
+  els.thSpreadLabel = $("th-spread-label");
   els.tbody = $("flips-tbody");
   els.copyToast = $("copy-toast");
 }

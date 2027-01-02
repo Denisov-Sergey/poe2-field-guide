@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Обмен валюты в убежище и Gold Flips — PoE 2 Field Guide (1.0.1)</title>
+  <title>Обмен валюты в убежище и перелив золота — PoE 2 Field Guide (1.0.1)</title>
   <meta name="description" content="Обмен валюты в убежище в Path of Exile 2 (1.0.1 Conquerors of Wraeclast): советник под банк, сравнение Chaos vs Ex, калькулятор живого стакана Alt, трекер 10 слотов и ежечасный скринер GGG CDN." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Обмен валюты в убежище и Gold Flips — PoE 2 Field Guide" />
+  <meta property="og:title" content="Обмен валюты в убежище и перелив золота — PoE 2 Field Guide" />
   <meta property="og:description" content="Где выгодно переливать золото и валюту на бирже PoE 2: советник под банк, калькулятор лимиток Alt с целыми парами I WANT/I HAVE и трекер ордеров." />
   <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
   <link rel="stylesheet" href="./assets/css/style.css" />
@@ -48,7 +48,7 @@
       <!-- Hero Header -->
       <header class="page-header flips-page-header">
         <div>
-          <span class="wax-seal">CURRENCY EXCHANGE &middot; 1.0.1</span>
+          <span class="wax-seal">БИРЖА ВАЛЮТЫ &middot; 1.0.1</span>
           <h1>Обмен валюты в убежище и перелив золота</h1>
           <p>
             Подбор выгодных связок на бирже <strong>Path of Exile 2</strong>: советник под твой банк и запас голды,
@@ -84,7 +84,10 @@
             <div class="flips-rate-body">
               <div class="market-pill-label">Курс 1 Divine</div>
               <div class="market-pill-val num" id="rate-ex-per-div">— Ex</div>
-              <div class="flips-rate-sub num" id="rate-div-ex-vol">Оборот: — Div/ч</div>
+              <div class="flips-rate-sub num">
+                <span id="rate-div-ex-vol">Оборот пары: — Div/ч</span>
+                <button type="button" class="help-tip" aria-label="Пояснение: Оборот пары Div и Ex" data-tip="Суммарный объём валюты, прошедший по этой паре на бирже за последний час.">?</button>
+              </div>
             </div>
           </div>
 
@@ -95,7 +98,10 @@
             <div class="flips-rate-body">
               <div class="market-pill-label">1 Divine в Chaos</div>
               <div class="market-pill-val num" id="rate-chaos-per-div">— Chaos</div>
-              <div class="flips-rate-sub num" id="rate-div-chaos-vol">Оборот: — Div/ч</div>
+              <div class="flips-rate-sub num">
+                <span id="rate-div-chaos-vol">Оборот пары: — Div/ч</span>
+                <button type="button" class="help-tip" aria-label="Пояснение: Оборот пары Div и Chaos" data-tip="Суммарный объём валюты, прошедший по этой паре на бирже за последний час.">?</button>
+              </div>
             </div>
           </div>
 
@@ -106,7 +112,10 @@
             <div class="flips-rate-body">
               <div class="market-pill-label">1 Chaos в Exalt</div>
               <div class="market-pill-val num" id="rate-ex-per-chaos">— Ex</div>
-              <div class="flips-rate-sub num" id="rate-chaos-ex-vol">Оборот: — Chaos/ч</div>
+              <div class="flips-rate-sub num">
+                <span id="rate-chaos-ex-vol">Оборот пары: — Chaos/ч</span>
+                <button type="button" class="help-tip" aria-label="Пояснение: Оборот пары Chaos и Ex" data-tip="Суммарный объём валюты, прошедший по этой паре на бирже за последний час.">?</button>
+              </div>
             </div>
           </div>
 
@@ -284,7 +293,10 @@
             </div>
             <div class="flips-contour-stats">
               <div><span>Топ-3 слота:</span> <strong class="num" id="contour-chaos-divhr">— Div/ч</strong></div>
-              <div><span>Средний конс. %:</span> <strong class="num" id="contour-chaos-spread">—%</strong></div>
+              <div>
+                <span class="flips-inline-tip-wrap">Осторожный спред: <button type="button" class="help-tip" aria-label="Пояснение: Осторожный спред" data-tip="Реальный запас прибыли после поправки на очередь стакана (без завышения).">?</button></span>
+                <strong class="num" id="contour-chaos-spread">—%</strong>
+              </div>
               <div><span>Голда / +1 Div:</span> <strong class="num" id="contour-chaos-gold">—</strong></div>
             </div>
           </div>
@@ -300,7 +312,10 @@
             </div>
             <div class="flips-contour-stats">
               <div><span>Топ-3 слота:</span> <strong class="num" id="contour-ex-divhr">— Div/ч</strong></div>
-              <div><span>Средний конс. %:</span> <strong class="num" id="contour-ex-spread">—%</strong></div>
+              <div>
+                <span class="flips-inline-tip-wrap">Осторожный спред: <button type="button" class="help-tip" aria-label="Пояснение: Осторожный спред" data-tip="Реальный запас прибыли после поправки на очередь стакана (без завышения).">?</button></span>
+                <strong class="num" id="contour-ex-spread">—%</strong>
+              </div>
               <div><span>Голда / +1 Div:</span> <strong class="num" id="contour-ex-gold">—</strong></div>
             </div>
           </div>
@@ -373,8 +388,11 @@
           </div>
 
           <!-- Dense Wall Position Switch (Front vs In-Wall) -->
-          <div class="flips-wall-mode-bar" role="group" aria-label="Позиция относительно плотной стенки Competing">
-            <span class="flips-wall-mode-label">Позиция к стенке (<code>Competing</code>):</span>
+          <div class="flips-wall-mode-bar" role="group" aria-label="Позиция относительно плотной стенки конкурентов">
+            <span class="flips-wall-mode-label">
+              Позиция к стенке конкурентов:
+              <button type="button" class="help-tip" aria-label="Пояснение: Перед стенкой или в стенку" data-tip="Перед стенкой — ставишь цену на 1 шаг выгоднее конкурентов, ордер забирают быстрее. В стенку — встаёшь в общую очередь, маржа чуть выше, но ждать дольше.">?</button>
+            </span>
             <div class="flips-wall-mode-toggle">
               <button id="wall-mode-front" class="flips-wall-mode-btn is-active" type="button" data-wall-mode="front">Перед стенкой (1-й)</button>
               <button id="wall-mode-inwall" class="flips-wall-mode-btn" type="button" data-wall-mode="in-wall">В стенку (ждать)</button>
@@ -393,12 +411,15 @@
 
             <div class="flips-step1-grid">
               <div>
-                <label class="field-label" for="calc-buy-price" id="calc-buy-price-label">Плотная стенка покупки (Competing)</label>
+                <div class="flips-label-row">
+                  <label class="field-label" for="calc-buy-price" id="calc-buy-price-label">Плотная стенка конкурентов (покупка)</label>
+                  <button type="button" class="help-tip" aria-label="Пояснение: Плотная стенка конкурентов" data-tip="Наведи курсор на Market Ratio в окне биржи и зажми Alt. Смотри нижний блок Competing Trades — строку с большим запасом (Stock). Это стенка других игроков, перед которой выгоднее встать.">?</button>
+                </div>
                 <div class="flips-input-action-row">
                   <input id="calc-buy-price" class="field-input num" type="number" min="0" step="any" value="3.1" />
                   <button id="calc-buy-bump-btn" class="btn btn-sm flips-bump-btn" type="button" title="Сдвинуть стенку покупки на +1%">+1%</button>
                 </div>
-                <div class="flips-field-hint num" id="calc-buy-hint">Введи цену плотной стенки из Competing &middot; VWAP: —</div>
+                <div class="flips-field-hint num" id="calc-buy-hint">Стенка из Competing (Alt) &middot; ср. цена: —</div>
                 <div class="flips-alt-mirror num" id="calc-buy-mirror" hidden></div>
               </div>
 
@@ -422,14 +443,20 @@
             <div class="flips-qty-presets" id="calc-qty-presets" hidden></div>
 
             <div class="flips-whole-pair-bar" id="calc-buy-whole-bar">
-              <span class="flips-pair-tag">В окно биржи (Покупка):</span>
+              <span class="flips-pair-tag">
+                В окно биржи (Покупка):
+                <button type="button" class="help-tip help-tip--dark" aria-label="Пояснение: Поля I WANT и I HAVE" data-tip="Точные целые числа, которые нужно вбить в левое (I WANT — что хочешь получить) и правое (I HAVE — что отдаёшь) поля окна биржи в игре.">?</button>
+              </span>
               <span class="flips-pair-pill num" id="calc-buy-whole-text">I WANT — &middot; I HAVE —</span>
             </div>
           </div>
 
           <!-- Breakeven Callout -->
           <div class="flips-breakeven-bar" id="calc-breakeven-bar">
-            <strong>Точка в ноль (ниже не продавать!):</strong>
+            <span class="flips-inline-tip-wrap">
+              <strong>Точка в ноль (ниже не продавать!):</strong>
+              <button type="button" class="help-tip" aria-label="Пояснение: Точка в ноль" data-tip="Минимальная цена продажи, при которой ты возвращаешь свои деньги без убытка.">?</button>
+            </span>
             <span class="num" id="calc-breakeven-text">—</span>
           </div>
 
@@ -445,15 +472,21 @@
 
             <div class="flips-step2-grid">
               <div>
-                <label class="field-label" for="calc-sell-price" id="calc-sell-price-label">Плотная стенка продажи (Competing)</label>
+                <div class="flips-label-row">
+                  <label class="field-label" for="calc-sell-price" id="calc-sell-price-label">Плотная стенка конкурентов (продажа)</label>
+                  <button type="button" class="help-tip" aria-label="Пояснение: Плотная стенка продажи" data-tip="Наведи курсор на Market Ratio при продаже и зажми Alt. Смотри нижний блок Competing Trades — строку с большим запасом (Stock).">?</button>
+                </div>
                 <input id="calc-sell-price" class="field-input num" type="number" min="0" step="any" value="70" />
-                <div class="flips-field-hint num" id="calc-sell-hint">Введи цену плотной стенки из Competing &middot; VWAP: —</div>
+                <div class="flips-field-hint num" id="calc-sell-hint">Стенка из Competing (Alt) &middot; ср. цена: —</div>
                 <div class="flips-alt-mirror num" id="calc-sell-mirror" hidden></div>
               </div>
 
               <div class="flips-whole-pair-col">
                 <div class="flips-whole-pair-bar" id="calc-sell-whole-bar">
-                  <span class="flips-pair-tag">В окно биржи (Продажа):</span>
+                  <span class="flips-pair-tag">
+                    В окно биржи (Продажа):
+                    <button type="button" class="help-tip help-tip--dark" aria-label="Пояснение: Поля I WANT и I HAVE при продаже" data-tip="Точные целые числа, которые нужно вбить в левое (I WANT — что хочешь получить) и правое (I HAVE — что отдаёшь) поля окна биржи в игре.">?</button>
+                  </span>
                   <span class="flips-pair-pill num" id="calc-sell-whole-text">I WANT — &middot; I HAVE —</span>
                 </div>
                 <div class="flips-alt-pairs" id="calc-sell-alt-pairs"></div>
@@ -494,7 +527,10 @@
             </div>
 
             <div class="flips-kpi" id="kpi-roi-card">
-              <div class="flips-kpi-label">Светофор / ROI</div>
+              <div class="flips-kpi-label">
+                Доходность (ROI)
+                <button type="button" class="help-tip" aria-label="Пояснение: Доходность ROI" data-tip="Сколько процентов прибыли ты получаешь на вложенный капитал за один круг покупки-продажи.">?</button>
+              </div>
               <div class="flips-kpi-val num" id="kpi-roi">—%</div>
               <div class="flips-kpi-sub" id="kpi-roi-label">на вложенное</div>
             </div>
@@ -557,6 +593,41 @@
           <div class="flips-cal-step">
             <strong>3. Лимит 10 слотов и доля рынка</strong>
             Держи размер одной партии до <code>10%</code> часового оборота (зелёный бейдж), чтобы не зависать в стакане на часах.
+          </div>
+        </div>
+      </details>
+
+      <!-- Collapsible Glossary & Mini-Guide -->
+      <details class="flips-glossary-card">
+        <summary class="flips-glossary-summary">Словарь и мини-гид: как читать цифры и не уйти в минус</summary>
+        <div class="flips-glossary-grid">
+          <div class="flips-glossary-item">
+            <strong>Оборот товара vs оборот валюты</strong>
+            <p><strong>Товар (шт/ч)</strong> — сколько штук самого предмета купили и продали за час. <strong>Валюта (Ex/Chaos/Div в час)</strong> — на какую сумму валюты прошла торговля. Это масштаб рынка, а не личный доход.</p>
+          </div>
+          <div class="flips-glossary-item">
+            <strong>Средняя цена (VWAP)</strong>
+            <p>Средневзвешенная цена реальных сделок на бирже за последний час. Подходит для быстрого отбора пар, но перед выставлением ордера всегда смотри живой стакан через <code>Alt</code>.</p>
+          </div>
+          <div class="flips-glossary-item">
+            <strong>Осторожный спред vs по средней цене</strong>
+            <p><strong>Осторожный %</strong> учитывает шаг очереди и даёт реальный ориентир прибыли. <strong>По средней цене</strong> — сырая разница между покупкой и продажей за час без учёта стакана.</p>
+          </div>
+          <div class="flips-glossary-item">
+            <strong>Стенка конкурентов (Competing &middot; Alt)</strong>
+            <p>Наведи курсор на <em>Market Ratio</em> в окне биржи и зажми <code>Alt</code>. В нижнем блоке <em>Competing Trades</em> найди строку с большим запасом (<em>Stock</em>) — это стенка других игроков.</p>
+          </div>
+          <div class="flips-glossary-item">
+            <strong>Перед стенкой vs в стенку</strong>
+            <p><strong>Перед стенкой (1-й)</strong> — ставишь цену на шаг выгоднее конкурентов, ордер забирают быстрее. <strong>В стенку</strong> — встаёшь в общую очередь: прибыль чуть выше, но ждать дольше.</p>
+          </div>
+          <div class="flips-glossary-item">
+            <strong>Доходность (ROI) и золото на круг</strong>
+            <p><strong>ROI</strong> — процент прибыли на вложенную валюту за один круг. Сравнивай расход золота на <code>+1 Div</code> со своим лимитом из блока банка, чтобы золото не кончилось раньше цели.</p>
+          </div>
+          <div class="flips-glossary-item">
+            <strong>Доля рынка (партия % часа)</strong>
+            <p>Держи объём одной партии до <code>10%</code> часового оборота товара (зелёный бейдж) — тогда ордер исполняется быстро и слот биржи не простаивает.</p>
           </div>
         </div>
       </details>
@@ -643,7 +714,7 @@
           <div>
             <label class="field-label" for="flips-sort">Сортировка</label>
             <select id="flips-sort" class="field-select">
-              <option value="score">Баланс (Score)</option>
+              <option value="score">Баланс (доход и скорость)</option>
               <option value="spread">Макс. спред %</option>
               <option value="liquidity">Макс. оборот</option>
               <option value="gold">Макс. расход голды</option>
@@ -677,10 +748,22 @@
               <tr>
                 <th>Предмет (клик &rarr; калькулятор)</th>
                 <th>Категория</th>
-                <th id="th-buy-col">Покупка (VWAP)</th>
-                <th id="th-sell-col">Продажа (VWAP)</th>
-                <th id="th-spread-col">Спред (ориентир / VWAP)</th>
-                <th>Оборот / час (шт/ч)</th>
+                <th id="th-buy-col">
+                  <span id="th-buy-label">Покупка (ср. цена)</span>
+                  <button type="button" class="help-tip help-tip--dark" aria-label="Пояснение: Покупка по средней цене" data-tip="Средневзвешенная цена (VWAP) реальных сделок на бирже за последний час. Точный стакан проверяй в игре через Alt.">?</button>
+                </th>
+                <th id="th-sell-col">
+                  <span id="th-sell-label">Продажа (ср. цена)</span>
+                  <button type="button" class="help-tip help-tip--dark" aria-label="Пояснение: Продажа по средней цене" data-tip="Средневзвешенная цена продажи (VWAP) за последний час и сколько штук предмета примерно дают за 1 Divine.">?</button>
+                </th>
+                <th id="th-spread-col">
+                  <span id="th-spread-label">Спред (запас %)</span>
+                  <button type="button" class="help-tip help-tip--dark" aria-label="Пояснение: Спред" data-tip="Осторожный % — реальный запас прибыли после вычета очереди стакана. По ср. цене (VWAP) — сырая разница средних цен за час.">?</button>
+                </th>
+                <th>
+                  Оборот / час
+                  <button type="button" class="help-tip help-tip--dark" aria-label="Пояснение: Оборот за час" data-tip="Товар (шт/ч) — сколько штук самого предмета купили/продали за час. Валюта (C/Ex/Div в час) — на какую сумму валюты прошла торговля по покупке и продаже.">?</button>
+                </th>
                 <th>Ликвидность и Голда</th>
                 <th>Действие</th>
               </tr>
@@ -697,7 +780,7 @@
   </main>
 
   <footer class="site-footer">
-    <span>PoE 2 Field Guide &middot; Обмен валюты в убежище и Gold Flips (1.0.1 Conquerors of Wraeclast)</span>
+    <span>PoE 2 Field Guide &middot; Обмен валюты в убежище и перелив золота (1.0.1 Conquerors of Wraeclast)</span>
     <span><a href="./index.html">&larr; Главная</a> &middot; <a href="./farming.html">Фарм и Атлас &rarr;</a></span>
   </footer>
 

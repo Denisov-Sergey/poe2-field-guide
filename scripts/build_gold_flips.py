@@ -109,6 +109,26 @@ def normalize_category(raw: str | None) -> str:
     return CATEGORY_MAP.get(key, "other")
 
 
+RAW_NAME_OVERRIDES: dict[str, str] = {
+    "Metadata/Items/Currency/ConquerorsReforgeJewel": "Conqueror's Reforge (Jewel)",
+    "Metadata/Items/Currency/ConquerorsReforgeJewelleryHigh": "Conqueror's Reforge (Jewellery)",
+    "Metadata/Items/Currency/ConquerorsReforgeMaraketh": "Conqueror's Reforge (Maraketh)",
+    "Metadata/Items/Currency/ConquerorsReforgeVampireJewellery": "Conqueror's Reforge (Vampire Jewellery)",
+    "Metadata/Items/Currency/ConquerorsReforgeWeaponModTier": "Conqueror's Reforge (Weapon Mod Tier)",
+    "Metadata/Items/Gems/SupportGemSevirasDevotion": "Sevira's Devotion",
+    "Metadata/Items/SoulCores/IdolBat": "Idol of the Bat",
+    "Metadata/Items/SoulCores/SoulCoreSpecial30": "Soul Core (Special 30)",
+}
+
+
+def _humanize_fallback_name(item_id: str) -> str:
+    if item_id in RAW_NAME_OVERRIDES:
+        return RAW_NAME_OVERRIDES[item_id]
+    raw = item_id.rsplit("/", 1)[-1]
+    spaced = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", raw)
+    return spaced.strip() or raw
+
+
 def sanitize_icon_url(url: str | None) -> str:
     """Allow only HTTPS URLs from web.poecdn.com or cdn.poe2scout.com."""
     if not isinstance(url, str):
@@ -123,7 +143,8 @@ def sanitize_icon_url(url: str | None) -> str:
         return ""
     if not parsed.path or parsed.path == "/":
         return ""
-    return cleaned
+    norm_path = re.sub(r"/{2,}", "/", parsed.path)
+    return urllib.parse.urlunparse(parsed._replace(path=norm_path))
 
 
 def _round_vwap(value: float) -> float:
@@ -434,7 +455,7 @@ def build_payload(
 
         cat_entry = catalog.get(item_id)
         known_in_catalog = isinstance(cat_entry, dict) and _is_non_empty_str(cat_entry.get("name"))
-        name = cat_entry["name"].strip() if known_in_catalog else item_id.rsplit("/", 1)[-1]
+        name = cat_entry["name"].strip() if known_in_catalog else _humanize_fallback_name(item_id)
         name_ru = ru_map.get(item_id, "")
         category = normalize_category(cat_entry.get("category") if known_in_catalog else None)
         category_label = CATEGORY_LABELS[category]

@@ -39,6 +39,7 @@ import {
   formatGameAltMirror,
   detectInvertedRatioHint,
   getRuSubtitle,
+  humanizeItemName,
   computeLegTurnovers
 } from "../assets/js/flips-engine.js";
 
@@ -1599,4 +1600,26 @@ test("computeLegTurnovers calculates both legs in item units & currencies and id
   assert.equal(empty.buyUnitsPerHour, 0);
   assert.equal(empty.sellUnitsPerHour, 0);
   assert.equal(empty.bottleneckLeg, null);
+});
+
+test("humanizeItemName splits raw PascalCase IDs and preserves normal item names", () => {
+  assert.equal(humanizeItemName("ConquerorsReforgeMaraketh"), "Conquerors Reforge Maraketh");
+  assert.equal(humanizeItemName("OmenOfLight"), "Omen Of Light");
+  assert.equal(humanizeItemName("Gemcutter's Prism"), "Gemcutter's Prism");
+  assert.equal(humanizeItemName("An Audience with the King"), "An Audience with the King");
+  assert.equal(humanizeItemName("Uncut Skill Gem (Level 20)"), "Uncut Skill Gem (Level 20)");
+  assert.equal(humanizeItemName("Divine"), "Divine");
+  assert.equal(humanizeItemName(""), "");
+  assert.equal(humanizeItemName(null), "");
+});
+
+test("safeIconUrl normalizes accidental double slashes after CDN origin", () => {
+  assert.equal(
+    safeIconUrl("https://web.poecdn.com//gen/image/test.png"),
+    "https://web.poecdn.com/gen/image/test.png"
+  );
+  assert.equal(
+    safeIconUrl("https://cdn.poe2scout.com///currency/divine.png"),
+    "https://cdn.poe2scout.com/currency/divine.png"
+  );
 });
