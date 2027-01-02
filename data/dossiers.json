@@ -5,7 +5,7 @@
     "patch": "1.0.1.1",
     "snapshotDate": "2026-12-31",
     "dossierCount": 9,
-    "pathCount": 23,
+    "pathCount": 26,
     "sources": [
       "Craft of Exile 2 (1.0.1.1)",
       "EV v2 (Monte Carlo N=50 000)",
@@ -973,7 +973,8 @@
     {
       "id": "gloves-2s",
       "legacyIds": [
-        "gloves-2s-horror"
+        "gloves-2s-horror",
+        "gloves-melee4-sanguar"
       ],
       "title": "Перчатки 2S: Horror + Desecrated",
       "titleEn": "2S Gloves: Horror + Desecrated",
@@ -1236,6 +1237,85 @@
               "tone": "stop",
               "label": "3/3 суффиксов на входе",
               "text": "Не начинать крафт, чтобы не сжечь омен и эссенцию."
+            }
+          ]
+        },
+        {
+          "id": "gloves-melee4-sanguar",
+          "title": "+4 Melee перчатки (ilvl 5/35 + Sanguar Thread + Kopec's Orb)",
+          "budgetLabel": "Серия 20–43 пары · низкий вход",
+          "status": "caution",
+          "summary": "Доработанный метод Ame_on: ловим +1 Melee на ilvl 5, поднимаем через Sanguar Thread до +2, дёшево забиваем 3 префикса (чтобы Preserved Rib лёг в суффикс без Dextral Necromancy), затем Vaal Orb и Kopec's Orb.",
+          "metrics": [
+            {
+              "label": "Шанс +4 Melee",
+              "value": "2.31% (1 из 43.2)"
+            },
+            {
+              "label": "С учётом +2 Frenzy",
+              "value": "4.63% (1 из 21.6)"
+            },
+            {
+              "label": "Preserved Rib (02.01.2027)",
+              "value": "0.18 c (в 6× дешевле Gnawed)"
+            },
+            {
+              "label": "Kopec's Orb (02.01.2027)",
+              "value": "1.74 c (0.097 div)"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Ловля +1 Melee на ilvl 5",
+              "icon": "./assets/icons/massive-mitts.png",
+              "action": "На ilvl 5 пул суффиксов перчаток в 8–9 раз меньше (8 501–9 501 против 80 755 на ilvl 82), а +1 to Level of all Melee Skills (w=500) спавнится уже с ilvl 5 (5.3–5.9% одиночный клик, 16.6–23.1% с 3 выборов костью). Готовь серию 20+ пар, не по 1 штуке.",
+              "costLabel": "Копейки / база"
+            },
+            {
+              "num": 2,
+              "title": "Sanguar Thread (max ilvl 35)",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "Примени Sanguar Thread (max ilvl 35, ~3 ex на срезе 02.01.2027), чтобы повысить +1 Melee до +2 Melee.",
+              "costLabel": "~3 ex"
+            },
+            {
+              "num": 3,
+              "title": "Забей 3 префикса дёшево + Preserved Rib",
+              "icon": "./assets/icons/preserved-rib.png",
+              "action": "Сначала заполни все 3 префикса (Greater Essence of the Body 100–119 Life + Exalt как жертвенный буфер под Kopec's Orb). Тогда Preserved Rib (0.18 c) без омена Dextral Necromancy (0.27 div) 100% пойдёт в суффикс. Проверяй цену: Gnawed Rib (1.08 c) в 6 раз дороже Preserved Rib.",
+              "costLabel": "~0.18 c"
+            },
+            {
+              "num": 4,
+              "title": "Vaal Orb (1/9 имплисит)",
+              "icon": "./assets/icons/vaal-orb.png",
+              "action": "Кидай Vaal Orb (~5 ex) в надежде на один из 9 коррапт-имплиситов: 1/9 — +1 Melee, 1/9 — +1 Max Frenzy Charges. Не трать Architect's Orb (~1.99 div) на обычную 1S-пару — Double Corrupt только на уже прокнувшие 2 сокета.",
+              "costLabel": "~5 ex"
+            },
+            {
+              "num": 5,
+              "title": "Kopec's Orb of Sacrifice",
+              "icon": "./assets/icons/chaos.png",
+              "action": "На прокнувший имплисит кидай Kopec's Orb of Sacrifice (~1.74 c / 0.097 div): апает имплисит (+1 → +2 Melee, итого +4 Melee), удаляя 1 случайный мод (при 6 модах 5/6 = 83.3% сохранить базовые +2 Melee). Какие суффиксы реально ловятся: Attack Speed, Rarity, Ele+Chaos Res и атрибуты (у Critical Hit Chance вес w=1, около 0.01% — на него не рассчитывай).",
+              "costLabel": "~1.74 c"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "+4 Melee (2.31%, 1 из 43.2)",
+              "text": "Итоговые +4 Melee с сохранёнными базовыми +2 Melee (5/6 шанс при 6 модах). На 2S можно усилить через Double Corrupt."
+            },
+            {
+              "tone": "mid",
+              "label": "+2 Max Frenzy Charges (в сумме 4.63%)",
+              "text": "Сильный побочный исход для Frenzy-билдов (1 из 21.6 пар суммарно с +4 Melee)."
+            },
+            {
+              "tone": "stop",
+              "label": "Промах Vaal / срез +2 Melee",
+              "text": "Не трать Architect's Orb (~1.99 div) на 1S-пару — дешевле сделать 20 новых заготовок."
             }
           ]
         }
@@ -2668,16 +2748,17 @@
       "legacyIds": [
         "mace-2h-giant-maul",
         "sword-2h-1250-pdps",
-        "base-prep-greatswords"
+        "base-prep-greatswords",
+        "crossbow-ele-haste"
       ],
-      "title": "Оружие 2H: Greatswords и Giant Maul",
+      "title": "Оружие 2H: Мечи, Булавы и Арбалеты",
       "titleEn": "2H Weapons: Greatswords & Giant Maul",
       "category": "weapons",
       "budgetTier": "high",
       "budgetLabel": "До 15 Div (Base-Prep) / 120+ Div (полный крафт)",
       "status": "active",
       "icon": "./assets/icons/greatsword.png",
-      "summary": "Три ветки двуручного оружия: быстрый Base-Prep двуручных мечей (2S/3S) под продажу заготовок T1 Phys, полный крафт 2H булавы Giant Maul / Massive Greathammer (+5 Melee + Aftershock) и хай-энд 2H меч на 1250 pDPS с кэшбэком при промахе в Attack Speed.",
+      "summary": "Четыре ветки двуручного оружия: подготовка баз двуручных мечей (2S/3S) под продажу заготовок T1 Phys, полный крафт 2H булавы Giant Maul / Massive Greathammer (+5 Melee + Aftershock), хай-энд 2H меч на 1250+ pDPS с кэшбэком при промахе в Attack Speed и бюджетный элем-арбалет ilvl 81+.",
       "searchTags": [
         "weapons",
         "оружие",
@@ -3070,6 +3151,69 @@
               "text": "Промах в Attack Speed закрывает часть риска продажей за 45–135d."
             }
           ]
+        },
+        {
+          "id": "crossbow-ele-haste",
+          "title": "4. Элем-арбалет ilvl 81+ (Magic T1 Flat Ele + Greater Haste + Greater Exalt + Jawbone)",
+          "budgetLabel": "Вход ~16–20 ex (< 0.1 Div)",
+          "status": "active",
+          "summary": "Бюджетный крафт элем-арбалета ilvl 81+ (Flexed / Desolate / Siege / Gemini Crossbow): на Crossbows Greater Exalted Orb повышает шанс элем-префиксов с 46.0% до 50.8%, а при хорошем проке последний слот добивается Preserved Jawbone.",
+          "metrics": [
+            {
+              "label": "Вход (02.01.2027)",
+              "value": "~16–20 ex (< 0.1 div)"
+            },
+            {
+              "label": "Шанс элем-префиксов",
+              "value": "46.0% → 50.8% (Greater Exalt)"
+            },
+            {
+              "label": "Цель 550+ eDPS",
+              "value": "3–5 Div"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Синяя база ilvl 81+ с T1 Flat Ele",
+              "icon": "./assets/icons/greatsword.png",
+              "action": "На ilvl 81+ (Flexed / Desolate / Siege / Gemini Crossbow) открыты все T1 плоские элем-префиксы (Flat Light/Fire/Cold) и +5 Projectile Skills. Купи синюю базу (1–3 ex на срезе 02.01.2027) с T1 плоским элем-уроном.",
+              "costLabel": "1–3 ex"
+            },
+            {
+              "num": 2,
+              "title": "Greater Essence of Haste",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Примени Greater Essence of Haste: гарантированно добавляет 14–16% Attack Speed во 2-й суффикс без сноса T1 плоского элем-урона.",
+              "costLabel": "часть входа"
+            },
+            {
+              "num": 3,
+              "title": "Greater Exalted Orb",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Кинь Greater Exalted Orb (min lvl 35): на Crossbows он повышает шанс элем-префиксов с 46.0% до 50.8%. При промахе — немедленный стоп на копеечных потерях. Не трать Perfect Exalt (2.86 div).",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 4,
+              "title": "Preserved Jawbone (при хорошем проке)",
+              "icon": "./assets/icons/preserved-jawbone.png",
+              "action": "Если префикс лёг удачно, добей последний слот через Preserved Jawbone (в Well of Souls бери Penetration, Projectile Damage, Reload Speed или плоский урон). Не трать Ancient Jawbone (10 div) на бюджетный проход.",
+              "costLabel": "дёшево"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "550+ eDPS",
+              "text": "Готовый арбалет торгуется за 3–5 div при входе меньше 0.1 div."
+            },
+            {
+              "tone": "stop",
+              "label": "Промах на Greater Exalt",
+              "text": "Сразу стоп — потери копеечные, переходи к следующей базе. Без Perfect Exalt и Ancient Jawbone."
+            }
+          ]
         }
       ],
       "farmingSources": [
@@ -3107,7 +3251,8 @@
       "id": "focus-sceptre",
       "legacyIds": [
         "focus-ilvl35-sanguar",
-        "sceptre-minions-sanguar"
+        "sceptre-minions-sanguar",
+        "sceptre-ilvl82-minion4"
       ],
       "title": "Фокус и Скипетр (ilvl ≤ 35 Sanguar / ilvl 78+)",
       "titleEn": "Focus & Rattling Sceptre (Sanguar Reforge)",
@@ -3409,28 +3554,28 @@
               "num": 1,
               "title": "Подготовка базы ilvl 33–35",
               "icon": "./assets/icons/focus.png",
-              "action": "Возьмите Focus с ilvl строго от 33 до 35 (ниже 33 не роллится +1 All Spell, выше 35 не работает Sanguar Thread).",
+              "action": "Возьми Focus с ilvl строго от 33 до 35 (ниже 33 не роллится +1 All Spell, выше 35 не работает Sanguar Thread).",
               "costLabel": "Дёшево"
             },
             {
               "num": 2,
               "title": "4× Sanguar Thread и Reforge",
               "icon": "./assets/icons/fracturing-orb.png",
-              "action": "Примените 4× Sanguar Thread и выполните Reforge: до 4 модов поднимаются на +1 тир и становятся Fractured.",
+              "action": "Примени 4× Sanguar Thread и выполни Reforge: до 4 модов поднимаются на +1 тир и становятся Fractured.",
               "costLabel": "Средний расход"
             },
             {
               "num": 3,
               "title": "Проверка more Spell Damage",
               "icon": "./assets/icons/chaos.png",
-              "action": "Проверьте наличие (20-21)% more Spell Damage и высокого ES. При удачном Fractured +1 All Spell доведите префиксы.",
+              "action": "Проверь наличие (20-21)% more Spell Damage и высокого ES. При удачном Fractured +1 All Spell доведи префиксы.",
               "costLabel": "По ситуации"
             },
             {
               "num": 4,
               "title": "Финиш Transcendent Alloy",
               "icon": "./assets/icons/exalted-orb.png",
-              "action": "Закройте суффиксы через Transcendent Alloy. Убедитесь, что на предмете нет обычного Cast Speed (они конфликтуют).",
+              "action": "Закрой суффиксы через Transcendent Alloy. Убедись, что на предмете нет обычного Cast Speed (они конфликтуют).",
               "costLabel": "Финиш"
             }
           ],
@@ -3477,28 +3622,28 @@
               "num": 1,
               "title": "Выбор базы Rattling Sceptre",
               "icon": "./assets/icons/sceptre.png",
-              "action": "Для Sanguar-ветки берите Rattling Sceptre ilvl 25–35 с +2 Minions. Для эндгейма — ilvl 78+ (или 82 под T1 Spirit).",
+              "action": "Для Sanguar-ветки бери Rattling Sceptre ilvl 25–35 с +2 Minions. Для эндгейма — ilvl 78+ (или 82 под T1 Spirit).",
               "costLabel": "База"
             },
             {
               "num": 2,
               "title": "Reforge через Sanguar Resin",
               "icon": "./assets/icons/fracturing-orb.png",
-              "action": "На базе ilvl ≤ 35 используйте именно Sanguar Resin (не Sanguine Iron): +2 Minions поднимается в Fractured +3 Minions.",
+              "action": "На базе ilvl ≤ 35 используй именно Sanguar Resin (не Sanguine Iron): +2 Minions поднимается в Fractured +3 Minions.",
               "costLabel": "Для ilvl ≤ 35"
             },
             {
               "num": 3,
               "title": "Добор Spirit и Allies Damage",
               "icon": "./assets/icons/greater-exalted-orb.png",
-              "action": "На эндгейм-базах добивайте префиксы +4 Minions, % increased Spirit и Allies deal increased Damage.",
+              "action": "На эндгейм-базах добивай префиксы +4 Minions, % increased Spirit и Allies deal increased Damage.",
               "costLabel": "Основной расход"
             },
             {
               "num": 4,
               "title": "Финиш The Runebinder's Alloy",
               "icon": "./assets/icons/exalted-orb.png",
-              "action": "Завершите крафт через The Runebinder's Alloy (Puppet Master), чтобы усилить билд приспешников.",
+              "action": "Заверши крафт через The Runebinder's Alloy (Puppet Master), чтобы усилить билд приспешников.",
               "costLabel": "Финиш"
             }
           ],
@@ -3516,7 +3661,70 @@
             {
               "tone": "stop",
               "label": "Стоп",
-              "text": "Не ищите +5 Minions — в 1.0.1 этот тир отключён."
+              "text": "Не ищи +5 Minions — в 1.0.1 этот тир отключён."
+            }
+          ]
+        },
+        {
+          "id": "sceptre-ilvl82-minion4",
+          "title": "Magic +4 Minion скипетр ilvl 78–82 (Greater Command + 2× Dextral Exalt + Jawbone в последний префикс)",
+          "budgetLabel": "Вход ~0.11 Div (~2–3 c) · выход 5–9 Div",
+          "status": "active",
+          "summary": "Бюджетный эндгейм-крафт на синей базе Omen/Rattling Sceptre ilvl 78–82 с +4 Minion Skills: гарантированный урон союзников через Greater Essence of Command, дешёвое закрытие оставшихся 2 суффиксов через 2× Dextral Exalt и добор % Spirit через Preserved Jawbone в последний (3-й) префикс.",
+          "metrics": [
+            {
+              "label": "Вход (02.01.2027)",
+              "value": "~0.11 div (2–3 c)"
+            },
+            {
+              "label": "Шанс % Spirit (Jawbone)",
+              "value": "~53% (3 выбора, 21.84% база)"
+            },
+            {
+              "label": "EV / BE (02.01.2027)",
+              "value": "EV +2.6..+4.8 div · BE 0.21 div"
+            }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Magic +4 Minion + Aug (1-й суффикс)",
+              "icon": "./assets/icons/sceptre.png",
+              "action": "Возьми синюю базу Magic Omen/Rattling Sceptre ilvl 78–82 с +4 to Level of all Minion Skills (Slavedriver's, потолок T1) и докинь Orb of Augmentation в 1-й суффикс.",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 2,
+              "title": "Greater Essence of Command",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Примени Greater Essence of Command — гарантированно добавляет Allies in your Presence deal 75–89% increased Damage во 2-й префикс без сноса +4 Minion.",
+              "costLabel": "часть входа"
+            },
+            {
+              "num": 3,
+              "title": "2× Omen of Dextral Exaltation + 2× Exalt",
+              "icon": "./assets/icons/exalted-orb.png",
+              "action": "Закрой оставшиеся 2 суффикса двумя обычными Exalted Orb через Omen of Dextral Exaltation — это в 3 раза дешевле, чем Omen of Sinistral Necromancy.",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 4,
+              "title": "Preserved Jawbone в последний (3-й) префикс + 20% Quality",
+              "icon": "./assets/icons/preserved-jawbone.png",
+              "action": "Примени Preserved Jawbone в последний (3-й) префикс: 3 выбора без повторений, базовый шанс любого % Spirit — 21.84% (с 3 выборов без повторов ~53%). НИКОГДА не кидай Greater или Perfect Exalt ради % Spirit — из-за Mana (36.6%) и плоского урона атак (46.4%) шанс падает до 12.5% и 6.1%! Затем 20% Quality (Arcanist's Etcher) до 150+ Spirit.",
+              "costLabel": "дёшево"
+            }
+          ],
+          "outcomes": [
+            {
+              "tone": "good",
+              "label": "Тир S (+4 Minion + 150+ Spirit)",
+              "text": "Готовый скипетр (+4 Minion + 75–89% Allies Dmg + 150+ Spirit) торгуется за 5–9 div."
+            },
+            {
+              "tone": "stop",
+              "label": "Ловушка Greater/Perfect Exalt",
+              "text": "Не трать Greater/Perfect Exalt ради % Spirit — они обрушивают шанс с 21.8% до 12.5% и 6.1%."
             }
           ]
         }
@@ -3527,7 +3735,7 @@
           "en": "Sanguar Thread & Sanguar Resin (Wildwood 1.0.1)",
           "ru": "Sanguar Thread и Sanguar Resin (Диколесье 1.0.1)",
           "where": "Контент Sanguar Wildwood и трейд-биржа валюты",
-          "advice": "Откладывайте белые и синие Focus (ilvl 33–35) и Rattling Sceptre (ilvl 25–35) — обычные фильтры их прячут, а под Sanguar они востребованы."
+          "advice": "Откладывай белые и синие Focus (ilvl 33–35) и Rattling Sceptre (ilvl 25–35) — обычные фильтры их прячут, а под Sanguar они востребованы."
         },
         {
           "icon": "./assets/icons/sceptre.png",

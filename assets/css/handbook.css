@@ -1,0 +1,679 @@
+/* ==========================================================================
+   Метода крафта 1.0 (handbook.html)
+   Inherits parchment tokens, ink typography, and inventory slots from style.css.
+   ========================================================================== */
+
+.hb-hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+  padding-bottom: 22px;
+  border-bottom: 2px solid var(--border-strong);
+  margin-bottom: 24px;
+}
+
+.hb-anchor-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.hb-anchor-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--parchment-card-strong);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.hb-anchor-chip:hover {
+  background: #23170F;
+  border-color: var(--brass-bright);
+  color: #f6e4bc;
+}
+
+.hb-anchor-chip:active {
+  transform: translateY(1px);
+}
+
+.hb-snapshot-card {
+  background: var(--parchment-card-strong);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-paper);
+}
+
+.hb-snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-snap-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(236, 224, 198, 0.5);
+  border: 1px solid var(--border-ink);
+  min-width: 0;
+}
+
+.hb-snap-item .market-pill-val {
+  font-size: 13.5px;
+}
+
+.hb-error-box {
+  margin-bottom: 18px;
+}
+
+.hb-loading {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Section 1: Decision Wizard (5 x 4)
+   ========================================================================== */
+.hb-wizard-shell {
+  display: grid;
+  gap: 16px;
+}
+
+.hb-wizard-controls {
+  display: grid;
+  gap: 14px;
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-paper);
+}
+
+.hb-toggle-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hb-toggle-row-stages {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hb-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  min-height: 52px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--parchment-card-strong);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.1s ease;
+}
+
+.hb-toggle-btn:hover {
+  background: #fff9ec;
+  border-color: var(--border-strong);
+}
+
+.hb-toggle-btn:active {
+  transform: translateY(1px);
+}
+
+.hb-toggle-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #2b1e15 0%, #1b130d 100%);
+  color: #f7e6c4;
+  border-color: var(--brass-bright);
+  box-shadow: 0 4px 12px rgba(35, 23, 15, 0.25);
+}
+
+.hb-toggle-btn[aria-pressed="true"] .hb-toggle-sub {
+  color: #d6ba89;
+}
+
+.hb-toggle-text {
+  min-width: 0;
+}
+
+.hb-toggle-label {
+  display: block;
+}
+
+.hb-toggle-sub {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.hb-wizard-result {
+  background: linear-gradient(180deg, rgba(252, 246, 232, 0.96) 0%, rgba(242, 230, 205, 0.92) 100%);
+  border: 2px solid #7d4c08;
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-paper);
+}
+
+.hb-wiz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--border-ink);
+  margin-bottom: 14px;
+}
+
+.hb-wiz-head h3 {
+  font-size: clamp(18px, 2vw, 22px);
+  margin-top: 4px;
+}
+
+.hb-wiz-summary {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.hb-wiz-steps {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+}
+
+.hb-wiz-step {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 251, 241, 0.84);
+  border: 1px solid var(--border-ink);
+  font-size: 14px;
+}
+
+.hb-wiz-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: #23170F;
+  color: #f6e4bc;
+  font-size: 12.5px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.hb-wiz-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-ink);
+}
+
+/* ==========================================================================
+   Section 2: 4 Iron Rules + Mini Omen Calculator
+   ========================================================================== */
+.hb-economy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.hb-rule-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--parchment-card-strong);
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-md);
+  padding: 17px 19px;
+  box-shadow: var(--shadow-paper);
+}
+
+.hb-rule-card.is-featured {
+  border-color: #7d4c08;
+  background: linear-gradient(180deg, rgba(252, 246, 232, 0.96) 0%, rgba(242, 230, 205, 0.92) 100%);
+}
+
+.hb-rule-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.hb-rule-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.hb-rule-num {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.hb-rule-card h3 {
+  font-size: 17px;
+  line-height: 1.28;
+}
+
+.hb-rule-body {
+  font-size: 13.8px;
+  color: var(--ink-soft);
+}
+
+.hb-rule-metric {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Mini Omen Threshold Calculator */
+.hb-omen-calc {
+  margin-top: 6px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  background: rgba(255, 251, 241, 0.88);
+  border: 1.5px solid var(--border-strong);
+  display: grid;
+  gap: 12px;
+}
+
+.hb-calc-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-calc-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.hb-calc-slider-head .field-label {
+  margin-bottom: 0;
+}
+
+.hb-calc-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-calc-kpi {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(236, 224, 198, 0.55);
+  border: 1px solid var(--border-ink);
+}
+
+.hb-calc-kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.hb-calc-kpi-val {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--crimson);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.hb-calc-kpi-sub {
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.hb-calc-hint {
+  font-size: 12.5px;
+  color: var(--emerald);
+  background: var(--emerald-bg);
+  border: 1px solid var(--emerald-border);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Section 3: 5 Evergreen Archetypes Tabs
+   ========================================================================== */
+.hb-arch-tabs {
+  margin-bottom: 16px;
+}
+
+.hb-arch-panel {
+  display: none;
+  background: var(--parchment-card-strong);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-paper);
+}
+
+.hb-arch-panel.is-active {
+  display: block;
+  animation: fadeSlideIn 160ms ease;
+}
+
+.hb-arch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--border-ink);
+}
+
+.hb-arch-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hb-arch-title-wrap h3 {
+  font-size: 21px;
+}
+
+.hb-arch-bases {
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.hb-arch-meta-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.hb-arch-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(236, 224, 198, 0.48);
+  border: 1px solid var(--border-ink);
+  font-size: 13.5px;
+}
+
+.hb-arch-box h4 {
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.hb-arch-list {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+}
+
+/* ==========================================================================
+   Section 4: 13 Forgemarks & Bloodvials
+   ========================================================================== */
+.hb-bloodvial-warn {
+  margin-bottom: 14px;
+}
+
+.hb-fm-toolbar {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 10px;
+}
+
+.hb-fm-chips {
+  margin-bottom: 0;
+}
+
+.hb-fm-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--ink-muted);
+}
+
+.hb-fm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hb-fm-card {
+  display: flex;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: var(--radius-md);
+  background: var(--parchment-card-strong);
+  border: 1.5px solid var(--border-ink);
+  box-shadow: var(--shadow-paper);
+  align-items: flex-start;
+}
+
+.hb-fm-card.is-bloodvial {
+  border-color: var(--crimson-border);
+  background: linear-gradient(180deg, rgba(253, 244, 240, 0.96) 0%, rgba(246, 232, 224, 0.92) 100%);
+}
+
+.hb-fm-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.hb-fm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.hb-fm-name {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hb-fm-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.hb-fm-effect {
+  font-size: 13.3px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.hb-fm-price {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.hb-empty-state {
+  grid-column: 1 / -1;
+  padding: 20px;
+  text-align: center;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--border-strong);
+  background: var(--parchment-card);
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   Section 5: 10 Broken Advices + Useful Guides
+   ========================================================================== */
+.hb-myths-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hb-myth-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--parchment-card-strong);
+  border: 1.5px solid var(--border-ink);
+  border-left: 5px solid var(--crimson);
+  box-shadow: var(--shadow-paper);
+}
+
+.hb-myth-old {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--crimson);
+  line-height: 1.35;
+}
+
+.hb-myth-new {
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.hb-guides-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--parchment-card);
+  border: 1.5px solid var(--border-ink);
+}
+
+.hb-guides-lead {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.hb-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hb-guide-pill {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--parchment-card-strong);
+  border: 1px solid var(--border-ink);
+  font-size: 12.8px;
+}
+
+.hb-guide-name {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1024px, 820px, 520px — verified at 390px & 1440px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hb-hero {
+    grid-template-columns: 1fr;
+  }
+  .hb-toggle-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hb-toggle-row-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hb-guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .hb-economy-grid,
+  .hb-arch-meta-grid,
+  .hb-fm-toolbar,
+  .hb-fm-grid,
+  .hb-myths-grid {
+    grid-template-columns: 1fr;
+  }
+  .hb-toggle-row,
+  .hb-toggle-row-stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .hb-snapshot-grid,
+  .hb-toggle-row,
+  .hb-toggle-row-stages,
+  .hb-calc-row,
+  .hb-calc-results,
+  .hb-guides-grid {
+    grid-template-columns: 1fr;
+  }
+  .hb-fm-card {
+    flex-direction: column;
+  }
+  .hb-wizard-result,
+  .hb-arch-panel {
+    padding: 14px;
+  }
+}

@@ -29,12 +29,10 @@
 
       <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
         <a class="nav-link" href="./index.html">Главная</a>
-        <a class="nav-link" href="./navigator.html">Библиотека рецептов</a>
-        <a class="nav-link is-active" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link is-active" href="./handbook.html">Крафт</a>
         <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
         <a class="nav-link" href="./flips.html">Свап валюты</a>
         <a class="nav-link" href="./uniques.html">152 Уника</a>
-        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
       </nav>
 
       <div class="header-controls">
@@ -45,19 +43,27 @@
 
   <main class="folio-wrap">
     <article class="parchment-page">
+      <nav class="cluster-nav" aria-label="Подразделы крафта">
+        <div class="cluster-tabs">
+          <a class="cluster-tab" href="./handbook.html">Метода 1.0</a>
+          <a class="cluster-tab" href="./navigator.html">Досье предметов</a>
+          <a class="cluster-tab is-active" href="./crafting.html" aria-current="page">Конвейеры и EV</a>
+        </div>
+      </nav>
+
       <header class="page-header">
         <div>
-          <span class="wax-seal">1.0.1 &middot; FACT-CHECKED 31.12</span>
-          <h1>Крафт 1.0.1 — Рабочие рецепты, Ниши Дня 20+ и EV-калькулятор</h1>
+          <span class="wax-seal">1.0.1 &middot; ПРОВЕРЕНО 02.01</span>
+          <h1>Конвейеры и EV — Рабочие рецепты, Ниши Дня 20+ и EV-калькулятор</h1>
           <p>
-            Все 7 направлений проверены по <strong>beta.craftofexile.com (1.0.1.1)</strong>, live <em>poe2db.tw</em>,
-            весам <em>PoB2 ModItem.lua / ModJewel.lua / ModVeiled.lua / Bases/mace.lua</em> и свежим ценам <code>poe.ninja (31.12.2026)</code>.
-            В каждом рецепте: цепочка сфер, выбор базы, точные диапазоны и план действий при фейле.
+            Все 7 направлений проверены по <strong>beta.craftofexile.com (1.0.1.1)</strong>, <em>poe2db.tw</em> и
+            весам <em>PoB2</em>. Базовый курс обновлён на <code>02.01.2027</code>; EV-таблицы сняты по срезу лиги (31.12.2026),
+            а калькулятор ниже пересчитывает прибыль под твою цену базы в реальном времени.
           </p>
         </div>
         <div class="recipe-metrics-row">
-          <span class="badge badge-gold num">1 Div = 331.8 Ex</span>
-          <span class="badge num">1 Div = 18.23 Chaos</span>
+          <span class="badge badge-gold num">1 Div = 335.3 Ex (02.01)</span>
+          <span class="badge num">1 Div = 17.88 Chaos</span>
           <a class="btn btn-sm btn-primary" href="#ev-calculator">К EV-калькулятору &darr;</a>
         </div>
       </header>
@@ -137,7 +143,7 @@
             <div class="recipe-metrics-row">
               <span class="badge num">Круг: 2.97 Div</span>
               <span class="badge badge-emerald num">Base EV: +2.86 Div (+96.5%)</span>
-              <span class="badge badge-gold num">BE база: 3.86d &middot; P(loss@10): 8.0% &middot; Банк 12–16d</span>
+              <span class="badge badge-gold num">Макс. цена базы (BE): 3.86d &middot; Риск минуса за 10 кругов: 8.0% &middot; Банк 12–16d</span>
             </div>
           </div>
 
@@ -302,7 +308,7 @@
             <div class="recipe-metrics-row">
               <span class="badge num">Круг: 11.86 Div</span>
               <span class="badge badge-emerald num">Base EV: +2.63 Div (+22.2%)</span>
-              <span class="badge badge-gold num">BE база: 12.63d &middot; P(loss@10): 6.6% &middot; Банк ~22d</span>
+              <span class="badge badge-gold num">Макс. цена базы (BE): 12.63d &middot; Риск минуса за 10 кругов: 6.6% &middot; Банк ~22d</span>
             </div>
           </div>
 
@@ -460,7 +466,7 @@
             <div class="recipe-metrics-row">
               <span class="badge num">Круг: 2.50 Div</span>
               <span class="badge badge-emerald num">Base EV: +0.49 Div (+19.6%)</span>
-              <span class="badge badge-crimson num">BE база: 1.99d &middot; P(loss@10): 46.5% &middot; Банк ~17d</span>
+              <span class="badge badge-crimson num">Макс. цена базы (BE): 1.99d &middot; Риск минуса за 10 кругов: 46.5% &middot; Банк ~17d</span>
             </div>
           </div>
 
@@ -477,7 +483,7 @@
             <div class="callout-title">Предупреждение о высокой дисперсии: 50.8% бриков и зависимость от редкого топ-ролла!</div>
             <p style="font-size:13.5px;">
               В этом рецепте <strong>50.8% попыток — полный брик (0d)</strong>, а <strong>без редкого 1.6% топ-ролла EV становится отрицательным (<code>-0.20d</code> за круг)</strong>.
-              При <code>P(loss@10) = 46.5%</code> почти каждая вторая короткая серия из 10 колец уходит в минус — не делай этот рецепт основой небольшого банкролла.
+              При риске минуса за 10 кругов <code>46.5%</code> почти каждая вторая короткая серия из 10 колец уходит в минус — не делай этот рецепт основой небольшого банкролла.
             </p>
           </div>
 
@@ -630,7 +636,7 @@
             <div class="recipe-metrics-row">
               <span class="badge num">Круг: 30.67 Div</span>
               <span class="badge badge-emerald num">Base EV: +10.41 Div (+34.0%)</span>
-              <span class="badge badge-gold num">BE база: 20.41d &middot; P(loss@10): 8.3%</span>
+              <span class="badge badge-gold num">Макс. цена базы (BE): 20.41d &middot; Риск минуса за 10 кругов: 8.3%</span>
               <span class="badge badge-crimson num">Банк: 115–184 Div</span>
             </div>
           </div>
@@ -657,7 +663,7 @@
                 <div>
                   <div class="orb-step-name">Solar ilvl 75 (Frac T1 Spirit)</div>
                   <div class="orb-step-price num">~10.0 Div</div>
-                  <div class="orb-step-note">BE база 20.41d (Base)!</div>
+                  <div class="orb-step-note">Макс. цена базы (BE): 20.41d</div>
                 </div>
               </div>
               <span class="orb-arrow">&rarr;</span>
@@ -1382,7 +1388,7 @@
       <!-- ================= LIVE INTERACTIVE EV CALCULATOR ================= -->
       <section id="ev-calculator" class="section-block" aria-label="Живой EV-калькулятор">
         <div class="section-head">
-          <h2>Живой EV-калькулятор (N = 50,000 MC &middot; цены 31.12.2026)</h2>
+          <h2>Живой EV-калькулятор (50 000 симуляций &middot; пересчёт под твою базу)</h2>
           <span class="section-sub">Подставь реальную цену своей входной базы — всё пересчитается мгновенно</span>
         </div>
 
@@ -1565,8 +1571,8 @@
   </div>
 
   <footer class="site-footer">
-    <span>PoE 2 Field Guide &middot; Крафт 1.0.1 Conquerors of Wraeclast &middot; Срез 31.12.2026</span>
-    <span><a href="./index.html">&larr; На главную</a> &middot; <a href="./farming.html">Фарм и Атлас &rarr;</a></span>
+    <span>PoE 2 Field Guide &middot; Конвейеры и EV (1.0.1 Conquerors of Wraeclast &middot; курс 02.01.2027)</span>
+    <span><a href="./handbook.html">&larr; Метода 1.0</a> &middot; <a href="./navigator.html">Досье предметов</a> &middot; <a href="./farming.html">Фарм и Атлас &rarr;</a></span>
   </footer>
 
   <script src="./assets/js/common.js"></script>

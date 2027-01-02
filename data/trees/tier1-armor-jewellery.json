@@ -910,6 +910,183 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "gloves-melee4-sanguar",
+      "title": "+4 Melee перчатки (ilvl 5/35 + Sanguar Thread)",
+      "titleEn": "+4 Melee Gloves — Sanguar Thread & Kopec's Orb",
+      "category": "gloves",
+      "budgetTier": "low",
+      "budgetLabel": "Массовая серия 20–43 пары",
+      "status": "caution",
+      "icon": "./assets/icons/massive-mitts.png",
+      "summary": "Доработанный метод Ame_on: ловим +1 Melee на ilvl 5, поднимаем через Sanguar Thread до +2, дёшево забиваем 3 префикса (чтобы Preserved Rib лёг в суффикс без Dextral Necromancy), затем Vaal Orb и Kopec's Orb.",
+      "searchTags": [
+        "gloves",
+        "перчатки",
+        "+4 melee",
+        "sanguar thread",
+        "kopec's orb",
+        "ilvl 5",
+        "ilvl 35",
+        "preserved rib",
+        "vaal orb",
+        "ame_on"
+      ],
+      "sources": [
+        "Ame_on (проверено 02.01.2027)",
+        "poe2db.tw"
+      ],
+      "evergreenNote": "На ilvl 5 пул суффиксов перчаток в 8–9 раз меньше (8 501–9 501 против 80 755 на ilvl 82), а +1 Melee Skills (w=500) уже спавнится (5.3–5.9% клик, 16.6–23.1% с 3 выборов костью). Sanguar Thread (max ilvl 35) повышает +1 → +2 Melee, Vaal Orb ловит 1/9 +1 Melee или 1/9 +1 Max Frenzy, а Kopec's Orb апает имплисит (+1 → +2 Melee, итого +4 Melee), удаляя 1 случайный мод (при 6 модах 5/6 = 83.3% сохранить +2 Melee).",
+      "leaguePriceNote": "Срез 02.01.2027 (1 div = 17.88 c = 335.3 ex): Sanguar Thread ~3 ex, Scarlet Hide ~1 ex, Preserved Rib ~0.18 c (Gnawed Rib 1.08 c — в 6 раз дороже!), Vaal Orb ~5 ex, Kopec's Orb of Sacrifice ~1.74 c (0.097 div), Architect's Orb ~1.99 div.",
+      "evLink": null,
+      "startStepId": "roll-ilvl5",
+      "steps": [
+        {
+          "id": "roll-ilvl5",
+          "kind": "action",
+          "title": "Лови +1 Melee на ilvl 5 (серия 20+ пар)",
+          "icon": "./assets/icons/massive-mitts.png",
+          "instruction": "Делай пачкой от 20 пар, не по 1 штуке. На ilvl 5 шанс +1 Melee (w=500) составляет 5.3–5.9% с одного клика или 16.6–23.1% с 3 выборов костью. Critical Hit Chance имеет вес w=1 (~0.01%) — ориентируйся на Attack Speed, Rarity, Ele+Chaos Res и атрибуты.",
+          "costDiv": 0.01,
+          "costLabel": "Копейки за базу",
+          "volatility": "evergreen",
+          "warning": "Шанс серии: 2.31% (1 из 43.2 пар) на +4 Melee и 4.63% (1 из 21.6) с учётом +2 Max Frenzy.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Поймал +1 Melee",
+              "tone": "good",
+              "nextStepId": "sanguar-up",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах — следующая база",
+              "tone": "brick",
+              "nextStepId": "stop-series",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "sanguar-up",
+          "kind": "action",
+          "title": "Sanguar Thread (+1 → +2 Melee)",
+          "icon": "./assets/icons/fracturing-orb.png",
+          "instruction": "Примени Sanguar Thread (max ilvl 35, ~3 ex на срезе 02.01.2027), чтобы поднять +1 Melee до +2 Melee.",
+          "costDiv": 0.01,
+          "costLabel": "~3 ex",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Получил +2 Melee",
+              "tone": "good",
+              "nextStepId": "fill-prefixes-rib",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "fill-prefixes-rib",
+          "kind": "action",
+          "title": "Забей 3 префикса + Preserved Rib",
+          "icon": "./assets/icons/preserved-rib.png",
+          "instruction": "Сначала забей все 3 префикса дёшево (Greater Essence of the Body 100–119 Life + Exalt как жертвенный буфер под Kopec's Orb). Тогда Preserved Rib (0.18 c) без Dextral Necromancy (0.27 div) 100% пойдёт в суффикс.",
+          "costDiv": 0.01,
+          "costLabel": "~0.18 c (Rib)",
+          "volatility": "market",
+          "warning": "Проверяй цену Preserved Rib vs Gnawed Rib: на 02.01.2027 Gnawed (1.08 c) в 6 раз дороже!",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "6 модов готовы под Vaal",
+              "tone": "good",
+              "nextStepId": "vaal-corrupt",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "vaal-corrupt",
+          "kind": "action",
+          "title": "Vaal Orb (1/9 имплисит)",
+          "icon": "./assets/icons/vaal-orb.png",
+          "instruction": "Кинь Vaal Orb (~5 ex). Ищем коррапт-имплисит 1/9 (+1 Melee) или 1/9 (+1 Max Frenzy Charges). Не трать Architect's Orb (~1.99 div) на обычную 1S-пару — Double Corrupt только на уже прокнувшие 2 сокета.",
+          "costDiv": 0.02,
+          "costLabel": "~5 ex",
+          "volatility": "market",
+          "warning": "Не трать Architect's Orb на 1S-пару.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Прокнул +1 Melee или +1 Frenzy",
+              "tone": "good",
+              "nextStepId": "kopec-orb",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Мимо имплисита",
+              "tone": "brick",
+              "nextStepId": "stop-series",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "kopec-orb",
+          "kind": "action",
+          "title": "Kopec's Orb of Sacrifice",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Кинь Kopec's Orb of Sacrifice (~1.74 c / 0.097 div): апает имплисит (+1 → +2 Melee, итого +4 Melee) и удаляет 1 случайный мод. При 6 модах шанс сохранить базовые +2 Melee — 5/6 (83.3%).",
+          "costDiv": 0.1,
+          "costLabel": "~1.74 c (0.097 div)",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Базовые +2 Melee выжили (+4 итого)",
+              "tone": "good",
+              "nextStepId": "term-melee4",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Срезало базовые +2 Melee (1/6)",
+              "tone": "brick",
+              "nextStepId": "stop-series",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-melee4",
+          "kind": "terminal",
+          "title": "Готовые +4 Melee / +2 Frenzy перчатки",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Редкий прок серии (2.31% на +4 Melee, 4.63% с учётом +2 Max Frenzy). На 2S можно подумать о Double Corrupt через Architect's Orb.",
+          "costDiv": 0,
+          "costLabel": "Целевой результат",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "stop-series",
+          "kind": "terminal",
+          "title": "Отвал: следующая пара из серии",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Фиксируй мелкий убыток и переходи к следующей паре из партии 20+. На 1S никогда не трать Architect's Orb (~1.99 div).",
+          "costDiv": 0,
+          "costLabel": "Копеечный убыток",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
     }
   ]
 }

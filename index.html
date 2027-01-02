@@ -28,13 +28,11 @@
       <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
 
       <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
-        <a class="nav-link is-active" href="./index.html">Главная</a>
-        <a class="nav-link" href="./navigator.html">Библиотека рецептов</a>
-        <a class="nav-link" href="./crafting.html">Крафт 1.0.1</a>
+        <a class="nav-link is-active" href="./index.html" aria-current="page">Главная</a>
+        <a class="nav-link" href="./handbook.html">Крафт</a>
         <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
         <a class="nav-link" href="./flips.html">Свап валюты</a>
         <a class="nav-link" href="./uniques.html">152 Уника</a>
-        <a class="nav-link" href="./atlas-helper.html">Atlas Helper</a>
       </nav>
 
       <div class="header-controls">
@@ -49,21 +47,21 @@
       <section class="hero-banner">
         <div>
           <div class="hero-kicker">
-            <span class="wax-seal">1.0.1 &middot; CONQUERORS</span>
-            <span>Срез рынка: 31.12.2026</span>
+            <span class="wax-seal">1.0.1 &middot; ПРОВЕРЕНО 02.01</span>
+            <span>Срез рынка: 02.01.2027</span>
           </div>
           <h1 class="hero-title">Справочник по PoE 2</h1>
           <p class="hero-lead">
-            Практический справочник для компании по <strong>Path of Exile 2 (1.0.1)</strong>:
-            7 направлений крафта (5 конвейерных рецептов, хай-энд мета и ниши Дня 20+ с планом 10d / 30d / 70d) с живым EV-калькулятором, проверенные стратегии фарма и деревья Атласа,
-            каталог 152 дорогих уников и оффлайн-интерактивный Atlas Helper.
+            Рабочий справочник по <strong>Path of Exile 2 (1.0.1)</strong>: Метода крафта 1.0,
+            Досье предметов, конвейеры с живым EV-калькулятором, стратегии фарма и деревья Атласа,
+            каталог 152 дорогих уников и скринер свапа валюты.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="./crafting.html">Открыть Крафт и EV-калькулятор &rarr;</a>
-            <a class="btn" href="./navigator.html">Досье предметов и Шпаргалка</a>
-            <a class="btn" href="./uniques.html">Поиск по 152 уникам</a>
-            <a class="btn" href="./flips.html">Свап валюты (Gold Flips)</a>
-            <a class="btn btn-emerald" href="./atlas-helper.html">Atlas Helper (4 дерева)</a>
+            <a class="btn btn-primary" href="./handbook.html">Метода крафта 1.0 &rarr;</a>
+            <a class="btn" href="./navigator.html">Досье предметов</a>
+            <a class="btn" href="./crafting.html">Конвейеры и EV</a>
+            <a class="btn" href="./flips.html">Свап валюты</a>
+            <a class="btn btn-emerald" href="./atlas-helper.html">Деревья Атласа (3&times;12)</a>
           </div>
         </div>
 
@@ -71,7 +69,7 @@
           <img src="./assets/art/header-vignette.jpg" alt="Акварельная виньетка: Кузница и Колодец Душ Wraeclast" />
           <figcaption class="vignette-caption">
             <span>Кузница и Колодец Душ &middot; Wraeclast</span>
-            <span class="num">N = 50,000 MC</span>
+            <span class="num">50 000 симуляций</span>
           </figcaption>
         </figure>
       </section>
@@ -79,7 +77,7 @@
       <!-- Market Snapshot Strip -->
       <section aria-label="Срез рынка лиги">
         <div class="section-head" style="margin-top:0;">
-          <h2>Срез рынка лиги (31.12.2026)</h2>
+          <h2>Срез рынка лиги (02.01.2027)</h2>
           <span class="section-sub">Ориентир по poe.ninja &middot; Conquerors of Wraeclast</span>
         </div>
 
@@ -90,7 +88,7 @@
             </span>
             <div>
               <div class="market-pill-label">Курс 1 Divine</div>
-              <div class="market-pill-val num">331.8 Ex</div>
+              <div class="market-pill-val num">335.3 Ex</div>
             </div>
           </div>
 
@@ -100,7 +98,7 @@
             </span>
             <div>
               <div class="market-pill-label">1 Divine в Chaos</div>
-              <div class="market-pill-val num">18.23 Chaos</div>
+              <div class="market-pill-val num">17.88 Chaos</div>
             </div>
           </div>
 
@@ -120,7 +118,7 @@
             </span>
             <div>
               <div class="market-pill-label">Omen of Light</div>
-              <div class="market-pill-val num">22.95 Div</div>
+              <div class="market-pill-val num">21.33 Div</div>
             </div>
           </div>
 
@@ -151,25 +149,24 @@
                   <img src="./assets/icons/massive-mitts.png" alt="Massive Mitts" />
                 </span>
                 <div>
-                  <span class="badge badge-gold" style="margin-bottom:6px;">Главный раздел &middot; 7 направлений</span>
-                  <h3>Крафт 1.0.1 и живой EV-калькулятор</h3>
+                  <span class="badge badge-gold" style="margin-bottom:6px;">Крафт &middot; 7 направлений</span>
+                  <h3>Конвейеры и EV-калькулятор</h3>
                 </div>
               </div>
               <p style="margin-top:12px;">
-                Подробные пошаговые инструкции для 7 направлений: Перчатки 2S <em>Massive Mitts</em> (ТОП-1, в плюсе даже на обвале рынка),
-                докрафт ботинок <em>Sandsworn Sandals</em>, кольца <em>Flesh x5 + Sinistral</em>, амулеты <em>+3 &rarr; +4 Breach</em>,
-                2H булава (<em>Giant Maul</em> под Giant's Blood + <em>Massive Greathammer</em>), вкладка <strong>«Хай-энд мета»</strong> и
-                новая вкладка <strong>«Ниши Дня 20+»</strong> (Самоцветы, Фокусы <code>ilvl &le; 35</code>, Скипетры, Таблички и стратегия по бюджету <code>10d / 30d / 70d</code>).
+                5 конвейерных рецептов (перчатки, ботинки, кольца, амулеты, 2H булава), хай-энд мета
+                и ниши Дня 20+ под бюджет <code>10d / 30d / 70d</code>.
+                Внутри — живой EV-калькулятор, цены сфер и план при промахе.
               </p>
               <ul class="hub-meta-list" style="margin-top:12px;">
                 <li>Визуальные цепочки сфер со стрелками и ценами в Divine</li>
-                <li>Базы, входы A/B, цели по префиксам/суффиксам и что делать, если не прокнуло</li>
-                <li>Живой EV-калькулятор (цена базы, 3 сценария рынка, точка безубыточности, P90 банк)</li>
-                <li>2 рисованных постера с Lightbox-увеличением и 5 ловушек патча</li>
+                <li>Базы, входы A/B, цели по префиксам/суффиксам и что делать при промахе</li>
+                <li>Живой EV-калькулятор (цена базы, 3 сценария рынка, макс. цена базы, банк)</li>
+                <li>2 рисованных постера с увеличением и 5 ловушек патча</li>
               </ul>
             </div>
             <div class="hub-card-foot">
-              <span>Перейти к рецептам и калькулятору</span>
+              <span>Перейти к конвейерам и EV</span>
               <span>&rarr;</span>
             </div>
           </a>
@@ -196,6 +193,27 @@
             </div>
           </a>
 
+          <a class="hub-card" href="./handbook.html">
+            <div>
+              <div class="hub-card-top">
+                <span class="inv-slot slot-gold">
+                  <img src="./assets/icons/omen-of-light.png" alt="Метода 1.0" />
+                </span>
+                <div>
+                  <span class="badge badge-gold" style="margin-bottom:5px;">База крафта &middot; 5&times;4</span>
+                  <h3>Метода 1.0</h3>
+                </div>
+              </div>
+              <p style="margin-top:10px;">
+                Навигатор следующего клика, 5 архетипов с порогами ilvl, справочник 13 Forgemarks/Bloodvials и 10 мифов патча 1.0.
+              </p>
+            </div>
+            <div class="hub-card-foot">
+              <span>Открыть Методу 1.0</span>
+              <span>&rarr;</span>
+            </div>
+          </a>
+
           <a class="hub-card" href="./navigator.html">
             <div>
               <div class="hub-card-top">
@@ -203,16 +221,16 @@
                   <img src="./assets/icons/emerald.png" alt="Досье предметов" />
                 </span>
                 <div>
-                  <span class="badge badge-gold" style="margin-bottom:5px;">Досье v2 + Шпаргалка</span>
-                  <h3>Досье предметов и Шпаргалка опознания</h3>
+                  <span class="badge badge-gold" style="margin-bottom:5px;">Досье предметов &middot; 1.0.1</span>
+                  <h3>Досье предметов</h3>
                 </div>
               </div>
               <p style="margin-top:10px;">
-                Досье предметов (9 разделов, 23 пути крафта, двуязычные моды EN+RU, тултипы) и Шпаргалка опознания (3 секунды) — фильтры по слоту, бюджету и статусу, поиск RU/EN.
+                9 предметных досье, пошаговые пути крафта, моды EN/RU, игровые тултипы и 3-секундная шпаргалка опознания лута.
               </p>
             </div>
             <div class="hub-card-foot">
-              <span>Открыть досье и шпаргалку</span>
+              <span>Открыть Досье предметов</span>
               <span>&rarr;</span>
             </div>
           </a>
@@ -284,36 +302,33 @@
         </div>
       </section>
 
-      <!-- Top 3 Survival Rules in 1.0.1 -->
-      <section class="section-block" aria-label="Топ-3 правила выживания в патче 1.0.1">
+      <!-- Top 3 Survival Rules Teaser -->
+      <section class="section-block" aria-label="Главные правила крафта в 1.0.1">
         <div class="section-head">
-          <h2>Топ-3 правила выживания в патче 1.0.1</h2>
-          <span class="section-sub">На чём чаще всего теряют Divine</span>
+          <h2>Три коротких правила крафта в 1.0.1</h2>
+          <span class="section-sub">Подробно — в <a href="./handbook.html#myths">10 мифах Методы 1.0</a> и <a href="./crafting.html">Конвейерах и EV</a></span>
         </div>
 
         <div class="rules-grid">
           <div class="callout callout-emerald">
-            <div class="callout-title">1. Фракционные омены — только Weapon &amp; Jewellery</div>
+            <div class="callout-title">1. Фракционные омены — только оружие и бижутерия</div>
             <p style="font-size:13.5px;">
-              <strong>Omen of the Liege / Sovereign / Blackblooded</strong> работают <strong>только на Оружии и Бижутерии</strong>
-              и гарантируют <strong>1 слот из 3</strong> (на кольцах с <em>Sovereign</em> — <strong>54.7%</strong> на любой Chaos-гибрид).
-              На броне (перчатки/ботинки) они несовместимы — крути строго <strong>Dextral Necromancy + Preserved Rib</strong>!
+              <strong>Liege / Sovereign / Blackblooded</strong> не работают на броне. Для брони направляй <strong>Preserved Rib</strong> в суффиксы: если префиксы не жалко закрыть дешёвым Exalt — бери <em>Sinistral Exaltation</em>, а на 2S-броне с готовыми префиксами — <strong>Dextral Necromancy</strong>.
+              <a href="./handbook.html#economy">Подробнее &rarr;</a>
             </p>
           </div>
 
           <div class="callout callout-crimson">
-            <div class="callout-title">2. Не жги Omen of Light (22.95d) на конвейере</div>
+            <div class="callout-title">2. Не жги Omen of Light (21.33d) на конвейере</div>
             <p style="font-size:13.5px;">
-              Профит конвейерных рецептов на <strong>41–64% держится на сливе «середняков»</strong> за 3–14 Div.
-              Снимать неудачный Desecrated через <em>Omen of Light</em> выгодно только на BiS-вещах ценой от 150+ Div.
+              Конвейерный профит держится на продаже середняков. Перед нажатием дорогого омена проверь порог окупаемости в <a href="./handbook.html#economy">калькуляторе Методы 1.0</a> и <a href="./crafting.html#ev-calculator">EV-калькуляторе</a>.
             </p>
           </div>
 
           <div class="callout callout-gold">
-            <div class="callout-title">3. Проверяй суффиксы и Sinistral до клика</div>
+            <div class="callout-title">3. Проверяй слоты и старые советы из 0.1–0.4</div>
             <p style="font-size:13.5px;">
-              На кольцах без <strong>Omen of Sinistral Exaltation (0.060d)</strong> буст от <em>Flesh Catalyst</em> уходит в суффиксы и роняет EV с +0.49d в минус.
-              На перчатках не жми <em>Dextral Necromancy</em> при 3/3 суффиксах — шанс 1 к 3 снести <em>Horror</em> (1.24d).
+              На кольцах не жми <em>Flesh Catalyst</em> без <em>Sinistral Exaltation</em>, а на 2S-перчатках не крути <em>Dextral Necromancy</em> при 3/3 суффиксах. Все 10 устаревших ловушек — в <a href="./handbook.html#myths">разделе мифов &rarr;</a>
             </p>
           </div>
         </div>
@@ -323,7 +338,7 @@
 
   <footer class="site-footer">
     <span>PoE 2 Field Guide &middot; Лига 1.0.1 Conquerors of Wraeclast &middot; Справочник для компании друзей</span>
-    <span>Источники: beta.craftofexile.com &middot; poe.ninja (31.12.2026) &middot; poe2db.tw &middot; PoB2 Lua</span>
+    <span>Источники: beta.craftofexile.com &middot; poe.ninja (02.01.2027) &middot; poe2db.tw &middot; PoB2 Lua</span>
   </footer>
 
   <script src="./assets/js/common.js"></script>

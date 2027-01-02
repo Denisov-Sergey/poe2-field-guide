@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Метода крафта 1.0 — Как крафтить что угодно в PoE 2 — PoE 2 Field Guide</title>
+  <meta name="description" content="Метода крафта 1.0 для Path of Exile 2 (Conquerors of Wraeclast): интерактивный навигатор следующего клика (5x4), 4 правила экономики и калькулятор окупаемости оменов, ilvl-пороги T1, справочник 13 Forgemarks и Bloodvials и 10 анти-паттернов 0.1–0.4." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Метода крафта 1.0 — Как крафтить что угодно в PoE 2" />
+  <meta property="og:description" content="Forward-Only философия крафта PoE 2 1.0: навигатор следующего клика, калькулятор порога окупаемости оменов, ilvl-пороги T1 и все 13 Forgemarks/Bloodvials." />
+  <link rel="icon" type="image/png" href="./assets/icons/divine.png" />
+  <link rel="stylesheet" href="./assets/css/style.css" />
+  <link rel="stylesheet" href="./assets/css/handbook.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark">
+          <img src="./assets/icons/divine.png" alt="Divine Orb" />
+        </span>
+        <span>
+          <span class="brand-title">PoE 2 Field Guide</span>
+          <span class="brand-sub">Справочник по PoE 2</span>
+        </span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">&#9776;</button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="./index.html">Главная</a>
+        <a class="nav-link is-active" href="./handbook.html" aria-current="page">Крафт</a>
+        <a class="nav-link" href="./farming.html">Фарм и Атлас</a>
+        <a class="nav-link" href="./flips.html">Свап валюты</a>
+        <a class="nav-link" href="./uniques.html">152 Уника</a>
+      </nav>
+
+      <div class="header-controls">
+        <span class="badge badge-gold" title="Патч 1.0.1 Conquerors of Wraeclast">1.0.1</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="folio-wrap">
+    <article class="parchment-page">
+      <nav class="cluster-nav" aria-label="Подразделы крафта">
+        <div class="cluster-tabs">
+          <a class="cluster-tab is-active" href="./handbook.html" aria-current="page">Метода 1.0</a>
+          <a class="cluster-tab" href="./navigator.html">Досье предметов</a>
+          <a class="cluster-tab" href="./crafting.html">Конвейеры и EV</a>
+        </div>
+      </nav>
+
+      <!-- Hero -->
+      <header class="hb-hero">
+        <div class="hb-hero-main">
+          <div class="hero-kicker">
+            <span class="wax-seal">1.0 &middot; FORWARD-ONLY</span>
+            <span>Лига Conquerors of Wraeclast &middot; Срез цен: 02.01.2027</span>
+          </div>
+          <h1 class="hero-title">Метода крафта 1.0 — Как крафтить что угодно</h1>
+          <p class="hero-lead">
+            В <strong>Path of Exile 2</strong> нет <code>Orb of Scouring</code>: предмет нельзя «обнулить и начать заново».
+            Крафт идёт только вперёд (<strong>Forward-Only</strong>): каждый клик должен окупаться в среднем (<strong>+EV</strong>)
+            или вести к понятному выходу — продать середняк, закрыть нужную сторону или вовремя остановиться.
+          </p>
+
+          <nav class="hb-anchor-strip" aria-label="Быстрый переход к разделам">
+            <a class="hb-anchor-chip" href="#wizard">1. Навигатор клика</a>
+            <a class="hb-anchor-chip" href="#economy">2. Правила экономики и окупаемость</a>
+            <a class="hb-anchor-chip" href="#archetypes">3. Пороги ilvl T1</a>
+            <a class="hb-anchor-chip" href="#forgemarks">4. 13 Forgemarks</a>
+            <a class="hb-anchor-chip" href="#myths">5. 10 мифов 0.1–0.4</a>
+          </nav>
+        </div>
+
+        <aside class="hb-snapshot-card" aria-label="Срез цен лиги 02.01.2027">
+          <div class="block-kicker">Срез рынка &middot; 02.01.2027</div>
+          <div class="hb-snapshot-grid">
+            <div class="hb-snap-item">
+              <span class="inv-slot inv-slot-sm slot-gold">
+                <img src="./assets/icons/divine.png" alt="Divine Orb" />
+              </span>
+              <div>
+                <div class="market-pill-label">1 Divine</div>
+                <div class="market-pill-val num">17.88 c &middot; 335.3 ex</div>
+              </div>
+            </div>
+
+            <div class="hb-snap-item">
+              <span class="inv-slot inv-slot-sm slot-crimson">
+                <img src="./assets/icons/omen-of-light.png" alt="Omen of Light" />
+              </span>
+              <div>
+                <div class="market-pill-label">Omen of Light</div>
+                <div class="market-pill-val num">21.33 Div</div>
+              </div>
+            </div>
+
+            <div class="hb-snap-item">
+              <span class="inv-slot inv-slot-sm slot-gold">
+                <img src="./assets/icons/omen-of-whittling.png" alt="Omen of Whittling" />
+              </span>
+              <div>
+                <div class="market-pill-label">Omen of Whittling</div>
+                <div class="market-pill-val num">5.94 Div</div>
+              </div>
+            </div>
+
+            <div class="hb-snap-item">
+              <span class="inv-slot inv-slot-sm slot-emerald">
+                <img src="./assets/icons/preserved-rib.png" alt="Preserved Bone" />
+              </span>
+              <div>
+                <div class="market-pill-label">Preserved Bone</div>
+                <div class="market-pill-val num">0.010 Div</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </header>
+
+      <!-- Load error state -->
+      <section id="hb-error" class="callout callout-crimson hb-error-box" role="alert" hidden>
+        <div class="callout-title">Не удалось загрузить данные справочника</div>
+        <p id="hb-error-text">Проверь наличие файла <code>./data/handbook.json</code> и запусти локальный сервер (не <code>file:</code>).</p>
+        <button id="hb-retry-btn" class="btn btn-primary btn-sm" type="button">Повторить загрузку</button>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 1: INTERACTIVE DECISION WIZARD (5 x 4 = 20 combinations)
+           ==================================================================== -->
+      <section id="wizard" class="section-block" aria-labelledby="wizard-heading">
+        <div class="section-head">
+          <h2 id="wizard-heading">1. Навигатор следующего клика</h2>
+          <span class="section-sub">5 архетипов &times; 4 стадии: что нажать дальше и где остановиться</span>
+        </div>
+
+        <div class="hb-wizard-shell">
+          <div class="hb-wizard-controls">
+            <div class="hb-wizard-group">
+              <div class="field-label" id="wiz-arch-label">Шаг 1 — Архетип предмета</div>
+              <div id="wiz-archetype-row" class="hb-toggle-row" role="group" aria-labelledby="wiz-arch-label"></div>
+            </div>
+
+            <div class="hb-wizard-group">
+              <div class="field-label" id="wiz-stage-label">Шаг 2 — Текущая стадия</div>
+              <div id="wiz-stage-row" class="hb-toggle-row hb-toggle-row-stages" role="group" aria-labelledby="wiz-stage-label"></div>
+            </div>
+          </div>
+
+          <div id="wiz-result" class="hb-wizard-result" aria-live="polite">
+            <p class="hb-loading">Загрузка рекомендаций...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 2: 4 IRON RULES OF ECONOMY + LIVE OMEN THRESHOLD CALCULATOR
+           ==================================================================== -->
+      <section id="economy" class="section-block" aria-labelledby="economy-heading">
+        <div class="section-head">
+          <h2 id="economy-heading">2. Четыре железных правила экономики и порог оменов</h2>
+          <span class="section-sub">Математика 1.0: где экономятся Divine и где их сжигают</span>
+        </div>
+
+        <div id="economy-grid" class="hb-economy-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 3: 5 EVERGREEN ARCHETYPES (ilvl T1 + ESSENCES + BONES)
+           ==================================================================== -->
+      <section id="archetypes" class="section-block" aria-labelledby="archetypes-heading">
+        <div class="section-head">
+          <h2 id="archetypes-heading">3. Шпаргалка 5 вечных архетипов (ilvl T1, эссенции и кости)</h2>
+          <span class="section-sub">Пороги уровней проверены по poe2db.tw (1.0)</span>
+        </div>
+
+        <div id="arch-tablist" class="tab-bar hb-arch-tabs" role="tablist" aria-label="Архетипы предметов"></div>
+        <div id="arch-panels"></div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 4: ALL 13 FORGEMARKS & BLOODVIALS DIRECTORY
+           ==================================================================== -->
+      <section id="forgemarks" class="section-block" aria-labelledby="forgemarks-heading">
+        <div class="section-head">
+          <h2 id="forgemarks-heading">4. Полный справочник 13 Forgemarks и Bloodvials</h2>
+          <span class="section-sub">Точные капы уровня, слоты и рыночный ориентир 02.01.2027</span>
+        </div>
+
+        <div class="callout callout-crimson hb-bloodvial-warn">
+          <div class="callout-title">Критическое правило Bloodvials (Eldra, Komaki, Sevira, Rithva)</div>
+          <p>
+            Все 4 <strong>Bloodvial</strong> (<code>Min Mod Level 65</code>) <strong>намертво блокируют последующий Fracturing Orb</strong>.
+            Если на базе нужно зафиксировать ключевой T1 мод — делай <code>Fracture</code> строго <strong>ДО</strong> применения любого <code>Bloodvial</code>!
+          </p>
+        </div>
+
+        <div class="hb-fm-toolbar">
+          <div id="fm-slot-chips" class="tier-chips hb-fm-chips" role="group" aria-label="Фильтр по слоту">
+            <button class="chip-btn is-active" type="button" data-slot="all" aria-pressed="true">Все (13)</button>
+            <button class="chip-btn" type="button" data-slot="armour-belts" aria-pressed="false">Броня / Пояса</button>
+            <button class="chip-btn" type="button" data-slot="weapons-quivers" aria-pressed="false">Оружие / Колчаны</button>
+            <button class="chip-btn" type="button" data-slot="jewellery" aria-pressed="false">Бижутерия</button>
+            <button class="chip-btn" type="button" data-slot="jewels" aria-pressed="false">Самоцветы</button>
+          </div>
+
+          <div class="hb-fm-search-wrap">
+            <label class="field-label" for="fm-search">Поиск по названию, лимиту или эффекту</label>
+            <input
+              id="fm-search"
+              class="field-input"
+              type="search"
+              placeholder="Например: Scarlet Hide, ilvl 64, Eldra, Min Mod Level 50..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <div class="hb-fm-meta">
+          <strong id="fm-count" class="num" aria-live="polite">Показано: 13 из 13</strong>
+          <button id="fm-reset-btn" class="btn btn-sm" type="button">Сбросить фильтр</button>
+        </div>
+
+        <div id="fm-grid" class="hb-fm-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- ====================================================================
+           SECTION 5: 10 BROKEN ADVICES FROM 0.1–0.4 + USEFUL 1.0 GUIDES
+           ==================================================================== -->
+      <section id="myths" class="section-block" aria-labelledby="myths-heading">
+        <div class="section-head">
+          <h2 id="myths-heading">5. Десять сломанных советов из гайдов 0.1–0.4 (Анти-паттерны 1.0)</h2>
+          <span class="section-sub">Что устарело в релизе 1.0 и стоит игрокам Divine</span>
+        </div>
+
+        <div id="myths-grid" class="hb-myths-grid"></div>
+
+        <div class="hb-guides-box">
+          <div class="block-kicker">Полезные универсальные гайды и авторы 1.0</div>
+          <p class="hb-guides-lead">
+            Авторы и сайты с актуальными разборами под патч 1.0 (ищи по названию на YouTube или в Google):
+          </p>
+          <div id="guides-grid" class="hb-guides-grid"></div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>PoE 2 Field Guide &middot; Метода крафта 1.0 (Conquerors of Wraeclast &middot; срез 02.01.2027)</span>
+    <span><a href="./index.html">&larr; Главная</a> &middot; <a href="./navigator.html">Досье предметов</a> &middot; <a href="./crafting.html">Конвейеры и EV &rarr;</a></span>
+  </footer>
+
+  <script src="./assets/js/common.js"></script>
+  <script type="module" src="./assets/js/handbook.js"></script>
+</body>
+</html>

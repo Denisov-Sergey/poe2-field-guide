@@ -1,0 +1,797 @@
+{
+  "meta": {
+    "title": "Метода крафта 1.0 — Как крафтить что угодно",
+    "league": "Conquerors of Wraeclast",
+    "patch": "1.0.1",
+    "snapshotDate": "02.01.2027",
+    "rates": {
+      "divToChaos": 17.88,
+      "divToExalt": 335.3
+    },
+    "defaults": {
+      "omenOfLightDiv": 21.33,
+      "omenOfWhittlingDiv": 5.94,
+      "hitChancePct": 25,
+      "forgemarksRangeDiv": "от ~1 ex до 2.26d"
+    }
+  },
+  "wizard": {
+    "archetypes": [
+      {
+        "id": "phys-weapon",
+        "label": "Физ-оружие",
+        "sub": "2H Swords / Maces / Crossbows / Bows",
+        "icon": "./assets/icons/greatsword.png"
+      },
+      {
+        "id": "elem-weapon",
+        "label": "Элем-оружие",
+        "sub": "Crossbows / Bows / 1H–2H",
+        "icon": "./assets/icons/massive-greathammer.png"
+      },
+      {
+        "id": "caster-minion",
+        "label": "Кастер / Миньон",
+        "sub": "Wands / Staves / Sceptres / Foci",
+        "icon": "./assets/icons/sceptre.png"
+      },
+      {
+        "id": "armour",
+        "label": "Броня (ES/EV/AR)",
+        "sub": "Body / Helmets / Gloves / Boots",
+        "icon": "./assets/icons/massive-mitts.png"
+      },
+      {
+        "id": "jewellery",
+        "label": "Бижутерия",
+        "sub": "Amulets / Rings / Belts",
+        "icon": "./assets/icons/prismatic-ring.png"
+      }
+    ],
+    "stages": [
+      {
+        "id": "white",
+        "label": "Белая база",
+        "sub": "Normal · ilvl check"
+      },
+      {
+        "id": "magic",
+        "label": "Синяя с T1 (Magic)",
+        "sub": "1–2 сильных мода"
+      },
+      {
+        "id": "rare-open",
+        "label": "Редкая (открытый слот)",
+        "sub": "Нужно закрыть сторону"
+      },
+      {
+        "id": "finish",
+        "label": "Финиш / Докрутка",
+        "sub": "5–6 модов · Оценка EV"
+      }
+    ],
+    "combinations": [
+      {
+        "archetypeId": "phys-weapon",
+        "stageId": "white",
+        "title": "Белая база физ-оружия → поиск первого T1 префикса",
+        "summary": "Проверь ilvl 82+ (для T1 % Phys 170–179%) или 81+ (Hybrid / +5 Proj Crossbow / +5 Melee), затем поднимай в Magic без лишних трат.",
+        "costTier": "Низкий вход (Transmute + Aug)",
+        "steps": [
+          "Проверь ilvl базы: 82+ для T1 % Phys, 81+ для Hybrid 75–79% и +5 Melee / +5 Proj Crossbow / +4 Proj Bow.",
+          "Прожми Orb of Transmutation + Orb of Augmentation — цель поймать T1 % Phys, T1 Hybrid Phys или T1 Flat Phys (ilvl 75+).",
+          "Если оба мода мимо — не трать Regal или Greater Exalt: база либо идёт в переролл дешёвым Chaos, либо откладывается в пользу следующей."
+        ],
+        "trap": "Не нажимай Orb of Alchemy на синюю базу с T1 (он стирает синие моды) и не трать Greater/Perfect Exalt на ранней стадии физ-оружия — они снижают долю физ-префиксов (на Crossbows: 34.4% → 27.0% → 24.0%).",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Открыть досье оружия в Досье предметов"
+      },
+      {
+        "archetypeId": "phys-weapon",
+        "stageId": "magic",
+        "title": "Синяя база физ-оружия с T1 → бесплатный второй мод через Greater Essence",
+        "summary": "Превращай синюю базу с T1 % Phys или T1 Flat Phys в Rare через Greater Essence без сноса уже пойманного T1.",
+        "costTier": "Средний (Greater Essence + Exaltation)",
+        "steps": [
+          "Сохрани пойманный T1 физ-мод и нажми Greater Essence of Haste (23–25% Attack Speed на melee / 14–16% на ranged) или Greater Essence of Battle.",
+          "Если база уже с T1 % Phys + нужный суффикс, оцени Fracturing Orb до дорогих шагов — зафиксированный T1 % Phys защищает дальнейший крафт.",
+          "При 1–2 пустых суффиксах закрой суффиксы дешёвым Dextral Exaltation (0.034–0.056d) + обычный Exalt, чтобы направить Preserved Jawbone (0.010d) строго в префиксы."
+        ],
+        "trap": "Не жми Greater или Perfect Exalt в открытые префиксы физ-оружия: на Crossbows доля физ-префиксов падает с 34.4% (обычный Exalt) до 27.0% (Greater) и 24.0% (Perfect).",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Смотреть 2H булаву в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "phys-weapon",
+        "stageId": "rare-open",
+        "title": "Редкое физ-оружие с открытым слотом → целевой Jawbone через закрытие стороны",
+        "summary": "Вместо дорогого Sinistral/Dextral Necromancy (0.264–0.271d) закрой противоположную сторону Exaltation и открой 3 выбора через Preserved Jawbone.",
+        "costTier": "Эконом-оптимум (0.044–0.066d вместо 0.27d)",
+        "steps": [
+          "Если нужен префикс (Flat/Hybrid/% Phys), а в суффиксах 1–2 пустых слота — закрой суффиксы через Dextral Exaltation (0.034–0.056d) + Exalt.",
+          "При полных суффиксах прожми Preserved Jawbone (0.010d) — кость гарантированно ляжет в открытый префикс и даст 3 варианта выбора.",
+          "Для хай-энд заготовки с Fractured T1 % Phys используй Ancient Jawbone или целевой Sanguine Iron (Min Mod Level 35) только при понятном приросте цены."
+        ],
+        "trap": "Не используй Omen of Sinistral/Dextral Necromancy (0.264–0.271d), когда противоположную сторону можно закрыть Exaltation + Exalt — переплата составит 0.15–0.23 div за тот же результат.",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Сверить тиры оружия в Досье"
+      },
+      {
+        "archetypeId": "phys-weapon",
+        "stageId": "finish",
+        "title": "Финиш физ-оружия → проверка порога окупаемости и Perfect Haste",
+        "summary": "Считай порог ΔV перед дорогими оменами; на средних базах выгоднее продать рабочий середняк, чем жечь Whittling или Light.",
+        "costTier": "Хай-энд (только при высоком ΔV)",
+        "steps": [
+          "Если не хватает Attack Speed или нужен Onslaught на финише — оцени Perfect Essence of Haste с защитой префиксов (Dextral Crystallisation).",
+          "Перед нажатием Omen of Whittling (5.94d) проверь ilvl требования самого слабого мода — Whittling бьёт по минимальному ilvl, а не по номеру тира.",
+          "При промахе Desecrated посчитай ΔV = 21.33d / шанс для Omen of Light: если прирост цены оружия ниже порога, продавай предмет как есть и заходи в следующую базу."
+        ],
+        "trap": "Bloodvial на физ-оружии (Min Mod Level 65) навсегда блокирует Fracturing Orb — никогда не применяй Bloodvial до фиксации ключевого T1 мода.",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Открыть EV-калькулятор в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "elem-weapon",
+        "stageId": "white",
+        "title": "Белая база элем-оружия → проверка ilvl 81+ под T1 флэты",
+        "summary": "Для T1 Flat Fire/Cold/Lightning и +4/+5 Projectile критичен ilvl 81+; Attack Speed на ranged открывается уже с ilvl 37.",
+        "costTier": "Низкий вход",
+        "steps": [
+          "Убедись, что база имеет ilvl 81+ (T1 Flat Fire/Cold/Light и +4/+5 Proj); для melee-элем оружия нужен ilvl 77+ под T1 Attack Speed.",
+          "Прожми Orb of Transmutation + Orb of Augmentation в поиске одного T1 элементального флэта или T1 Attack Speed.",
+          "Пустые синие базы без T1 не корми дорогими сферами — переходи к следующей белой базе."
+        ],
+        "trap": "На элем-оружии не трать обычные Exalt на финише, когда доступны Greater/Perfect Exalt: в отличие от физ-оружия, здесь повышенный тир Exalt реально поднимает шанс элем-префиксов.",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Открыть досье оружия"
+      },
+      {
+        "archetypeId": "elem-weapon",
+        "stageId": "magic",
+        "title": "Синяя база элем-оружия с T1 → второй гарантированный флэт или AS",
+        "summary": "Greater Essence of Flames / Ice / Electricity или Haste переводит базу в Rare, добавляя второй сильный мод поверх T1.",
+        "costTier": "Средний (Greater Essence)",
+        "steps": [
+          "Если пойман T1 Flat одной стихии — прожми Greater Essence другой стихии (Flames, Ice или Electricity) для мгновенной пары флэтов.",
+          "Если пойман T1 Flat, но нужен темп — используй Greater Essence of Haste (14–16% ranged / 23–25% melee).",
+          "Оцени получившийся Rare с 2–3 модами: при наличии 2 сильных флэтов база готова к усиленному Exalt в 3-й префикс."
+        ],
+        "trap": "Не жми Alchemy на синюю заготовку с T1 — в PoE 2 Alchemy стирает существующие синие моды.",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Проверить моды оружия в Досье предметов"
+      },
+      {
+        "archetypeId": "elem-weapon",
+        "stageId": "rare-open",
+        "title": "Редкое элем-оружие с открытым слотом → Greater/Perfect Exalt работают в плюс",
+        "summary": "На Crossbows доля элементальных префиксов растёт с 46.0% (Exalt) до 50.8% (Greater) и 56.9% (Perfect) — используй это преимущество.",
+        "costTier": "Средний (Greater/Perfect Exalt + Jawbone)",
+        "steps": [
+          "Если открыт 3-й префикс под последний элементальный флэт — используй Sinistral Exaltation + Greater или Perfect Exalt (на Crossbows шанс элем-префикса 50.8% / 56.9%).",
+          "Для суффиксов закрой префиксы и примени Preserved Jawbone (0.010d), чтобы выбрать из 3 вариантов (Crit, AS, +Proj или нужный гибрид).",
+          "Если слот не закрылся нужной стихией, но есть 2× T1 флэта + AS — проверь рынок середняков, не сжигая валюту в ноль."
+        ],
+        "trap": "Не путай поведение Greater/Perfect Exalt на физ- и элем-оружии: для элем-арбалетов это плюс (+10.9% к доле элем-префиксов), а для физ — прямая потеря шанса.",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Перейти в Досье предметов"
+      },
+      {
+        "archetypeId": "elem-weapon",
+        "stageId": "finish",
+        "title": "Финиш элем-оружия → докрутка суффиксов и жёсткий стоп-кран",
+        "summary": "Закрывай последний суффикс без переплаты за Omen of Light, если это не топовая (BiS) пушка.",
+        "costTier": "Средний / Хай-энд",
+        "steps": [
+          "Проверь суммарный eDPS: если 3 префикса сильные, добирай Crit Chance / Attack Speed / +Proj через контролируемый суффикс или Sanguine Iron (Min Mod Level 35).",
+          "Перед Omen of Whittling (5.94d) проверь минимальный ilvl среди всех модов, чтобы не снести T1 Attack Speed на ranged (у него ilvl требования всего 37!).",
+          "Проверь окупаемость Omen of Light (21.33d) в калькуляторе ниже: на оружии до 60–80 Div реролл Desecrated почти никогда не окупается."
+        ],
+        "trap": "Главная ловушка ranged-оружия с Omen of Whittling: T1 Attack Speed на луках/арбалетах имеет порог ilvl 37 — Whittling часто выбирает именно его как «самый низкий ilvl мод»!",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Сравнить пороги EV в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "caster-minion",
+        "stageId": "white",
+        "title": "Белая база кастера / миньона → строгий контроль ilvl по типу предмета",
+        "summary": "Пороги сильно различаются: Foci берут +1 all Spell уже с ilvl 33, Wands +4 с ilvl 75, а Sceptres требуют ilvl 78 (+4 Minion) и 82 (% Spirit).",
+        "costTier": "Низкий вход",
+        "steps": [
+          "Сверь ilvl: Wands — 75+ (+4 спец. спеллы) / 80+ (Spell Dmg, Cast Speed); Staves — 78+ (+5 / +4 all); Sceptres — 78+ (+4 Minion, это потолок!) и 82+ (% Spirit, Allies Dmg); Foci — 33+ (+1 all Spell) / 70+ (Cast Speed).",
+          "На белой базе прожми Transmute + Aug, охотясь за +Skills, T1 % Spirit (на скипетрах) или T1 Spell Damage / Cast Speed.",
+          "На фокусах для бюджетного +1 all Spell выгодно использовать низкий ilvl (до 35), чтобы сузить пул модов."
+        ],
+        "trap": "Не ищи +5 Minion на Sceptres — потолок в 1.0 равен +4 Minion (ilvl 78). И не жми Greater/Perfect Exalt на скипетрах ради % Spirit!",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Открыть досье Скипетров и Фокусов"
+      },
+      {
+        "archetypeId": "caster-minion",
+        "stageId": "magic",
+        "title": "Синяя кастер-база с T1 → Command / Sorcery / Alacrity без потери T1",
+        "summary": "Превращай синюю базу в Rare через профильную Greater Essence: Command для скипетров, Sorcery/Alacrity для палочек и посохов.",
+        "costTier": "Средний (Greater Essence)",
+        "steps": [
+          "Для Sceptres с T1 % Spirit или +4 Minion нажми Greater Essence of Command — гарантирует 75–89% Allies Damage без сноса синего мода.",
+          "Для Wands/Staves с пойманным +4/+5 Skills применяй Greater Essence of Sorcery или Greater Essence of Alacrity.",
+          "Нужен +1 к максимуму Elemental Infusions? Поставь Mystic Alloy, когда доведёшь предмет до Rare."
+        ],
+        "trap": "Не поднимай синий Sceptre с +4 Minion через Greater/Perfect Exalt в надежде поймать % Spirit: шанс % Spirit обрушивается с 21.8% (обычный Exalt) до 12.5% (Greater) и 6.1% (Perfect).",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Смотреть ниши Скипетров и Фокусов"
+      },
+      {
+        "archetypeId": "caster-minion",
+        "stageId": "rare-open",
+        "title": "Редкий кастер / миньон с открытым слотом → обычный Exalt на скипетрах и целевая кость",
+        "summary": "На скипетрах для % Spirit используй строго обычный Exalted Orb; для закрытия стороны — Exaltation + Preserved Jawbone/Rib по слоту.",
+        "costTier": "Эконом-оптимум",
+        "steps": [
+          "На Sceptres с открытым префиксом под % Spirit нажимай обычный Exalted Orb (21.8% шанс), а НЕ Greater/Perfect Exalt.",
+          "Если нужно закрыть противоположную сторону перед Desecrated — используй Sinistral/Dextral Exaltation (0.034–0.056d) + Exalt вместо Necromancy (0.264–0.271d).",
+          "Для фокусов и палочек добирай недостающий Cast Speed / Spell Crit / +Skills через открытый слот и проверяй рыночную цену до дальнейших трат."
+        ],
+        "trap": "Критическая ловушка Sceptres: Greater Exalt снижает шанс % Spirit почти вдвое (12.5%), а Perfect Exalt — в 3.5 раза (6.1%) по сравнению с обычным Exalted Orb (21.8%).",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Открыть Досье кастер-предметов"
+      },
+      {
+        "archetypeId": "caster-minion",
+        "stageId": "finish",
+        "title": "Финиш кастера / миньона → дисциплина по Whittling и Omen of Light",
+        "summary": "Кастер-оружие с +4/+5 Skills и рабочими префиксами отлично продаётся как есть; дорогие омены оправданы только на топовых базах.",
+        "costTier": "Хай-энд (по порогу ΔV)",
+        "steps": [
+          "Проверь синергию: +4 Minion + % Spirit + Allies Dmg на Sceptre уже стоят дорого — не рискуй базой случайным Annul.",
+          "Если рассматриваешь Omen of Whittling (5.94d), проверь ilvl требования +3 all Spell на Wand (ilvl 60) или +1 all Spell на Focus (ilvl 33) — Whittling может снять именно +Skills!",
+          "Сверь порог ΔV в калькуляторе ниже: для Omen of Light (21.33d) при 25% шансе нужен прирост цены вещи минимум +85.32 Div."
+        ],
+        "trap": "На Focus (+1 all Spell имеет ilvl 33) и Wand (+3 all Spell имеет ilvl 60) нажатие Omen of Whittling без проверки уровней модов способно удалить сам +Skills.",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Проверить стратегии в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "armour",
+        "stageId": "white",
+        "title": "Белая база брони (ES / EV / AR) → ilvl 82+ и 2S под Horror",
+        "summary": "ilvl 82+ открывает 35% MS на сапогах и T1 Ele Res 41–45%; для перчаток и ботинок под Horror критичны 2 сокета (Exceptional 2S).",
+        "costTier": "Низкий / Средний (цена 2S базы)",
+        "steps": [
+          "Проверь пороги: ilvl 82+ для 35% MS и T1 Ele Res 41–45%; ilvl 81+ для Chaos Res 24–27%; ilvl 80+ для Body Life 225–250; ilvl 79+ для Body Flat Def; ilvl 78+ для Body Spirit +57–61.",
+          "Для перчаток +1 Melee открывается уже на ilvl 5, а +2 Melee — на ilvl 41 (хороший ориентир при оценке баз).",
+          "С белой базы крути Transmute + Aug до первого T1 защитного префикса (Flat/Percent ES, Life) или 35% MS на сапогах."
+        ],
+        "trap": "На ботинках не используй Essence of Hysteria в расчёте на топовую скорость — она даёт 30% MS, а не 35% MS. И не пытайся применять Standard Forgemarks (Scarlet Hide, max ilvl 64) на базах ilvl 82+.",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Открыть досье брони в Досье предметов"
+      },
+      {
+        "archetypeId": "armour",
+        "stageId": "magic",
+        "title": "Синяя броня с T1 → Enhancement / Body без потери первого T1",
+        "summary": "Greater Essence of Enhancement (68–79% Def) и Greater Essence of Body (100–119 Life) дают второй сильный префикс поверх T1.",
+        "costTier": "Средний (Greater Essence)",
+        "steps": [
+          "Если на Body Armour или шлеме пойман T1 Flat ES/EV/AR — нажми Greater Essence of Enhancement (68–79%) для мгновенной пары защитных префиксов.",
+          "Для Life-брони с T1 %/Flat защиты нажми Greater Essence of Body (100–119 Life).",
+          "На 2S перчатках и ботинках с готовыми сильными префиксами защищай префиксы через Dextral Crystallisation перед Essence of Horror (+60% socketed)."
+        ],
+        "trap": "Не трать Essence of Horror на пустые префиксы 2S перчаток или ботинок — сначала получи рабочие префиксы, иначе рискуешь сжечь 1.2+ Div на слабой заготовке.",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Смотреть Перчатки 2S и Ботинки в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "armour",
+        "stageId": "rare-open",
+        "title": "Редкая броня с открытым слотом → Preserved Rib строго в суффиксы",
+        "summary": "У брони эксклюзивные Desecrated-моды (Ele+Chaos Res, Corrupted Blood) есть ТОЛЬКО в суффиксах — закрывай префиксы и крути Rib в суффиксы.",
+        "costTier": "Эконом-оптимум (Exaltation + Preserved Rib)",
+        "steps": [
+          "На Body Armour ES обычный Exalt (57.4%), Greater (55.7%) и Perfect (59.1%) дают почти одинаковую долю ES-префиксов — не переплачивай за Perfect Exalt без причины.",
+          "Чтобы гарантировать Preserved Rib (0.010d) в суффиксы дешевле Necromancy (0.264–0.271d), закрой 1–2 пустых префикса через Sinistral Exaltation (0.034–0.056d) + Exalt.",
+          "Выбирай из 3 суффиксов Rib гибридный Ele+Chaos Res или Corrupted Blood Immunity (на сапогах)."
+        ],
+        "trap": "Фракционные омены (Sovereign / Blackblooded и др.) не работают на броне, а у Rib нет эксклюзивных Desecrated-префиксов — всегда направляй Rib в суффиксы при ≤2 суффиксах.",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Открыть рецепты брони в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "armour",
+        "stageId": "finish",
+        "title": "Финиш брони → Incurable Hide / Horror и запрет сжигания Omen of Light",
+        "summary": "На конвейерной броне 40–60% выручки дают середняки; Omen of Light оправдан только на BiS-вещах с Horror + идеальными префиксами.",
+        "costTier": "Средний / Хай-энд",
+        "steps": [
+          "Если суффиксы открыты и префиксы уже идеальны — нажми Dextral Crystallisation + Essence of Horror (+60% socketed) на 2S базе.",
+          "Для точечного добора/переролла на броне выше ilvl 64 используй Incurable Hide (Min Mod Level 35) вместо Scarlet Hide (max ilvl 64).",
+          "Если 3-й суффикс вышел проходным — продавай готового середняка. Omen of Light (21.33d) жми только если прирост цены выше ΔV из калькулятора."
+        ],
+        "trap": "При 3/3 суффиксах на 2S перчатках/ботинках с Horror НЕ нажимай Dextral Necromancy — это даст шанс 1 к 3 уничтожить сам Horror!",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Проверить EV брони в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "jewellery",
+        "stageId": "white",
+        "title": "Белая бижутерия (Amulets / Rings / Belts) → точный ilvl-порог",
+        "summary": "Amulets берут +3 Skills с ilvl 75 и Spirit с ilvl 54; Rings берут флэты и Mana с 75, Life с 54; Belts берут Life с 65 и Charm Charges с 81.",
+        "costTier": "Низкий вход",
+        "steps": [
+          "Сверь ilvl: Amulets — 75+ (+3 Skills, %ES), 80+ (Flat ES, All Ele Res), 82+ (Ele Res); Rings — 75+ (Flat Phys/Ele, Mana 165–179), 81+ (Chaos Res), 82+ (Ele Res); Belts — 65+ (Life), 81+ (Charm Charges), 82+ (Ele Res).",
+          "Прожми Transmute + Aug на белой базе — ищи +3 Skills / T1 Spirit (амулеты), T1 Flat или T1 Life (кольца), T1 Life / Charm Charges (пояса).",
+          "Для амулетов под +3 → +4 Breach заранее планируй покупку или крафт Fractured T1 Spirit до дорогих шагов."
+        ],
+        "trap": "Никогда не применяй Bloodvial (Min Mod Level 65) до Fracturing Orb — Bloodvial намертво блокирует последующий Fracture!",
+        "navigatorLink": "./navigator.html",
+        "navigatorLabel": "Открыть досье бижутерии"
+      },
+      {
+        "archetypeId": "jewellery",
+        "stageId": "magic",
+        "title": "Синяя бижутерия с T1 → переход в Rare и подготовка катализаторов",
+        "summary": "Сохраняй пойманный T1 через Regal или подходящую Greater Essence, а на кольцах готовь Flesh Catalyst строго в связке с Exaltation.",
+        "costTier": "Средний",
+        "steps": [
+          "Подними синюю базу с T1 в Rare без сноса синего мода (Regal или профильная Greater Essence под твой слот).",
+          "На кольцах при охоте за Life наноси Flesh Catalyst и ВСЕГДА комбинируй с Sinistral Exaltation — без него буст уходит в суффиксы (Life Regen / Leech).",
+          "На амулетах с Fractured T1 Spirit фиксируй цель по +3 Skills (Melee / Spell / Minion) до применения Essence of the Breach (+20% Max Quality)."
+        ],
+        "trap": "Omen of Catalysing Exaltation НЕ даёт 100% гарантию нужного тега и полностью сжигает нанесённое качество — всегда считай стоимость катализаторов в цене круга.",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Смотреть Кольца и Амулеты в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "jewellery",
+        "stageId": "rare-open",
+        "title": "Редкая бижутерия с открытым слотом → Collarbone и Sovereign Alloy",
+        "summary": "Закрывай ненужную сторону через Exaltation + Exalt и открывай 3 варианта через Preserved Collarbone (0.010d).",
+        "costTier": "Эконом-оптимум (0.044–0.066d)",
+        "steps": [
+          "Если нужно попасть Preserved Collarbone в суффиксы при 1–2 пустых префиксах — закрой префиксы через Sinistral Exaltation (0.034–0.056d) + Exalt.",
+          "На бижутерии работают фракционные омены (например, Omen of the Sovereign) — они добавляют 1 профильный слот из 3 в Well of Souls.",
+          "Чтобы усилить резисты на редкой бижутерии, кинь Sovereign Alloy (20–30% Resistance magnitudes) или Essence of the Breach (+20% Max Quality, работает с Fractured)."
+        ],
+        "trap": "Не пытайся «спасать» дешёвое сломанное кольцо через Auric Gold (Min Mod Level 35) или Eternal Gold (Min Mod Level 50) — при дешёвой базе выгоднее начать свежую заготовку.",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Открыть Кольца Flesh x5 в Конвейерах и EV"
+      },
+      {
+        "archetypeId": "jewellery",
+        "stageId": "finish",
+        "title": "Финиш бижутерии → +4 через 40% Quality, Sovereign Alloy и Bloodvial",
+        "summary": "На амулетах +3 → +4 требует 40% Q (Breach + 20 катализаторов на Rare); Bloodvials применяй строго на финальном шаге после Fracture.",
+        "costTier": "Хай-энд",
+        "steps": [
+          "На амулете с +3 Melee / Spell / Minion примени Essence of the Breach (+20% Max Quality) и доведи качество до 40% профильными катализаторами (Reaver / Sibilant / Necrotic) для апа в +4.",
+          "Если нужен финальный толчок резистов — оцени Sovereign Alloy (20–30% Res magnitudes) на подходящей базе.",
+          "Перед Omen of Light (21.33d) или Omen of Whittling (5.94d) проверь порог ΔV в калькуляторе: у бижутерии много модов с низким ilvl (например, Ring Life ilvl 54, Amulet Spirit ilvl 54)."
+        ],
+        "trap": "Помни про ilvl 54 у T1 Spirit на амулетах и T1 Life на кольцах: Omen of Whittling бьёт по минимальному ilvl и может снести именно T1 Spirit/Life, если он не Fractured!",
+        "navigatorLink": "./crafting.html",
+        "navigatorLabel": "Смотреть Амулет +3 → +4 в Конвейерах и EV"
+      }
+    ]
+  },
+  "economyRules": [
+    {
+      "id": "rule-exaltation-vs-necro",
+      "number": "01",
+      "badge": "Экономия 0.15–0.23 div",
+      "badgeTone": "emerald",
+      "icon": "./assets/icons/preserved-rib.png",
+      "title": "Закрытие стороны: Exaltation + Exalt дешевле, когда слот не жалко",
+      "body": "Если противоположную сторону не жалко закрыть дешёвым Exalt (1–2 пустых слота), нажми Sinistral/Dextral Exaltation (0.034–0.056d) + обычный Exalt и затем Preserved Bone (0.010d) — это экономит 0.15–0.23 div против Necromancy (0.264–0.271d). А на 2S-броне с готовыми префиксами, где лишний Exalt испортит слот, бери Dextral Necromancy.",
+      "metric": "0.044–0.066d (Exaltation) против 0.264–0.271d (Necromancy)"
+    },
+    {
+      "id": "rule-greater-perfect-trap",
+      "number": "02",
+      "badge": "Ловушка тиров Exalt",
+      "badgeTone": "crimson",
+      "icon": "./assets/icons/greater-exalted-orb.png",
+      "title": "Greater / Perfect Exalt не всегда лучше обычного Exalted Orb",
+      "body": "Отрезание низких тиров меняет доли пула по-разному: на Crossbows повышает элем-префиксы (46.0% → 50.8% → 56.9%), но роняет физ (34.4% → 27.0% → 24.0%); на Sceptres обрушивает % Spirit (21.8% → 12.5% → 6.1%); на Body Armour ES почти без разницы (57.4% vs 55.7% vs 59.1%).",
+      "metric": "Sceptres % Spirit: 21.8% → 6.1%"
+    },
+    {
+      "id": "rule-magic-greater-essence",
+      "number": "03",
+      "badge": "Бесплатный 2-й целевой мод",
+      "badgeTone": "gold",
+      "icon": "./assets/icons/essence-of-horror.png",
+      "title": "Magic T1 → Greater Essence → Rare без сноса пойманного T1",
+      "body": "В отличие от Orb of Alchemy (который стирает синие моды), профильная Greater Essence переводит Magic-базу с T1 сразу в Rare и сохраняет твой T1, дописывая второй гарантированный мод: Command, Haste, Flames/Ice/Electricity, Sorcery/Alacrity, Enhancement, Body.",
+      "metric": "2 целевых мода до первого Exalt"
+    },
+    {
+      "id": "rule-omen-threshold",
+      "number": "04",
+      "badge": "Формула ΔV = цена / шанс",
+      "badgeTone": "gold",
+      "icon": "./assets/icons/omen-of-light.png",
+      "title": "Порог окупаемости дорогих оменов + дешёвые Forgemarks",
+      "body": "Дорогой омен имеет смысл, только если предмет после удачного клика подорожает больше чем на «цена омена ÷ шанс». Для средних вещей вместо Omen of Light (21.33d) и Whittling (5.94d) бери Forgemarks (от ~1 ex до 2.26d) или продавай середняка.",
+      "metric": "ΔV = цена_омена / шанс",
+      "hasCalculator": true
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "phys-weapon",
+      "label": "Физ-оружие",
+      "bases": "2H Swords / Maces / Crossbows / Bows",
+      "icon": "./assets/icons/greatsword.png",
+      "bone": "Preserved / Ancient Jawbone",
+      "essences": [
+        "Greater Essence of Haste (23–25% Attack Speed melee / 14–16% ranged)",
+        "Greater Essence of Battle",
+        "Perfect Essence of Haste (Onslaught)"
+      ],
+      "weightNote": "Сравнение весов Crossbows (Exalt → Greater → Perfect): Phys 34.4% → 27.0% → 24.0% — повышенный Exalt ВРЕДИТ физ-префиксам!",
+      "weightTone": "crimson",
+      "thresholds": [
+        { "mod": "% Physical Damage (170–179%)", "side": "Prefix", "ilvl": "82", "note": "Главный потолок базы" },
+        { "mod": "Hybrid % Phys + Accuracy (75–79%)", "side": "Prefix", "ilvl": "81", "note": "Критичен для топ pDPS" },
+        { "mod": "Flat Physical Damage", "side": "Prefix", "ilvl": "75", "note": "Доступен рано" },
+        { "mod": "+5 Melee / +5 Proj Crossbow / +4 Proj Bow", "side": "Suffix", "ilvl": "81", "note": "Топ-суффикс для скейла" },
+        { "mod": "Attack Speed (T1)", "side": "Suffix", "ilvl": "77 melee / 37 ranged", "note": "Осторожно с Whittling на ranged!" },
+        { "mod": "Critical Hit Chance", "side": "Suffix", "ilvl": "73", "note": "Сильный финишный суффикс" }
+      ]
+    },
+    {
+      "id": "elem-weapon",
+      "label": "Элем-оружие",
+      "bases": "Crossbows / Bows / 1H–2H",
+      "icon": "./assets/icons/massive-greathammer.png",
+      "bone": "Preserved / Ancient Jawbone",
+      "essences": [
+        "Greater Essence of Haste (14–16% ranged / 23–25% melee)",
+        "Greater Essence of Flames (Flat Fire)",
+        "Greater Essence of Ice (Flat Cold)",
+        "Greater Essence of Electricity (Flat Lightning)"
+      ],
+      "weightNote": "Сравнение весов Crossbows (Exalt → Greater → Perfect): Elem 46.0% → 50.8% → 56.9% — здесь Greater и Perfect Exalt реально ПОМОГАЮТ!",
+      "weightTone": "emerald",
+      "thresholds": [
+        { "mod": "Flat Fire / Cold / Lightning (T1)", "side": "Prefix", "ilvl": "81", "note": "Все 3 стихии на одном пороге" },
+        { "mod": "+4 Proj Bow / +5 Proj Crossbow", "side": "Suffix", "ilvl": "81", "note": "Максимальный +Levels" },
+        { "mod": "Attack Speed (T1)", "side": "Suffix", "ilvl": "37 ranged / 77 melee", "note": "Низкий ilvl на ranged — риск Whittling" }
+      ]
+    },
+    {
+      "id": "caster-minion",
+      "label": "Кастеры и миньоны",
+      "bases": "Wands / Staves / Sceptres / Foci",
+      "icon": "./assets/icons/sceptre.png",
+      "bone": "Preserved / Ancient Jawbone (оружие) · Preserved Rib (Foci)",
+      "essences": [
+        "Greater Essence of Command (75–89% Allies Damage)",
+        "Greater Essence of Sorcery",
+        "Greater Essence of Alacrity",
+        "Mystic Alloy (+1 max Elemental Infusions)"
+      ],
+      "weightNote": "Ловушка Sceptres на % Spirit: обычный Exalt 21.8% vs Greater 12.5% vs Perfect 6.1% — ВСЕГДА нажимай обычный Exalt под % Spirit!",
+      "weightTone": "crimson",
+      "thresholds": [
+        { "mod": "Wands: +4 спец. спеллы / +3 all Spell", "side": "Suffix", "ilvl": "75 / 60", "note": "+3 all имеет ilvl 60" },
+        { "mod": "Wands: Spell Damage / Cast Speed (T1)", "side": "Prefix / Suffix", "ilvl": "80 / 80", "note": "База ilvl 80+ для полного пула" },
+        { "mod": "Staves: +5 спец. / +4 all Spell", "side": "Suffix", "ilvl": "78 / 78", "note": "Порог ilvl 78" },
+        { "mod": "Sceptres: +4 Minion Skills (потолок!)", "side": "Suffix", "ilvl": "78", "note": "+5 не существует в 1.0" },
+        { "mod": "Sceptres: % Spirit / Allies Damage (T1)", "side": "Prefix", "ilvl": "82 / 82", "note": "Только обычный Exalt на % Spirit" },
+        { "mod": "Foci: +1 all Spell / Cast Speed (T1)", "side": "Suffix", "ilvl": "33 / 70", "note": "Ниша ilvl ≤ 35 под +1 all Spell" }
+      ]
+    },
+    {
+      "id": "armour",
+      "label": "Броня",
+      "bases": "Body Armour / Helmets / Gloves / Boots",
+      "icon": "./assets/icons/massive-mitts.png",
+      "bone": "Preserved / Ancient Rib (эксклюзивы ТОЛЬКО в суффиксах: Ele+Chaos Res, Corrupted Blood)",
+      "essences": [
+        "Greater Essence of Enhancement (68–79% Defences)",
+        "Greater Essence of Body (100–119 Life)",
+        "Essence of Horror (+60% Socketed Effect на 2S)",
+        "Essence of Hysteria (Boots 30% MS — ловушка, не 35%!)"
+      ],
+      "weightNote": "Body Armour ES (Exalt → Greater → Perfect): 57.4% vs 55.7% vs 59.1% — разница минимальна. На броне Rib всегда крутится в суффиксы.",
+      "weightTone": "gold",
+      "thresholds": [
+        { "mod": "Boots: 35% Movement Speed (T1)", "side": "Prefix", "ilvl": "82", "note": "Hysteria даёт только 30%!" },
+        { "mod": "Elemental Resistance (41–45%)", "side": "Suffix", "ilvl": "82", "note": "Верхний порог резов" },
+        { "mod": "Chaos Resistance (24–27%)", "side": "Suffix", "ilvl": "81", "note": "Также ловится гибридом с Rib" },
+        { "mod": "Body: Life (+225–250) / Flat Def / % Def", "side": "Prefix", "ilvl": "80 / 79 / 75", "note": "База ilvl 80+ для Life и 79+ для ES" },
+        { "mod": "Body: Spirit (+57–61)", "side": "Prefix", "ilvl": "78", "note": "Критично для миньонов/аур" },
+        { "mod": "Gloves: +1 Melee / +2 Melee Skills", "side": "Suffix", "ilvl": "5 / 41", "note": "Низкий ilvl порога!" }
+      ]
+    },
+    {
+      "id": "jewellery",
+      "label": "Бижутерия",
+      "bases": "Amulets / Rings / Belts",
+      "icon": "./assets/icons/prismatic-ring.png",
+      "bone": "Preserved / Ancient Collarbone",
+      "essences": [
+        "Essence of the Breach (+20% Max Quality, работает с Fractured)",
+        "Sovereign Alloy (20–30% Resistance magnitudes)"
+      ],
+      "weightNote": "На бижутерии работают фракционные омены (Sovereign и др.) и катализаторы, но Bloodvial блокирует Fracture — сначала Fracturing Orb!",
+      "weightTone": "gold",
+      "thresholds": [
+        { "mod": "Amulets: +3 Skills / % ES", "side": "Suffix / Prefix", "ilvl": "75 / 75", "note": "+3 → +4 через Breach + 40% Q" },
+        { "mod": "Amulets: Spirit (+47–50)", "side": "Prefix", "ilvl": "54", "note": "Низкий ilvl — береги от Whittling" },
+        { "mod": "Amulets: Flat ES / All Ele Res / Ele Res", "side": "Prefix / Suffix", "ilvl": "80 / 80 / 82", "note": "Топ-база ilvl 80–82+" },
+        { "mod": "Rings: Flat Phys/Ele / Mana (+165–179)", "side": "Prefix", "ilvl": "75 / 75", "note": "Life T1 уже с ilvl 54" },
+        { "mod": "Rings: Ele Res / Chaos Res", "side": "Suffix", "ilvl": "82 / 81", "note": "Collarbone даёт гибрид Ele+Chaos" },
+        { "mod": "Belts: Life / Charm Charges / Ele Res", "side": "Prefix / Suffix", "ilvl": "65 / 81 / 82", "note": "Charm Charges требуют ilvl 81+" }
+      ]
+    }
+  ],
+  "forgemarks": [
+    {
+      "id": "incurable-hide",
+      "name": "Incurable Hide",
+      "type": "Endgame Forgemark",
+      "slotCategory": "armour-belts",
+      "slotLabel": "Броня / Пояса",
+      "limit": "Min Mod Level 35",
+      "limitTone": "gold",
+      "price": "0.31d · срез 02.01.2027",
+      "effect": "Эндгейм Forgemark для брони и поясов (Min Mod Level 35). Рабочая замена Scarlet Hide на базах ilvl 65–82+.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/es-helmet.png"
+    },
+    {
+      "id": "scarlet-hide",
+      "name": "Scarlet Hide",
+      "type": "Standard Forgemark",
+      "slotCategory": "armour-belts",
+      "slotLabel": "Броня / Пояса",
+      "limit": "Max ilvl 64",
+      "limitTone": "crimson",
+      "price": "~1 ex / 0.003d · срез 02.01.2027",
+      "effect": "Среднеуровневый Forgemark для брони и поясов. Жёсткий потолок Max ilvl 64 — на эндгейм-базах ilvl 75–82+ не работает.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/sandsworn-sandals.png"
+    },
+    {
+      "id": "sanguar-thread",
+      "name": "Sanguar Thread",
+      "type": "Standard Forgemark",
+      "slotCategory": "armour-belts",
+      "slotLabel": "Броня / Пояса",
+      "limit": "Max ilvl 35",
+      "limitTone": "crimson",
+      "price": "~3 ex / 0.009d · срез 02.01.2027",
+      "effect": "Базовый Forgemark для брони и поясов до ilvl 35 — подходит для ниш вроде перчаток +1/+2 Melee на раннем ilvl.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/massive-mitts.png"
+    },
+    {
+      "id": "bloodvial-eldra",
+      "name": "Bloodvial of Eldra",
+      "type": "Bloodvial",
+      "slotCategory": "armour-belts",
+      "slotLabel": "Броня",
+      "limit": "Min Mod Level 65",
+      "limitTone": "crimson",
+      "price": "1.44d · срез 02.01.2027",
+      "effect": "Эндгейм Bloodvial для брони: открывает топовые защитные моды, например сапоги с Immune to Chill / Frozen / Decompose.",
+      "blocksFracture": true,
+      "icon": "./assets/icons/bloodvial-of-eldra.png"
+    },
+    {
+      "id": "sanguine-iron",
+      "name": "Sanguine Iron",
+      "type": "Endgame Forgemark",
+      "slotCategory": "weapons-quivers",
+      "slotLabel": "Оружие / Колчаны",
+      "limit": "Min Mod Level 35",
+      "limitTone": "gold",
+      "price": "0.98d · срез 02.01.2027",
+      "effect": "Эндгейм Forgemark для оружия и колчанов с отсечкой модов ниже уровня 35. Бюджетная альтернатива дорогим оменам.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/massive-greathammer.png"
+    },
+    {
+      "id": "sanguar-resin",
+      "name": "Sanguar Resin",
+      "type": "Standard Forgemark",
+      "slotCategory": "weapons-quivers",
+      "slotLabel": "Оружие / Колчаны",
+      "limit": "Max ilvl 35",
+      "limitTone": "crimson",
+      "price": "0.055d · срез 02.01.2027",
+      "effect": "Базовый Forgemark для раннего оружия и колчанов. Не применяется к предметам выше ilvl 35.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/greatsword.png"
+    },
+    {
+      "id": "bloodvial-komaki",
+      "name": "Bloodvial of Komaki",
+      "type": "Bloodvial",
+      "slotCategory": "weapons-quivers",
+      "slotLabel": "Оружие",
+      "limit": "Min Mod Level 65",
+      "limitTone": "crimson",
+      "price": "0.93d · срез 02.01.2027",
+      "effect": "Эндгейм Bloodvial для оружия: нужен под целевой высокоуровневый суффикс на уже собранной базе.",
+      "blocksFracture": true,
+      "icon": "./assets/icons/bloodvial-of-eldra.png"
+    },
+    {
+      "id": "eternal-gold",
+      "name": "Eternal Gold",
+      "type": "High-End Forgemark",
+      "slotCategory": "jewellery",
+      "slotLabel": "Амулеты / Кольца",
+      "limit": "Min Mod Level 50",
+      "limitTone": "emerald",
+      "price": "7.19d · срез 02.01.2027",
+      "effect": "Старший Forgemark для амулетов и колец с отсечкой ниже 50-го уровня модов. Имеет смысл только на дорогих заготовках.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/divine.png"
+    },
+    {
+      "id": "auric-gold",
+      "name": "Auric Gold",
+      "type": "Endgame Forgemark",
+      "slotCategory": "jewellery",
+      "slotLabel": "Амулеты / Кольца",
+      "limit": "Min Mod Level 35",
+      "limitTone": "gold",
+      "price": "2.26d · срез 02.01.2027",
+      "effect": "Эндгейм Forgemark для амулетов и колец (Min Mod Level 35). На дешёвых кольцах свежая база часто выходит выгоднее.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/solar-amulet.png"
+    },
+    {
+      "id": "sanguar-oil",
+      "name": "Sanguar Oil",
+      "type": "Standard Forgemark",
+      "slotCategory": "jewellery",
+      "slotLabel": "Амулеты / Кольца",
+      "limit": "Max ilvl 35",
+      "limitTone": "crimson",
+      "price": "0.12d · срез 02.01.2027",
+      "effect": "Базовый Forgemark для низкоуровневых амулетов и колец (кампания и твинк-ниши). Потолок ilvl 35.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/prismatic-ring.png"
+    },
+    {
+      "id": "bloodvial-sevira",
+      "name": "Bloodvial of Sevira",
+      "type": "Bloodvial",
+      "slotCategory": "jewellery",
+      "slotLabel": "Амулеты / Пояса",
+      "limit": "Min Mod Level 65",
+      "limitTone": "crimson",
+      "price": "0.19d · срез 02.01.2027",
+      "effect": "Эндгейм Bloodvial для амулетов и поясов: добирает высокоуровневые моды от 65-го уровня.",
+      "blocksFracture": true,
+      "icon": "./assets/icons/bloodvial-of-eldra.png"
+    },
+    {
+      "id": "bloodvial-rithva",
+      "name": "Bloodvial of Rithva",
+      "type": "Bloodvial",
+      "slotCategory": "jewellery",
+      "slotLabel": "Амулеты / Кольца",
+      "limit": "Min Mod Level 65",
+      "limitTone": "crimson",
+      "price": "0.046d · срез 02.01.2027",
+      "effect": "Эндгейм Bloodvial для амулетов и колец — например, под крафт Mnemonic Ring.",
+      "blocksFracture": true,
+      "icon": "./assets/icons/bloodvial-of-eldra.png"
+    },
+    {
+      "id": "raw-bloodstone",
+      "name": "Raw Bloodstone",
+      "type": "Jewel Forgemark",
+      "slotCategory": "jewels",
+      "slotLabel": "Самоцветы",
+      "limit": "Без капа ilvl",
+      "limitTone": "emerald",
+      "price": "0.70d · срез 02.01.2027",
+      "effect": "Профильный Forgemark для самоцветов без ограничения по ilvl базы.",
+      "blocksFracture": false,
+      "icon": "./assets/icons/diamond-jewel.png"
+    }
+  ],
+  "myths": [
+    {
+      "id": "myth-homogenising",
+      "number": "01",
+      "oldAdvice": "«Используй Omen of Homogenising для копирования тегов при Exalt»",
+      "reality": "Omen of Homogenising удалён в патче 1.0. Любой рецепт из гайдов 0.1–0.4, который опирается на него, больше не воспроизводится."
+    },
+    {
+      "id": "myth-ominous-portents",
+      "number": "02",
+      "oldAdvice": "«Активируй Omen of Ominous Portents перед крафтом»",
+      "reality": "Omen of Ominous Portents удалён в 1.0 — не ищи его на бирже и не закладывай в цепочку."
+    },
+    {
+      "id": "myth-coronation",
+      "number": "03",
+      "oldAdvice": "«Закрывай шаг через Omen of Coronation»",
+      "reality": "Omen of Coronation удалён в 1.0. Вместо старых оменов используй закрытие стороны Exaltation + Preserved Bone или профильные эссенции."
+    },
+    {
+      "id": "myth-alchemy-magic",
+      "number": "04",
+      "oldAdvice": "«Поймал синий T1 → кидай Orb of Alchemy, чтобы апнуть в Rare»",
+      "reality": "В PoE 2 Orb of Alchemy полностью стирает существующие синие моды! Чтобы сохранить T1, нажимай Regal Orb или профильную Greater Essence."
+    },
+    {
+      "id": "myth-haste-armour",
+      "number": "05",
+      "oldAdvice": "«Нажми Essence of Haste на ботинки или броню ради скорости»",
+      "reality": "Essence of Haste работает ТОЛЬКО на оружии (Attack Speed 23–25% melee / 14–16% ranged, Perfect — Onslaught). На броне и сапогах она не применима."
+    },
+    {
+      "id": "myth-catalysing-100",
+      "number": "06",
+      "oldAdvice": "«Omen of Catalysing Exaltation даёт 100% гарантию нужного тега»",
+      "reality": "Не 100%! Омен лишь усиливает вес тега пропорционально нанесённому качеству и полностью сжигает качество после клика (например, на кольцах с Flesh Catalyst шанс Life ~28%, а не 100%)."
+    },
+    {
+      "id": "myth-standard-forgemarks",
+      "number": "07",
+      "oldAdvice": "«Кидай дешёвый Scarlet Hide или Sanguar на любую эндгейм-базу»",
+      "reality": "У Standard Forgemarks жёсткий потолок: Max ilvl 35 (Sanguar Oil/Resin/Thread) и Max ilvl 64 (Scarlet Hide). На базах ilvl 75–82+ нужны Auric Gold, Sanguine Iron, Incurable Hide, Eternal Gold или Bloodvials."
+    },
+    {
+      "id": "myth-bloodvial-fracture",
+      "number": "08",
+      "oldAdvice": "«Сначала прокрути Bloodvial, а удачный T1 потом зафиксируй Fracture»",
+      "reality": "Ловушка! Bloodvial навсегда блокирует последующий Fracturing Orb. Правильный порядок строго обратный: сначала Fracture, и только потом Bloodvial."
+    },
+    {
+      "id": "myth-whittling-tier",
+      "number": "09",
+      "oldAdvice": "«Omen of Whittling всегда удаляет самый худший тир (T5/T6)»",
+      "reality": "Whittling выбирает мод по минимальному ilvl требования мода, а НЕ по номеру тира! Поэтому T1 Attack Speed на луках (ilvl 37), T1 Spirit на амулетах (ilvl 54) и +1 all Spell на фокусах (ilvl 33) легко сносятся Whittling."
+    },
+    {
+      "id": "myth-hysteria-35ms",
+      "number": "10",
+      "oldAdvice": "«Essence of Hysteria гарантирует 35% Movement Speed на сапогах»",
+      "reality": "Essence of Hysteria на сапогах даёт только 30% Movement Speed. Настоящие 35% MS требуют базу ilvl 82+ и ловятся роллом или готовыми префиксами."
+    }
+  ],
+  "guides": [
+    {
+      "name": "Maxroll",
+      "focus": "Базовые гайды по механикам 1.0, прогрессия и таблицы порогов."
+    },
+    {
+      "name": "Mobalytics",
+      "focus": "Билдовые чек-листы и требования к слотам под конкретные архетипы."
+    },
+    {
+      "name": "Spud the King",
+      "focus": "Практический крафт эндгейм-баз и экономика лиги."
+    },
+    {
+      "name": "MedievalMarty",
+      "focus": "Разбор весов модов, оменов и Forward-Only цепочек."
+    },
+    {
+      "name": "Raxxanterax",
+      "focus": "Короткие шпаргалки по старту в 1.0."
+    },
+    {
+      "name": "Lolcohol",
+      "focus": "Пошаговый крафт оружия, брони и бижутерии с разбором рисков."
+    },
+    {
+      "name": "Belton",
+      "focus": "Хай-энд крафт и математика дорогих оменов."
+    },
+    {
+      "name": "Diztoh",
+      "focus": "Точечные ниши, эксплойт весов Exalt и бюджетные конвейеры."
+    }
+  ]
+}

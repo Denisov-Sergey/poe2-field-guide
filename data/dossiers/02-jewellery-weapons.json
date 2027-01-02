@@ -923,16 +923,17 @@
       "legacyIds": [
         "mace-2h-giant-maul",
         "sword-2h-1250-pdps",
-        "base-prep-greatswords"
+        "base-prep-greatswords",
+        "crossbow-ele-haste"
       ],
-      "title": "Оружие 2H: Greatswords и Giant Maul",
+      "title": "Оружие 2H: Мечи, Булавы и Арбалеты",
       "titleEn": "2H Weapons: Greatswords & Giant Maul",
       "category": "weapons",
       "budgetTier": "high",
       "budgetLabel": "До 15 Div (Base-Prep) / 120+ Div (полный крафт)",
       "status": "active",
       "icon": "./assets/icons/greatsword.png",
-      "summary": "Три ветки двуручного оружия: быстрый Base-Prep двуручных мечей (2S/3S) под продажу заготовок T1 Phys, полный крафт 2H булавы Giant Maul / Massive Greathammer (+5 Melee + Aftershock) и хай-энд 2H меч на 1250 pDPS с кэшбэком при промахе в Attack Speed.",
+      "summary": "Четыре ветки двуручного оружия: подготовка баз двуручных мечей (2S/3S) под продажу заготовок T1 Phys, полный крафт 2H булавы Giant Maul / Massive Greathammer (+5 Melee + Aftershock), хай-энд 2H меч на 1250+ pDPS с кэшбэком при промахе в Attack Speed и бюджетный элем-арбалет ilvl 81+.",
       "searchTags": [
         "weapons",
         "оружие",
@@ -1303,6 +1304,52 @@
               "label": "Тир A (кэшбэк)",
               "text": "Промах в Attack Speed закрывает часть риска продажей за 45–135d."
             }
+          ]
+        },
+        {
+          "id": "crossbow-ele-haste",
+          "title": "4. Элем-арбалет ilvl 81+ (Magic T1 Flat Ele + Greater Haste + Greater Exalt + Jawbone)",
+          "budgetLabel": "Вход ~16–20 ex (< 0.1 Div)",
+          "status": "active",
+          "summary": "Бюджетный крафт элем-арбалета ilvl 81+ (Flexed / Desolate / Siege / Gemini Crossbow): на Crossbows Greater Exalted Orb повышает шанс элем-префиксов с 46.0% до 50.8%, а при хорошем проке последний слот добивается Preserved Jawbone.",
+          "metrics": [
+            { "label": "Вход (02.01.2027)", "value": "~16–20 ex (< 0.1 div)" },
+            { "label": "Шанс элем-префиксов", "value": "46.0% → 50.8% (Greater Exalt)" },
+            { "label": "Цель 550+ eDPS", "value": "3–5 Div" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Синяя база ilvl 81+ с T1 Flat Ele",
+              "icon": "./assets/icons/greatsword.png",
+              "action": "На ilvl 81+ (Flexed / Desolate / Siege / Gemini Crossbow) открыты все T1 плоские элем-префиксы (Flat Light/Fire/Cold) и +5 Projectile Skills. Купи синюю базу (1–3 ex на срезе 02.01.2027) с T1 плоским элем-уроном.",
+              "costLabel": "1–3 ex"
+            },
+            {
+              "num": 2,
+              "title": "Greater Essence of Haste",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Примени Greater Essence of Haste: гарантированно добавляет 14–16% Attack Speed во 2-й суффикс без сноса T1 плоского элем-урона.",
+              "costLabel": "часть входа"
+            },
+            {
+              "num": 3,
+              "title": "Greater Exalted Orb",
+              "icon": "./assets/icons/greater-exalted-orb.png",
+              "action": "Кинь Greater Exalted Orb (min lvl 35): на Crossbows он повышает шанс элем-префиксов с 46.0% до 50.8%. При промахе — немедленный стоп на копеечных потерях. Не трать Perfect Exalt (2.86 div).",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 4,
+              "title": "Preserved Jawbone (при хорошем проке)",
+              "icon": "./assets/icons/preserved-jawbone.png",
+              "action": "Если префикс лёг удачно, добей последний слот через Preserved Jawbone (в Well of Souls бери Penetration, Projectile Damage, Reload Speed или плоский урон). Не трать Ancient Jawbone (10 div) на бюджетный проход.",
+              "costLabel": "дёшево"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "550+ eDPS", "text": "Готовый арбалет торгуется за 3–5 div при входе меньше 0.1 div." },
+            { "tone": "stop", "label": "Промах на Greater Exalt", "text": "Сразу стоп — потери копеечные, переходи к следующей базе. Без Perfect Exalt и Ancient Jawbone." }
           ]
         }
       ],

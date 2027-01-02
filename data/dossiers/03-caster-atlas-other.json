@@ -5,7 +5,8 @@
       "id": "focus-sceptre",
       "legacyIds": [
         "focus-ilvl35-sanguar",
-        "sceptre-minions-sanguar"
+        "sceptre-minions-sanguar",
+        "sceptre-ilvl82-minion4"
       ],
       "title": "Фокус и Скипетр (ilvl ≤ 35 Sanguar / ilvl 78+)",
       "titleEn": "Focus & Rattling Sceptre (Sanguar Reforge)",
@@ -307,28 +308,28 @@
               "num": 1,
               "title": "Подготовка базы ilvl 33–35",
               "icon": "./assets/icons/focus.png",
-              "action": "Возьмите Focus с ilvl строго от 33 до 35 (ниже 33 не роллится +1 All Spell, выше 35 не работает Sanguar Thread).",
+              "action": "Возьми Focus с ilvl строго от 33 до 35 (ниже 33 не роллится +1 All Spell, выше 35 не работает Sanguar Thread).",
               "costLabel": "Дёшево"
             },
             {
               "num": 2,
               "title": "4× Sanguar Thread и Reforge",
               "icon": "./assets/icons/fracturing-orb.png",
-              "action": "Примените 4× Sanguar Thread и выполните Reforge: до 4 модов поднимаются на +1 тир и становятся Fractured.",
+              "action": "Примени 4× Sanguar Thread и выполни Reforge: до 4 модов поднимаются на +1 тир и становятся Fractured.",
               "costLabel": "Средний расход"
             },
             {
               "num": 3,
               "title": "Проверка more Spell Damage",
               "icon": "./assets/icons/chaos.png",
-              "action": "Проверьте наличие (20-21)% more Spell Damage и высокого ES. При удачном Fractured +1 All Spell доведите префиксы.",
+              "action": "Проверь наличие (20-21)% more Spell Damage и высокого ES. При удачном Fractured +1 All Spell доведи префиксы.",
               "costLabel": "По ситуации"
             },
             {
               "num": 4,
               "title": "Финиш Transcendent Alloy",
               "icon": "./assets/icons/exalted-orb.png",
-              "action": "Закройте суффиксы через Transcendent Alloy. Убедитесь, что на предмете нет обычного Cast Speed (они конфликтуют).",
+              "action": "Закрой суффиксы через Transcendent Alloy. Убедись, что на предмете нет обычного Cast Speed (они конфликтуют).",
               "costLabel": "Финиш"
             }
           ],
@@ -375,28 +376,28 @@
               "num": 1,
               "title": "Выбор базы Rattling Sceptre",
               "icon": "./assets/icons/sceptre.png",
-              "action": "Для Sanguar-ветки берите Rattling Sceptre ilvl 25–35 с +2 Minions. Для эндгейма — ilvl 78+ (или 82 под T1 Spirit).",
+              "action": "Для Sanguar-ветки бери Rattling Sceptre ilvl 25–35 с +2 Minions. Для эндгейма — ilvl 78+ (или 82 под T1 Spirit).",
               "costLabel": "База"
             },
             {
               "num": 2,
               "title": "Reforge через Sanguar Resin",
               "icon": "./assets/icons/fracturing-orb.png",
-              "action": "На базе ilvl ≤ 35 используйте именно Sanguar Resin (не Sanguine Iron): +2 Minions поднимается в Fractured +3 Minions.",
+              "action": "На базе ilvl ≤ 35 используй именно Sanguar Resin (не Sanguine Iron): +2 Minions поднимается в Fractured +3 Minions.",
               "costLabel": "Для ilvl ≤ 35"
             },
             {
               "num": 3,
               "title": "Добор Spirit и Allies Damage",
               "icon": "./assets/icons/greater-exalted-orb.png",
-              "action": "На эндгейм-базах добивайте префиксы +4 Minions, % increased Spirit и Allies deal increased Damage.",
+              "action": "На эндгейм-базах добивай префиксы +4 Minions, % increased Spirit и Allies deal increased Damage.",
               "costLabel": "Основной расход"
             },
             {
               "num": 4,
               "title": "Финиш The Runebinder's Alloy",
               "icon": "./assets/icons/exalted-orb.png",
-              "action": "Завершите крафт через The Runebinder's Alloy (Puppet Master), чтобы усилить билд приспешников.",
+              "action": "Заверши крафт через The Runebinder's Alloy (Puppet Master), чтобы усилить билд приспешников.",
               "costLabel": "Финиш"
             }
           ],
@@ -414,8 +415,54 @@
             {
               "tone": "stop",
               "label": "Стоп",
-              "text": "Не ищите +5 Minions — в 1.0.1 этот тир отключён."
+              "text": "Не ищи +5 Minions — в 1.0.1 этот тир отключён."
             }
+          ]
+        },
+        {
+          "id": "sceptre-ilvl82-minion4",
+          "title": "Magic +4 Minion скипетр ilvl 78–82 (Greater Command + 2× Dextral Exalt + Jawbone в последний префикс)",
+          "budgetLabel": "Вход ~0.11 Div (~2–3 c) · выход 5–9 Div",
+          "status": "active",
+          "summary": "Бюджетный эндгейм-крафт на синей базе Omen/Rattling Sceptre ilvl 78–82 с +4 Minion Skills: гарантированный урон союзников через Greater Essence of Command, дешёвое закрытие оставшихся 2 суффиксов через 2× Dextral Exalt и добор % Spirit через Preserved Jawbone в последний (3-й) префикс.",
+          "metrics": [
+            { "label": "Вход (02.01.2027)", "value": "~0.11 div (2–3 c)" },
+            { "label": "Шанс % Spirit (Jawbone)", "value": "~53% (3 выбора, 21.84% база)" },
+            { "label": "EV / BE (02.01.2027)", "value": "EV +2.6..+4.8 div · BE 0.21 div" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Magic +4 Minion + Aug (1-й суффикс)",
+              "icon": "./assets/icons/sceptre.png",
+              "action": "Возьми синюю базу Magic Omen/Rattling Sceptre ilvl 78–82 с +4 to Level of all Minion Skills (Slavedriver's, потолок T1) и докинь Orb of Augmentation в 1-й суффикс.",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 2,
+              "title": "Greater Essence of Command",
+              "icon": "./assets/icons/essence-of-horror.png",
+              "action": "Примени Greater Essence of Command — гарантированно добавляет Allies in your Presence deal 75–89% increased Damage во 2-й префикс без сноса +4 Minion.",
+              "costLabel": "часть входа"
+            },
+            {
+              "num": 3,
+              "title": "2× Omen of Dextral Exaltation + 2× Exalt",
+              "icon": "./assets/icons/exalted-orb.png",
+              "action": "Закрой оставшиеся 2 суффикса двумя обычными Exalted Orb через Omen of Dextral Exaltation — это в 3 раза дешевле, чем Omen of Sinistral Necromancy.",
+              "costLabel": "дёшево"
+            },
+            {
+              "num": 4,
+              "title": "Preserved Jawbone в последний (3-й) префикс + 20% Quality",
+              "icon": "./assets/icons/preserved-jawbone.png",
+              "action": "Примени Preserved Jawbone в последний (3-й) префикс: 3 выбора без повторений, базовый шанс любого % Spirit — 21.84% (с 3 выборов без повторов ~53%). НИКОГДА не кидай Greater или Perfect Exalt ради % Spirit — из-за Mana (36.6%) и плоского урона атак (46.4%) шанс падает до 12.5% и 6.1%! Затем 20% Quality (Arcanist's Etcher) до 150+ Spirit.",
+              "costLabel": "дёшево"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "Тир S (+4 Minion + 150+ Spirit)", "text": "Готовый скипетр (+4 Minion + 75–89% Allies Dmg + 150+ Spirit) торгуется за 5–9 div." },
+            { "tone": "stop", "label": "Ловушка Greater/Perfect Exalt", "text": "Не трать Greater/Perfect Exalt ради % Spirit — они обрушивают шанс с 21.8% до 12.5% и 6.1%." }
           ]
         }
       ],
@@ -425,7 +472,7 @@
           "en": "Sanguar Thread & Sanguar Resin (Wildwood 1.0.1)",
           "ru": "Sanguar Thread и Sanguar Resin (Диколесье 1.0.1)",
           "where": "Контент Sanguar Wildwood и трейд-биржа валюты",
-          "advice": "Откладывайте белые и синие Focus (ilvl 33–35) и Rattling Sceptre (ilvl 25–35) — обычные фильтры их прячут, а под Sanguar они востребованы."
+          "advice": "Откладывай белые и синие Focus (ilvl 33–35) и Rattling Sceptre (ilvl 25–35) — обычные фильтры их прячут, а под Sanguar они востребованы."
         },
         {
           "icon": "./assets/icons/sceptre.png",

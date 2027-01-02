@@ -310,6 +310,62 @@ a:hover {
 }
 
 /* ==========================================================================
+   Cluster Sub-Navigation (Крафт / Фарм и Атлас)
+   ========================================================================== */
+.cluster-nav {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border-ink);
+}
+
+.cluster-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cluster-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 14px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--parchment-card-strong);
+  color: var(--ink-soft);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+.cluster-tab:hover {
+  background: #fff9ec;
+  border-color: #3f2814;
+  color: var(--ink);
+}
+
+.cluster-tab:active {
+  transform: translateY(1px);
+}
+
+.cluster-tab.is-active,
+.cluster-tab[aria-current="page"] {
+  background: linear-gradient(180deg, #2b1e15 0%, #1b130d 100%);
+  border-color: var(--brass-bright);
+  color: #f7e6c4;
+  box-shadow: 0 3px 10px rgba(35, 23, 15, 0.22);
+}
+
+.cluster-tab.is-active:hover,
+.cluster-tab[aria-current="page"]:hover {
+  color: #fff4da;
+}
+
+/* ==========================================================================
    Hero & Watercolor Vignette + Wax Seal
    ========================================================================== */
 .hero-banner {

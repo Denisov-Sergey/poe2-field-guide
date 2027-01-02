@@ -1500,6 +1500,297 @@
           "choices": []
         }
       ]
+    },
+    {
+      "id": "sceptre-ilvl82-minion4",
+      "title": "Magic +4 Minion скипетр ilvl 78–82",
+      "titleEn": "+4 Minion Sceptre — Command & Jawbone P3",
+      "category": "jewels-offhand",
+      "budgetTier": "low",
+      "budgetLabel": "Вход ~0.11 Div (~2–3 c)",
+      "status": "active",
+      "icon": "./assets/icons/sceptre.png",
+      "summary": "Бюджетный эндгейм-крафт на синей базе Omen/Rattling Sceptre ilvl 78–82: Greater Essence of Command, 2× Dextral Exalt и Preserved Jawbone в последний (3-й) префикс с ~53% шансом на % Spirit.",
+      "searchTags": [
+        "sceptre",
+        "скипетр",
+        "+4 minion",
+        "greater essence of command",
+        "dextral exaltation",
+        "preserved jawbone",
+        "spirit",
+        "ilvl 82"
+      ],
+      "sources": [
+        "poe2db.tw/us/Sceptres",
+        "Расчёт EV (02.01.2027)"
+      ],
+      "evergreenNote": "+4 to Level of all Minion Skills (Slavedriver's, ilvl 78) — абсолютный T1 потолок. НИКОГДА не кидать Greater или Perfect Exalt ради % Spirit на скипетрах: из-за веса Mana (36.6%) и плоского урона атак (46.4%) шанс падает с 21.8% до 12.5% и 6.1%.",
+      "leaguePriceNote": "Срез 02.01.2027: вход ~0.11 div (~2–3 c), готовый +4 Minion + 75–89% Allies Dmg + 150+ Spirit торгуется 5–9 div, расчётный EV +2.6..+4.8 div, точка безубыточности 0.21 div.",
+      "evLink": null,
+      "startStepId": "buy-magic-sceptre",
+      "steps": [
+        {
+          "id": "buy-magic-sceptre",
+          "kind": "action",
+          "title": "Magic +4 Minion (ilvl 78–82) + Augment",
+          "icon": "./assets/icons/sceptre.png",
+          "instruction": "Возьми синюю базу Omen/Rattling Sceptre ilvl 78–82 с +4 to Level of all Minion Skills (Slavedriver's) и нажми Orb of Augmentation (1-й суффикс).",
+          "costDiv": 0.03,
+          "costLabel": "Дёшево",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Magic +4 Minion готов",
+              "tone": "good",
+              "nextStepId": "greater-command",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "greater-command",
+          "kind": "action",
+          "title": "Greater Essence of Command",
+          "icon": "./assets/icons/essence-of-horror.png",
+          "instruction": "Примени Greater Essence of Command: гарантированно добавляет Allies in your Presence deal 75–89% increased Damage во 2-й префикс без сноса +4 Minion.",
+          "costDiv": 0.04,
+          "costLabel": "Часть входа ~0.11 div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Allies Dmg встал во 2-й префикс",
+              "tone": "good",
+              "nextStepId": "dextral-exalts",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "dextral-exalts",
+          "kind": "action",
+          "title": "2× Dextral Exaltation + 2× Exalt",
+          "icon": "./assets/icons/exalted-orb.png",
+          "instruction": "Закрой оставшиеся 2 суффикса двумя обычными Exalt через Omen of Dextral Exaltation — это в 3 раза дешевле, чем Omen of Sinistral Necromancy.",
+          "costDiv": 0.02,
+          "costLabel": "В 3× дешевле Sinistral Necro",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Оставшиеся 2 суффикса закрыты",
+              "tone": "good",
+              "nextStepId": "jawbone-p3",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "jawbone-p3",
+          "kind": "action",
+          "title": "Preserved Jawbone в последний (3-й) префикс + 20% Quality",
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "instruction": "Кинь Preserved Jawbone в последний (3-й) префикс: базовый шанс любого % Spirit — 21.84% (с 3 выборов без повторов ~53%). После прока доведи качество до 20% (Arcanist's Etcher) до 150+ Spirit.",
+          "costDiv": 0.02,
+          "costLabel": "Preserved Jawbone",
+          "volatility": "evergreen",
+          "warning": "НИКОГДА не кидай Greater или Perfect Exalt ради % Spirit — шанс падает с 21.8% до 12.5% и 6.1%!",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Прокнул % Spirit (~53%)",
+              "tone": "good",
+              "nextStepId": "term-sceptre-profit",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Мимо % Spirit",
+              "tone": "brick",
+              "nextStepId": "term-sceptre-miss",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-sceptre-profit",
+          "kind": "terminal",
+          "title": "Продажа: 5–9 Div",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Готовый +4 Minion + 75–89% Allies Dmg + 150+ Spirit торгуется за 5–9 div (расчётный EV +2.6..+4.8 div, BE 0.21 div).",
+          "costDiv": 0,
+          "costLabel": "Продажа: 5–9 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-sceptre-miss",
+          "kind": "terminal",
+          "title": "Слив без % Spirit",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Продавай как бюджетный +4 Minion + Allies Dmg и переходи к следующей базе — вход всего ~0.11 div.",
+          "costDiv": 0,
+          "costLabel": "Низкий убыток",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "salvage",
+          "choices": []
+        }
+      ]
+    },
+    {
+      "id": "crossbow-ele-haste",
+      "title": "Элем-арбалет ilvl 81+ (Haste + Greater Exalt)",
+      "titleEn": "Ele Crossbow — T1 Flat Ele + Greater Haste",
+      "category": "weapons",
+      "budgetTier": "low",
+      "budgetLabel": "Вход ~16–20 ex (< 0.1 Div)",
+      "status": "active",
+      "icon": "./assets/icons/greater-exalted-orb.png",
+      "summary": "Бюджетный крафт элем-арбалета ilvl 81+: T1 плоский элем-урон, Greater Essence of Haste (14–16% AS), Greater Exalted Orb (повышает шанс элем-префиксов с 46.0% до 50.8%) и добивка Preserved Jawbone.",
+      "searchTags": [
+        "crossbow",
+        "арбалет",
+        "ele crossbow",
+        "greater essence of haste",
+        "greater exalted orb",
+        "preserved jawbone",
+        "550 edps",
+        "ilvl 81"
+      ],
+      "sources": [
+        "poe2db.tw/us/Crossbows"
+      ],
+      "evergreenNote": "На ilvl 81+ (Flexed / Desolate / Siege / Gemini Crossbow) открыты все T1 плоские элем-префиксы (Flat Light/Fire/Cold) и +5 Projectile Skills. Greater Exalted Orb (min lvl 35) на Crossbows повышает шанс элем-префиксов с 46.0% до 50.8%.",
+      "leaguePriceNote": "Срез 02.01.2027: синяя база 1–3 ex, вход ~16–20 ex (< 0.1 div), готовые 550+ eDPS арбалеты торгуются 3–5 div. Не тратить Perfect Exalt (2.86 div) и Ancient Jawbone (10 div).",
+      "evLink": null,
+      "startStepId": "buy-xbow",
+      "steps": [
+        {
+          "id": "buy-xbow",
+          "kind": "action",
+          "title": "Синяя база ilvl 81+ с T1 Flat Ele",
+          "icon": "./assets/icons/greatsword.png",
+          "instruction": "Купи синюю базу Flexed / Desolate / Siege / Gemini Crossbow ilvl 81+ с T1 плоским элем-уроном (Flat Light/Fire/Cold).",
+          "costDiv": 0.01,
+          "costLabel": "1–3 ex",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "База T1 Flat Ele готова",
+              "tone": "good",
+              "nextStepId": "greater-haste",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "greater-haste",
+          "kind": "action",
+          "title": "Greater Essence of Haste",
+          "icon": "./assets/icons/essence-of-horror.png",
+          "instruction": "Примени Greater Essence of Haste: гарантированно добавляет 14–16% Attack Speed во 2-й суффикс без сноса T1 плоского элем-урона.",
+          "costDiv": 0.03,
+          "costLabel": "Часть входа ~16–20 ex",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Attack Speed встал во 2-й суффикс",
+              "tone": "good",
+              "nextStepId": "greater-exalt-xbow",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "greater-exalt-xbow",
+          "kind": "action",
+          "title": "Greater Exalted Orb (50.8% элем-префиксов)",
+          "icon": "./assets/icons/greater-exalted-orb.png",
+          "instruction": "Кинь Greater Exalted Orb (min lvl 35). На Crossbows он повышает шанс элем-префиксов с 46.0% до 50.8%. При промахе сразу стоп.",
+          "costDiv": 0.02,
+          "costLabel": "Дёшево",
+          "volatility": "evergreen",
+          "warning": "Не трать Perfect Exalt (2.86 div) на бюджетный проход.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Хороший прок префикса",
+              "tone": "good",
+              "nextStepId": "jawbone-xbow",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Промах — стоп",
+              "tone": "brick",
+              "nextStepId": "term-xbow-stop",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "jawbone-xbow",
+          "kind": "action",
+          "title": "Добивка Preserved Jawbone",
+          "icon": "./assets/icons/preserved-jawbone.png",
+          "instruction": "Добей последний слот через Preserved Jawbone: в Well of Souls бери Penetration, Projectile Damage, Reload Speed или плоский урон.",
+          "costDiv": 0.01,
+          "costLabel": "Дёшево",
+          "volatility": "market",
+          "warning": "Не трать Ancient Jawbone (10 div) на бюджетный проход.",
+          "outcomeTone": "neutral",
+          "choices": [
+            {
+              "label": "Получил 550+ eDPS",
+              "tone": "good",
+              "nextStepId": "term-xbow-profit",
+              "extraCostDiv": 0
+            },
+            {
+              "label": "Слабый исход",
+              "tone": "brick",
+              "nextStepId": "term-xbow-stop",
+              "extraCostDiv": 0
+            }
+          ]
+        },
+        {
+          "id": "term-xbow-profit",
+          "kind": "terminal",
+          "title": "Продажа: 3–5 Div (550+ eDPS)",
+          "icon": "./assets/icons/divine.png",
+          "instruction": "Готовый арбалет 550+ eDPS торгуется за 3–5 div при входе ~16–20 ex (< 0.1 div).",
+          "costDiv": 0,
+          "costLabel": "Продажа: 3–5 Div",
+          "volatility": "market",
+          "warning": null,
+          "outcomeTone": "profit",
+          "choices": []
+        },
+        {
+          "id": "term-xbow-stop",
+          "kind": "terminal",
+          "title": "Стоп: копеечный убыток",
+          "icon": "./assets/icons/chaos.png",
+          "instruction": "Фиксируй мелкий убыток (~16–20 ex) и переходи к следующей синей базе. Без Perfect Exalt и Ancient Jawbone.",
+          "costDiv": 0,
+          "costLabel": "Стоп (< 0.1 div)",
+          "volatility": "evergreen",
+          "warning": null,
+          "outcomeTone": "brick",
+          "choices": []
+        }
+      ]
     }
   ]
 }

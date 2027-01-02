@@ -372,7 +372,8 @@
     {
       "id": "gloves-2s",
       "legacyIds": [
-        "gloves-2s-horror"
+        "gloves-2s-horror",
+        "gloves-melee4-sanguar"
       ],
       "title": "Перчатки 2S: Horror + Desecrated",
       "titleEn": "2S Gloves: Horror + Desecrated",
@@ -523,6 +524,61 @@
             { "tone": "good", "label": "Топ (+2 Melee / AS / Flat + Life)", "text": "Выход 15–30+ Div." },
             { "tone": "mid", "label": "Середняк (Horror + Chaos Res + Life)", "text": "Выход 4–7 Div, окупает круг и даёт оборот." },
             { "tone": "stop", "label": "3/3 суффиксов на входе", "text": "Не начинать крафт, чтобы не сжечь омен и эссенцию." }
+          ]
+        },
+        {
+          "id": "gloves-melee4-sanguar",
+          "title": "+4 Melee перчатки (ilvl 5/35 + Sanguar Thread + Kopec's Orb)",
+          "budgetLabel": "Серия 20–43 пары · низкий вход",
+          "status": "caution",
+          "summary": "Доработанный метод Ame_on: ловим +1 Melee на ilvl 5, поднимаем через Sanguar Thread до +2, дёшево забиваем 3 префикса (чтобы Preserved Rib лёг в суффикс без Dextral Necromancy), затем Vaal Orb и Kopec's Orb.",
+          "metrics": [
+            { "label": "Шанс +4 Melee", "value": "2.31% (1 из 43.2)" },
+            { "label": "С учётом +2 Frenzy", "value": "4.63% (1 из 21.6)" },
+            { "label": "Preserved Rib (02.01.2027)", "value": "0.18 c (в 6× дешевле Gnawed)" },
+            { "label": "Kopec's Orb (02.01.2027)", "value": "1.74 c (0.097 div)" }
+          ],
+          "steps": [
+            {
+              "num": 1,
+              "title": "Ловля +1 Melee на ilvl 5",
+              "icon": "./assets/icons/massive-mitts.png",
+              "action": "На ilvl 5 пул суффиксов перчаток в 8–9 раз меньше (8 501–9 501 против 80 755 на ilvl 82), а +1 to Level of all Melee Skills (w=500) спавнится уже с ilvl 5 (5.3–5.9% одиночный клик, 16.6–23.1% с 3 выборов костью). Готовь серию 20+ пар, не по 1 штуке.",
+              "costLabel": "Копейки / база"
+            },
+            {
+              "num": 2,
+              "title": "Sanguar Thread (max ilvl 35)",
+              "icon": "./assets/icons/fracturing-orb.png",
+              "action": "Примени Sanguar Thread (max ilvl 35, ~3 ex на срезе 02.01.2027), чтобы повысить +1 Melee до +2 Melee.",
+              "costLabel": "~3 ex"
+            },
+            {
+              "num": 3,
+              "title": "Забей 3 префикса дёшево + Preserved Rib",
+              "icon": "./assets/icons/preserved-rib.png",
+              "action": "Сначала заполни все 3 префикса (Greater Essence of the Body 100–119 Life + Exalt как жертвенный буфер под Kopec's Orb). Тогда Preserved Rib (0.18 c) без омена Dextral Necromancy (0.27 div) 100% пойдёт в суффикс. Проверяй цену: Gnawed Rib (1.08 c) в 6 раз дороже Preserved Rib.",
+              "costLabel": "~0.18 c"
+            },
+            {
+              "num": 4,
+              "title": "Vaal Orb (1/9 имплисит)",
+              "icon": "./assets/icons/vaal-orb.png",
+              "action": "Кидай Vaal Orb (~5 ex) в надежде на один из 9 коррапт-имплиситов: 1/9 — +1 Melee, 1/9 — +1 Max Frenzy Charges. Не трать Architect's Orb (~1.99 div) на обычную 1S-пару — Double Corrupt только на уже прокнувшие 2 сокета.",
+              "costLabel": "~5 ex"
+            },
+            {
+              "num": 5,
+              "title": "Kopec's Orb of Sacrifice",
+              "icon": "./assets/icons/chaos.png",
+              "action": "На прокнувший имплисит кидай Kopec's Orb of Sacrifice (~1.74 c / 0.097 div): апает имплисит (+1 → +2 Melee, итого +4 Melee), удаляя 1 случайный мод (при 6 модах 5/6 = 83.3% сохранить базовые +2 Melee). Какие суффиксы реально ловятся: Attack Speed, Rarity, Ele+Chaos Res и атрибуты (у Critical Hit Chance вес w=1, около 0.01% — на него не рассчитывай).",
+              "costLabel": "~1.74 c"
+            }
+          ],
+          "outcomes": [
+            { "tone": "good", "label": "+4 Melee (2.31%, 1 из 43.2)", "text": "Итоговые +4 Melee с сохранёнными базовыми +2 Melee (5/6 шанс при 6 модах). На 2S можно усилить через Double Corrupt." },
+            { "tone": "mid", "label": "+2 Max Frenzy Charges (в сумме 4.63%)", "text": "Сильный побочный исход для Frenzy-билдов (1 из 21.6 пар суммарно с +4 Melee)." },
+            { "tone": "stop", "label": "Промах Vaal / срез +2 Melee", "text": "Не трать Architect's Orb (~1.99 div) на 1S-пару — дешевле сделать 20 новых заготовок." }
           ]
         }
       ],
